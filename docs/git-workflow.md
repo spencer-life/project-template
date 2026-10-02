@@ -5,10 +5,30 @@ coherent commits, relevant checks, confirmed delivery, then cleanup and tracker
 completion. Carry unfinished work and blocked validation in the handoff.
 Repository instructions apply even when personal skills are absent.
 
+## Standing delivery policy
+
+For requested repository work, automatically track issues, commit coherent
+validated progress, push useful checkpoints, create/update PRs, merge routine
+changes after applicable safeguards pass, and clean up completed task branches.
+For local-only projects, deliver to local `main` without adding a remote.
+Scoped repository rules and explicit user directions take precedence.
+
+Ask only for an unresolved material decision: significant live-service effects,
+destructive or irreversible operations, new release/deployment scope, or changes
+to access or safeguards. Known authorized deployment effects need no repeat
+approval. Credentials do not establish authority. Never bypass required checks,
+reviews, protection, tool approvals, or credential boundaries.
+
+Commit at coherent recovery points; batch pushes at meaningful progress, handoff,
+and delivery points to avoid unnecessary CI. Publish issue/PR status and enough
+branch, commit, validation, and next-step context for another environment to
+resume. Ignored local state is not a remote handoff.
+
 ## Branches and stacked PRs
 
-Start from current `main` with a clean working tree. Preserve unrelated edits and
-inspect existing branches/worktrees before creating another. Use a short topic
+For new independent work, start from current `main` in a clean task checkout.
+Resume existing work on its owning branch. Preserve unrelated edits and inspect
+existing branches/worktrees before creating another. Use a short topic
 name such as `fix/login` or `feature/export`; include the issue number when useful.
 One focused change normally needs one branch and PR. Use a linear stack when
 separately reviewable changes depend on each other; use separate branches/stacks
@@ -19,7 +39,7 @@ Native stacks use the optional `github/gh-stack` GitHub CLI extension, tested wi
 If missing, installing it is an environment setup decision:
 `gh extension install github/gh-stack`. Check installed help before unfamiliar
 commands; native stacked PRs are a preview and may be unavailable for a repository.
-Report that limitation and agree on a fallback instead of claiming a stack exists.
+Use an ordinary PR or explicit handoff if unavailable; report the limitation.
 
 ```sh
 gh stack init feature/foundation
@@ -54,7 +74,12 @@ simulate missing CLI operations or assume a personal skill is installed.
 ## Delivery and cleanup
 
 Before delivery, verify checks on the latest heads, resolved conversations, the
-intended diff and base, and applicable review requirements. For stacks check all
+intended diff and base, applicable reviews/rules, and deployment consequences.
+Follow required checks through completion, fix failures caused by this change,
+and verify the actual merge. An auto-merge request or watcher handoff alone is
+not completion. Use bounded monitoring; report concrete blockers rather than
+retrying unchanged failures. If another task owns fixes/merge, observe its outcome
+without starting a competing writer. For stacks check all
 layers in the proposed merge. Native stack merges use
 `gh stack merge <target> --yes --squash` within authorization; the target includes
 all unmerged layers below it, and a stack number includes the entire stack.
@@ -76,10 +101,8 @@ After confirmed delivery:
    Age alone is not grounds for deletion. Do not bulk-delete branches or stash
    unrelated work to make cleanup succeed.
 
-Local-only projects deliver validated branches to local `main` within authority,
-then apply the same cleanup checks. Preserve a recovery path before destructive
-Git operations. Repository instructions describe the workflow; user authorization
-and applicable Git policy govern publication, merges, and deletion.
+Local-only projects deliver validated branches to local `main`, then apply the
+same cleanup checks. Preserve a recovery path before destructive Git operations.
 
 ## Keep repositories healthy
 
@@ -100,7 +123,8 @@ tools. Group compatible updates into focused changes, review migration notes,
 update lockfiles with their package manager, and run affected checks before
 committing. Tool versions are pinned for reproducibility, so upgrades are
 intentional; a template cannot keep abandoned repositories updated by itself.
-No background timer or blanket merge/cleanup authority is installed.
+Routine delivery authority covers the requested work; unrelated branch sweeps,
+releases, and background automation need their own scope.
 
 References: [native stack extension](https://github.com/github/gh-stack),
 [GitHub stacked PRs](https://docs.github.com/en/pull-requests/get-started/about-stacked-prs),

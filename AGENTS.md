@@ -7,8 +7,9 @@ through relevant validation; report results and limitations.
 - Use or reuse an issue for repository work; use tracked Markdown when GitHub is
   unavailable. Read the issue workflow before starting or updating work.
 - Hosted work uses PRs; stack layers target their parent, other PRs target `main`.
-  Follow user authorization and Git policy;
-  credentials alone grant no publication, merge, release, or deployment authority.
+  Commit coherent work frequently, push useful checkpoints, and merge routine
+  work after validation and applicable safeguards. The Git workflow defines
+  authority and exceptions; scoped repository rules and user directions apply.
 - Run affected checks. Use `mise run ci` for setup, task, or validation changes;
   use `mise run security` for workflow or security changes.
 
@@ -19,7 +20,7 @@ Read supporting guidance when the task needs it, before the relevant operation:
 | Setup, unfamiliar environment, or missing tools/access | [Environments](docs/environments.md) |
 | Work tracking or issue editing | [Issue workflow](docs/issues.md) |
 | Branches, stacked PRs, delivery, cleanup, or dependency maintenance | [Git workflow](docs/git-workflow.md) |
-| JS/TS dependencies, substantive implementation, or stack selection | [Stacks: aube and Intent](docs/stacks.md) |
+| JS/TS dependencies or implementation; application stack selection | [Stacks: aube and Intent](docs/stacks.md) |
 | Credentials or secret-dependent commands | [Secrets: Proton Pass](docs/secrets.md) |
 | Project initialization, GitHub settings, or CI access | [Repository setup](docs/repository-setup.md) |
 | Creating a local-only project | [Local setup](docs/local-projects.md) |
