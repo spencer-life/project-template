@@ -1,0 +1,46 @@
+# Project template
+
+<!-- template:project-name -->
+
+A lean foundation for projects built with Codex: repository instructions, mise
+tasks, issue tracking, CI, and explicit setup across development environments.
+Choose the application stack when the project needs it.
+
+## Start a project
+
+1. Use GitHub's **Use this template** button to create a new repository, then clone it.
+2. Review `mise.toml`, install [mise](https://mise.jdx.dev/getting-started.html),
+   and trust this checkout: `mise trust`.
+3. Run `mise run setup`.
+4. Preview initialization, substituting the new name and actual visibility:
+   `mise run project:init -- --name my-project --visibility private`.
+5. Apply the reviewed changes by adding `--apply`, then commit them.
+6. Follow [repository setup](docs/repository-setup.md) for GitHub settings,
+   Renovate access, a real validation PR, and required checks.
+
+Public projects must select `--visibility public`; private projects outside
+`spencer-life` also need portable CI unless they can access the shared workflows.
+Initialization checks the new Git remote and refuses to modify this template.
+GitHub copies files; it does **not** copy repository settings, bot access, secrets,
+or a Codex environment.
+
+## Commands
+
+| Command | Purpose |
+| --- | --- |
+| `mise run setup` | Install repository tools and validate configuration |
+| `mise run format` | Format Python and TOML files |
+| `mise run format:check` | Check formatting without modifying files |
+| `mise run lint` | Check Python, Markdown, and repository configuration |
+| `mise run test` | Test safe project initialization |
+| `mise run ci` | Run the repository's complete core checks |
+| `mise run security` | Scan Git history and audit workflows |
+
+The initial CI checks template infrastructure. Add real application checks to
+`mise run ci` as the project grows. Build and typecheck tasks belong to stacks
+that use them; this base does not invent empty tasks.
+
+Read [AGENTS.md](AGENTS.md) first. See [environment setup](docs/environments.md),
+[issue workflow](docs/issues.md), [stack choices](docs/stacks.md), and
+[Proton Pass secrets](docs/secrets.md). See
+[template maintenance](docs/template-maintenance.md) when updating the foundation.
