@@ -33,3 +33,20 @@ When the CLI is unavailable, use GitHub's UI/API or keep an explicit local draft
 
 Keep secrets out of issues and comments. Use the reporting route in `SECURITY.md`
 for sensitive vulnerabilities.
+
+## Local-only projects and unpublished work
+
+Use versioned work items under `docs/work/` when the project has no GitHub remote
+or issue publication is unavailable. Create `docs/work/0001-short-title.md` using
+the format described in [the work-item guide](work/README.md); choose the next
+unused number and a concise title. Link the work item in commit/branch handoffs.
+
+Keep problem, acceptance criteria, status, validation, and delivery evidence in
+the file. For local-only projects, mark it complete after the validated change
+has reached local `main`, recording the commit. For hosted work awaiting delivery,
+keep it open until the corresponding PR has merged. When publishing later, link
+the resulting GitHub issue and use GitHub as the shared source of status.
+
+These files are committed; `.issues/` remains an ignored sync mirror. This
+workflow requires no personal skill installation. Use plain Markdown when the
+sync CLI is unavailable, and carry pending work in the handoff.

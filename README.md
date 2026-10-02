@@ -24,6 +24,11 @@ Initialization checks the new Git remote and refuses to modify this template.
 GitHub copies files; it does **not** copy repository settings, bot access, secrets,
 or a Codex environment.
 
+For a project kept entirely on your machine, copy the tracked template files into
+a fresh Git repository and initialize with `--visibility local`. This removes
+active GitHub CI and Renovate config and keeps work items in versioned Markdown.
+Follow [local project setup](docs/local-projects.md); no GitHub remote is needed.
+
 ## Commands
 
 | Command | Purpose |
