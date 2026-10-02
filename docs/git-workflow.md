@@ -12,6 +12,8 @@ validated progress, push useful checkpoints, create/update PRs, merge routine
 changes after applicable safeguards pass, and clean up completed task branches.
 For local-only projects, deliver to local `main` without adding a remote.
 Scoped repository rules and explicit user directions take precedence.
+The existing `spencer-life/evan-schofield-site` exception remains PR-only pending
+review of its public-launch/deployment gates; it applies only to that repository.
 
 Ask only for an unresolved material decision: significant live-service effects,
 destructive or irreversible operations, new release/deployment scope, or changes
