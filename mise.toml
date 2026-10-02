@@ -60,6 +60,11 @@ description = "Fetch issues from GitHub (requires network and gh authentication)
 extends = "issues"
 run = "gh-issue-sync pull"
 
+[tasks."issues:new"]
+description = "Draft an issue locally; pass its title as an argument"
+extends = "issues"
+run = "gh-issue-sync new"
+
 [tasks."issues:status"]
 description = "Inspect local issue changes"
 extends = "issues"

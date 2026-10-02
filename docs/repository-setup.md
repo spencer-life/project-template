@@ -5,6 +5,7 @@ Confirm the new canonical `OWNER/REPO` and visibility before applying settings.
 Local initialization defaults to a preview and writes only reviewed template
 files with `--apply`. It refuses changed template files rather than overwriting
 work. Run it immediately after cloning, before customizing those files.
+For repositories without a remote, follow [local setup](local-projects.md).
 
 ## Visibility and CI
 
@@ -46,6 +47,10 @@ availability varies with account/plan and visibility; report unsupported control
 instead of claiming they are enabled. If enabling a merge queue later, add and
 verify `merge_group` support first.
 
+CI deliberately runs for PRs targeting any branch so upper stack layers receive
+checks too. Avoid branch/path filters on required workflows. If using native
+stacked PRs, verify both a bottom and an upper layer; see [the Git workflow](git-workflow.md).
+
 ## Dependencies and security
 
 Verify that the Renovate app is installed and can access this specific repository.
@@ -66,8 +71,9 @@ separate scoped token through GitHub secrets only when an actual consumer exists
 
 ## Finish initialization
 
-Update the project README and stack checks, initialize issue-sync from the new
-remote if needed, and configure the development environment. Open a small real
+Update the project README and stack checks, create or reuse the setup issue,
+initialize issue-sync from the new remote if useful, and configure the environment.
+Check that Issues and the intended GitHub tools are available. Open a small real
 PR, observe successful checks, configure protection, and verify the final settings.
 Only designate the foundation repository itself as a template; generated product
 repositories normally remain ordinary repositories.
