@@ -36,7 +36,9 @@ has a distinct maintenance need. A JS project should use frozen installation in
 this idempotent setup task; its clean CI installation is a separate prerequisite.
 Keep credentials in environment settings, never in files. Do not assume setup
 secrets or shell exports survive into the agent phase. Verify network access and
-GitHub capability separately. No setup task should publish or change remote state.
+GitHub capability separately. Setup and maintenance must not publish, deploy,
+modify issues or GitHub settings, or change machine-wide policy. Keep tool versions
+and task definitions project-local.
 
 This template supplies the setup command; it does not create a Cloud environment
 or prove that a specific account/image has been configured.
