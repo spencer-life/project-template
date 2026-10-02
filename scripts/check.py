@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""Check the language-neutral template's core config and tracked artifacts."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import subprocess
+import sys
+import tomllib
+from pathlib import Path
+
+REQUIRED = (
+    "AGENTS.md",
+    "README.md",
+    "mise.toml",
+    ".template/metadata.json",
+    ".template/ci.public.yml",
+    ".template/renovate.public.json",
+    ".github/workflows/ci.yml",
+    "renovate.json",
+    "ruff.toml",
+    ".rumdl.toml",
+)
+TOML_CONFIGS = ("mise.toml", "ruff.toml", ".rumdl.toml")
+JSON_CONFIGS = (
+    ".template/metadata.json",
+    "renovate.json",
+    ".template/renovate.public.json",
+)
+MANAGED_FILES = (
+    "README.md",
+    ".github/workflows/ci.yml",
+    "renovate.json",
+)
+
+
+def _check_metadata(root: Path) -> list[str]:
+    path = root / ".template/metadata.json"
+    if not path.is_file():
+        return []
+    try:
+        metadata = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        return []  # The JSON parser reports the underlying error.
+    if not isinstance(metadata, dict):
+        return [".template/metadata.json: metadata must be a JSON object"]
+
+    errors: list[str] = []
+    if metadata.get("template") != "spencer-life/project-template":
+        errors.append(
+            ".template/metadata.json: template must be spencer-life/project-template"
+        )
+    if type(metadata.get("version")) is not int or metadata["version"] != 1:
+        errors.append(".template/metadata.json: version must be 1")
+    initialized = metadata.get("initialized")
+    if type(initialized) is not bool:
+        errors.append(".template/metadata.json: initialized must be a boolean")
+    project = metadata.get("project")
+    visibility = metadata.get("visibility")
+    if initialized is False and (project is not None or visibility is not None):
+        errors.append(
+            ".template/metadata.json: uninitialized template must have null "
+            "project and visibility"
+        )
+    if initialized is True and (
+        not isinstance(project, str) or visibility not in {"public", "private"}
+    ):
+        errors.append(
+            ".template/metadata.json: initialized projects require a project "
+            "name and public/private visibility"
+        )
+
+    hashes = metadata.get("managed_files")
+    if not isinstance(hashes, dict) or set(hashes) != set(MANAGED_FILES):
+        errors.append(
+            ".template/metadata.json: managed_files must list exactly the "
+            "supported template files"
+        )
+    elif any(
+        not isinstance(hashes[name], str)
+        or not re.fullmatch(r"[0-9a-f]{64}", hashes[name])
+        for name in MANAGED_FILES
+    ):
+        errors.append(
+            ".template/metadata.json: managed_files values must be lowercase "
+            "SHA-256 hashes"
+        )
+    elif initialized is False:
+        for relative in MANAGED_FILES:
+            try:
+                digest = hashlib.sha256((root / relative).read_bytes()).hexdigest()
+            except OSError:
+                errors.append(
+                    f".template/metadata.json: managed file is missing: {relative}"
+                )
+                continue
+            if hashes[relative] != digest:
+                errors.append(
+                    ".template/metadata.json: managed file checksum differs: "
+                    f"{relative}"
+                )
+    return errors
+
+
+def check(root: Path) -> list[str]:
+    errors: list[str] = []
+    for relative in REQUIRED:
+        if not (root / relative).is_file():
+            errors.append(f"required file is missing: {relative}")
+
+    for relative in TOML_CONFIGS:
+        path = root / relative
+        if not path.is_file():
+            continue
+        try:
+            tomllib.loads(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, tomllib.TOMLDecodeError) as exc:
+            errors.append(f"invalid TOML {path.relative_to(root)}: {exc}")
+
+    for relative in JSON_CONFIGS:
+        path = root / relative
+        if not path.is_file():
+            continue
+        try:
+            json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            errors.append(f"invalid JSON {path.relative_to(root)}: {exc}")
+
+    errors.extend(_check_metadata(root))
+
+    try:
+        result = subprocess.run(
+            [
+                "git",
+                "ls-files",
+                "--",
+                ".issues",
+                ".issues/**",
+                ".env",
+                ".env.*",
+                "!.env.example",
+            ],
+            cwd=root,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        result = None
+    if result is not None:
+        tracked = [line for line in result.stdout.splitlines() if line]
+        if tracked:
+            errors.append(
+                "local issues or environment files must not be committed: "
+                f"{', '.join(tracked)}"
+            )
+    return errors
+
+
+def main() -> int:
+    errors = check(Path.cwd())
+    if errors:
+        for error in errors:
+            print(f"FAIL: {error}", file=sys.stderr)
+        return 1
+    print("Core repository files and TOML/JSON configuration are valid.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
