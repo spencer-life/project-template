@@ -1,4 +1,4 @@
-# Portable baseline derived from github-workflows at 30a8ca1a7abf634c973193f1ac0827eccae7ab1f.
+# Portable baseline derived from github-workflows at d57e457e327c7bae7d36adda3ecaa27fe9e6cab2.
 name: CI
 
 on:
@@ -33,8 +33,13 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      # Save after the task installs its scoped tools; mise-action saves earlier.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.local/share/mise
+          key: security-mise-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('mise.toml', 'mise.lock', '.github/workflows/ci.yml') }}
       - uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4
         with:
           version: 2026.9.17
-          cache: true
+          cache: false
       - run: mise run security

@@ -24,10 +24,25 @@ For a template update:
    workflow changes on an actual PR.
 
 Remove template-specific material from generated projects only when its checks,
-tasks, and documentation are updated together. Keep `AGENTS.md` short and factual;
-put growing stack details in scoped instructions or focused docs.
-
-Keep the root instructions as a small entry point with task-specific links.
-Avoid mandatory document stacks, repeated generic advice, or adding skills just
-to relocate prose. Revisit instructions when the workflow changes, using
+tasks, and documentation are updated together. Keep root repository guidance
+short and factual, with task-specific links; put growing stack details in focused
+docs. Avoid mandatory document stacks, repeated generic advice, or adding skills
+just to relocate prose. Revisit instructions when the workflow changes, using
 [OpenAI's guidance on lean instructions and progressive disclosure](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra).
+
+## Review Actions changes
+
+Review effective permissions for every event. Set workflow permissions to
+`contents: read` or `{}`, then grant only the job-level scopes each operation
+needs. Pin actions to full commit SHAs with version comments. Pass event-controlled
+text through environment variables and validate it; never interpolate it into
+shell commands. Do not run fork code with privileged credentials or tokens. Check
+that cache keys cover lockfiles and tool versions and that untrusted jobs cannot
+poison privileged caches. Bound job runtime with suitable timeouts.
+
+Before changing job topology or adding caches, compare recent job and setup
+durations with cache hit rates. Preserve required checks: do not skip a required
+workflow by path or branch filters. Use the focused [Actions hardening
+guidance](https://github.com/github/awesome-copilot/blob/main/skills/github-actions-hardening/SKILL.md)
+and [Actions efficiency guidance](https://github.com/github/awesome-copilot/blob/main/skills/github-actions-efficiency/SKILL.md)
+when reviewing changes.

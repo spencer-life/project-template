@@ -4,6 +4,12 @@ The base has no application framework or package manifest. Pick a stack from
 actual product requirements and add real checks to mise. Preserve the template
 infrastructure checks while those files remain maintained.
 
+Before adding modules or packages, identify the project type and inspect its
+existing files and conventions. Extend established patterns where they fit. Add
+meaningful tests for affected behavior when warranted; expose the real lint,
+typecheck, and build checks supported by the stack and update affected docs.
+Record only consequential architecture choices.
+
 ## JavaScript and TypeScript
 
 Use mise to pin Node and aube. Starting versions validated during template
@@ -17,6 +23,12 @@ configure the project lockfile format with aube's documented project settings.
 Do not create multiple competing lockfiles. Commit the manifest, lockfile, and
 reviewed dependency build policy together. Approve only dependency scripts whose
 effects have been reviewed.
+
+Use one frozen `aube ci` install per CI job, then run checks with
+`aube run --no-install`. The shared mise dependency installs once for that CI run.
+Cache aube's package download/store data when useful; do not cache `node_modules`
+for jobs that run `aube ci`, because that command removes it. Local setup uses
+`aube install --frozen-lockfile`; keep it separate from clean CI installation.
 
 Use the stack's own formatter/linter and type system: for example Biome and
 TypeScript where compatible, or the framework's established ESLint setup. Avoid
@@ -47,10 +59,9 @@ run = "aube run --no-install build"
 
 Extend `ci.depends` with these tasks only after the scripts exist. Mise deduplicates
 the shared install within a run. Local development checks can use separate tasks
-after an explicit install so they do not wipe `node_modules` on every check.
-Extend `setup` with `aube install --frozen-lockfile` for fresh or cached development
-environments. `aube ci` removes `node_modules`, so do not restore that directory
-only to delete it again. Cache the download/store data if useful.
+after setup so they do not wipe `node_modules` on every check. Add
+`aube install --frozen-lockfile` to `setup` for fresh or cached development
+environments. Add a check only when its script performs real project validation.
 
 Keep runtime management with mise. If using aube's runtime installer setting,
 set `runtimeInstaller=mise` at project scope after reviewing the current CLI

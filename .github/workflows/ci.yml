@@ -14,10 +14,10 @@ jobs:
   core:
     permissions:
       contents: read
-    uses: spencer-life/github-workflows/.github/workflows/ci-mise.yml@30a8ca1a7abf634c973193f1ac0827eccae7ab1f
+    uses: spencer-life/github-workflows/.github/workflows/ci-mise.yml@d57e457e327c7bae7d36adda3ecaa27fe9e6cab2
   security:
     permissions:
       actions: read
       contents: read
       pull-requests: write
-    uses: spencer-life/github-workflows/.github/workflows/security-baseline.yml@30a8ca1a7abf634c973193f1ac0827eccae7ab1f
+    uses: spencer-life/github-workflows/.github/workflows/security-baseline.yml@d57e457e327c7bae7d36adda3ecaa27fe9e6cab2

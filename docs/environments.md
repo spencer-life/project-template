@@ -5,58 +5,61 @@ this session can actually do before choosing a workflow.
 
 | Available capability | How to work |
 | --- | --- |
-| Checkout and shell | Read `AGENTS.md`, inspect config, run setup and applicable checks |
-| GitHub connector but no shell | Read repository instructions and relevant source through the connector; prepare reviewable changes or a handoff; report checks as unrun |
-| Neither checkout nor repository access | Request the relevant source or connect the repository; do not invent repository facts |
-| Shell without GitHub authentication | Implement and validate locally; keep remote operations pending with a precise handoff |
+| Checkout and shell | Inspect repository instructions and relevant files; run available mise tasks |
+| GitHub access but no shell | Prepare reviewable changes or a handoff; report checks as unrun |
+| No checkout or repository access | Ask for the relevant source or a repository connection; do not invent repository facts |
+| Shell without GitHub authentication | Implement and validate locally; leave remote operations pending with a precise handoff |
 
 ## Local Codex
 
-Review `mise.toml` and scripts, then `mise trust` and `mise run setup` from the
-repository root. Global skills and credentials can help but are not prerequisites
-for understanding this repository. Authenticate using the machine's existing
-approved mechanism; never rewrite credential helpers as a setup workaround.
+Review `mise.toml` and project scripts. Trust this checkout once with `mise trust`;
+run `mise run setup` on first use, after changing pinned tools or dependency
+setup, or when required tools are unavailable. Global skills and credentials can
+help but are not prerequisites for understanding this repository. Authenticate
+using the machine's existing approved mechanism; never rewrite credential helpers
+as a setup workaround.
 
 ## Codex Cloud
 
-Connect the generated repository and select its environment. Configure setup
-to run from the repository root:
+Connect the generated repository and select its environment. After reviewing and
+trusting its config once with `mise trust`, use the tested install script from the
+repository root:
 
 ```sh
 mise run setup
 ```
 
-Provision mise in the environment image first using its official installation
-method, and review/trust the project config there. Do not rely on interactive
-shell activation: tasks resolve their pinned tools. Setup requires network access
-to tool distributions and, after adding a stack, dependency registries.
+Install mise in the environment image using its [official installation
+method](https://mise.jdx.dev/getting-started.html). The setup task installs pinned
+repository tools and any project dependencies it explicitly owns. Setup needs
+network access to tool distributions and, when configured, dependency registries.
 
-For cached environments, use the same setup task as maintenance until the project
-has a distinct maintenance need. A JS project should use frozen installation in
-this idempotent setup task; its clean CI installation is a separate prerequisite.
-Keep credentials in environment settings, never in files. Do not assume setup
-secrets or shell exports survive into the agent phase. Verify network access and
-GitHub capability separately. Setup and maintenance must not publish, deploy,
-modify issues or GitHub settings, or change machine-wide policy. Keep tool versions
-and task definitions project-local.
+Publish after testing setup; new tasks use that prepared filesystem. Background
+repository refresh preserves caches without rerunning installation or startup.
+When the reusable setup changes, edit the environment, test it, and republish.
+Start a new task to use the update; existing tasks retain their own state.
 
-This template supplies the setup command; it does not create a Cloud environment
-or prove that a specific account/image has been configured.
+Keep credentials in environment settings, never files. Do not assume setup secrets
+or shell exports survive into tasks. Verify network access and GitHub capability
+separately. Repository setup must not push Git changes, release, deploy, modify
+issues or GitHub settings, or change machine-wide policy. Keep tool versions and
+task definitions project-local.
+
+This template supplies repository setup tasks; it does not create or configure a
+Cloud environment for a particular account.
 
 ## ChatGPT starting prompt
 
 Paste this with a connected repository or provide the files it requests:
 
-> Work in OWNER/REPO. Read AGENTS.md and README.md first, then inspect the files
-> relevant to my task. Detect whether you have a checkout, shell, network access,
+> Work in OWNER/REPO. Inspect README.md and files relevant to my task. Detect
+> whether you have a checkout, shell, network access,
 > and GitHub authentication. Use repository mise tasks where execution is
 > available. Follow docs/issues.md for meaningful work. Prepare reviewable changes
 > within my authorized scope, and report validation you could and could not run.
 
-ChatGPT connections differ in read/write and execution capabilities. `AGENTS.md`
-is automatically discovered by supported Codex environments; a general ChatGPT
-connection must be explicitly directed to read it.
+Repository connections differ in read/write and execution capabilities. Check the
+available tools before choosing an execution path.
 
-References: [Codex instructions](https://learn.chatgpt.com/docs/agent-configuration/agents-md),
-[Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environment),
+References: [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
 and [mise installation](https://mise.jdx.dev/getting-started.html).

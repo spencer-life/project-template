@@ -18,7 +18,7 @@ variants if catalog access is unavailable; copy them intentionally and record
 the choice in the project docs. Never change catalog visibility as a workaround.
 
 The portable workflow derives from catalog commit
-`30a8ca1a7abf634c973193f1ac0827eccae7ab1f`. Shared callers use the same reviewed
+`d57e457e327c7bae7d36adda3ecaa27fe9e6cab2`. Shared callers use the same reviewed
 commit. Review newer source before updating the pin. Actions are SHA-pinned,
 checkout does not persist credentials, and checks use `pull_request`, not
 `pull_request_target`. No release or deployment workflow is included.
