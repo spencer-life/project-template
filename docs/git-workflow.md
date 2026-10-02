@@ -16,7 +16,8 @@ The existing `spencer-life/evan-schofield-site` exception remains PR-only pendin
 review of its public-launch/deployment gates; it applies only to that repository.
 
 Ask only for an unresolved material decision: significant live-service effects,
-destructive or irreversible operations, new release/deployment scope, or changes
+destructive operations risking undelivered work, irreversible changes, new
+release/deployment scope, or changes
 to access or safeguards. Known authorized deployment effects need no repeat
 approval. Credentials do not establish authority. Never bypass required checks,
 reviews, protection, tool approvals, or credential boundaries.
