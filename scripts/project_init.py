@@ -1,0 +1,294 @@
+#!/usr/bin/env python3
+"""Safely turn a project-template checkout into a project repository."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import stat
+import subprocess
+import sys
+import tempfile
+from dataclasses import dataclass
+from pathlib import Path
+
+TEMPLATE_REPOSITORY = "spencer-life/project-template"
+MANAGED_FILES = (
+    "README.md",
+    ".github/workflows/ci.yml",
+    "renovate.json",
+)
+PUBLIC_VARIANTS = {
+    ".github/workflows/ci.yml": ".template/ci.public.yml",
+    "renovate.json": ".template/renovate.public.json",
+}
+NAME_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9._-]{0,98}[A-Za-z0-9])?$")
+
+
+class InitError(Exception):
+    """An initialization precondition failed."""
+
+
+@dataclass(frozen=True)
+class Change:
+    path: str
+    content: bytes
+
+
+def github_repository(remote: str) -> str:
+    """Return owner/repo for a GitHub HTTPS or SSH remote URL."""
+    patterns = (
+        r"https?://(?:[^/@]+@)?github\.com/([^/]+)/([^/]+?)(?:\.git)?/?$",
+        r"(?:[^/@]+@)?github\.com:([^/]+)/([^/]+?)(?:\.git)?/?$",
+        r"ssh://(?:[^/@]+@)?github\.com/([^/]+)/([^/]+?)(?:\.git)?/?$",
+    )
+    for pattern in patterns:
+        match = re.fullmatch(pattern, remote.strip(), flags=re.IGNORECASE)
+        if match:
+            owner, repository = match.groups()
+            return f"{owner}/{repository}"
+    raise InitError("origin must be an HTTPS or SSH remote hosted on github.com")
+
+
+def _read_json(path: Path) -> dict:
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise InitError(f"cannot read valid metadata at {path}: {exc}") from exc
+    if not isinstance(value, dict):
+        raise InitError(f"metadata at {path} must be a JSON object")
+    return value
+
+
+def _origin(root: Path) -> str:
+    try:
+        result = subprocess.run(
+            ["git", "remote", "get-url", "origin"],
+            cwd=root,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise InitError("could not read the generated repository's git origin") from exc
+    return result.stdout.strip()
+
+
+def _managed_hashes_match(root: Path, metadata: dict) -> None:
+    recorded = metadata.get("managed_files")
+    if not isinstance(recorded, dict):
+        raise InitError("metadata is missing the managed_files checksum map")
+    if set(recorded) != set(MANAGED_FILES):
+        raise InitError(
+            "metadata managed_files must list exactly the supported template files"
+        )
+    for relative_path in MANAGED_FILES:
+        path = root / relative_path
+        try:
+            current = path.read_bytes()
+        except OSError as exc:
+            raise InitError(
+                f"managed template file is missing: {relative_path}"
+            ) from exc
+        digest = hashlib.sha256(current).hexdigest()
+        if recorded[relative_path] != digest:
+            raise InitError(
+                f"{relative_path} differs from the packaged template; "
+                "reconcile that edit before initialization"
+            )
+
+
+def build_plan(
+    root: Path, name: str, visibility: str, remote: str | None = None
+) -> tuple[list[Change], dict]:
+    """Validate all preconditions and construct an allowlisted file plan."""
+    if not NAME_RE.fullmatch(name) or name in {".", ".."}:
+        raise InitError("--name must be a valid GitHub repository name")
+    if visibility not in {"public", "private"}:
+        raise InitError("--visibility must be public or private")
+
+    metadata_path = root / ".template/metadata.json"
+    metadata = _read_json(metadata_path)
+    if (
+        metadata.get("template") != TEMPLATE_REPOSITORY
+        or type(metadata.get("version")) is not int
+        or metadata.get("version") != 1
+    ):
+        raise InitError(
+            "this checkout does not contain supported project-template metadata"
+        )
+
+    actual_remote = github_repository(remote if remote is not None else _origin(root))
+    if actual_remote.casefold() == TEMPLATE_REPOSITORY.casefold():
+        raise InitError("refusing to initialize the template source repository")
+    _, remote_name = actual_remote.split("/", 1)
+    if remote_name.casefold() != name.casefold():
+        raise InitError(
+            f"--name {name!r} does not match origin repository {remote_name!r}"
+        )
+
+    if metadata.get("initialized") is True:
+        project = metadata.get("project")
+        if (
+            not isinstance(project, str)
+            or project.casefold() != actual_remote.casefold()
+            or metadata.get("visibility") != visibility
+        ):
+            raise InitError(
+                "this template checkout is already initialized for a different "
+                "project or visibility"
+            )
+        return [], metadata
+    if metadata.get("initialized") is not False:
+        raise InitError("metadata initialized must be a boolean")
+
+    _managed_hashes_match(root, metadata)
+    changes: dict[str, bytes] = {}
+
+    readme_path = root / "README.md"
+    readme = readme_path.read_bytes()
+    marker = b"<!-- template:project-name -->"
+    if readme.count(marker) != 1:
+        raise InitError(
+            "README.md must contain exactly one <!-- template:project-name --> marker"
+        )
+    if len(re.findall(rb"(?m)^# Project template[ \t]*$", readme)) != 1:
+        raise InitError(
+            "README.md must contain exactly one '# Project template' heading"
+        )
+    readme = re.sub(
+        rb"(?m)^# Project template[ \t]*$", f"# {name}".encode(), readme, count=1
+    )
+    readme, marker_lines = re.subn(
+        rb"(?m)^<!-- template:project-name -->\r?\n(?:\r?\n)?",
+        b"",
+        readme,
+        count=1,
+    )
+    if marker_lines != 1:
+        raise InitError("README.md must place the project-name marker on its own line")
+    changes["README.md"] = readme
+
+    if visibility == "public":
+        for destination, source in PUBLIC_VARIANTS.items():
+            try:
+                changes[destination] = (root / source).read_bytes()
+            except OSError as exc:
+                raise InitError(
+                    f"required public configuration variant is missing: {source}"
+                ) from exc
+
+    updated = dict(metadata)
+    updated.update(initialized=True, project=actual_remote, visibility=visibility)
+    changes[".template/metadata.json"] = (
+        json.dumps(updated, indent=2, sort_keys=True) + "\n"
+    ).encode()
+    if set(changes) - {*MANAGED_FILES, ".template/metadata.json"}:
+        raise InitError(
+            "internal error: initialization plan contains an unsupported path"
+        )
+    return [Change(path, content) for path, content in changes.items()], updated
+
+
+def apply_changes(root: Path, changes: list[Change]) -> None:
+    """Stage all bytes first, then replace files; restore originals on failure."""
+    allowed = {*MANAGED_FILES, ".template/metadata.json"}
+    root = root.resolve()
+    staged: list[tuple[Path, Path]] = []
+    originals: dict[Path, bytes] = {}
+    replaced: list[Path] = []
+    try:
+        for change in changes:
+            if change.path not in allowed:
+                raise InitError(f"unsafe output path: {change.path}")
+            destination = root / change.path
+            cursor = root
+            for component in Path(change.path).parts:
+                cursor = cursor / component
+                if cursor.is_symlink():
+                    raise InitError(
+                        f"refusing to write through a symlink: {change.path}"
+                    )
+            if not destination.resolve().is_relative_to(root):
+                raise InitError(f"unsafe output path: {change.path}")
+            originals[destination] = destination.read_bytes()
+            with tempfile.NamedTemporaryFile(
+                dir=destination.parent, prefix=f".{destination.name}.", delete=False
+            ) as stream:
+                stream.write(change.content)
+                stream.flush()
+                os.fsync(stream.fileno())
+                os.fchmod(stream.fileno(), stat.S_IMODE(destination.stat().st_mode))
+                staged.append((Path(stream.name), destination))
+        try:
+            for temporary, destination in staged:
+                os.replace(temporary, destination)
+                replaced.append(destination)
+        except OSError as cause:
+            for destination in reversed(replaced):
+                with tempfile.NamedTemporaryFile(
+                    dir=destination.parent,
+                    prefix=f".{destination.name}.rollback.",
+                    delete=False,
+                ) as stream:
+                    stream.write(originals[destination])
+                    stream.flush()
+                    os.fsync(stream.fileno())
+                    os.fchmod(stream.fileno(), stat.S_IMODE(destination.stat().st_mode))
+                    rollback = Path(stream.name)
+                try:
+                    os.replace(rollback, destination)
+                finally:
+                    rollback.unlink(missing_ok=True)
+            raise cause
+    finally:
+        for temporary, _ in staged:
+            temporary.unlink(missing_ok=True)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--name", required=True, help="new GitHub repository name")
+    parser.add_argument("--visibility", required=True, choices=("private", "public"))
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="validate and show the plan without changing files",
+    )
+    parser.add_argument(
+        "--apply", action="store_true", help="apply the local initialization plan"
+    )
+    args = parser.parse_args(argv)
+    if args.check and args.apply:
+        parser.error("--check and --apply cannot be used together")
+    root = Path.cwd()
+    try:
+        changes, metadata = build_plan(root, args.name, args.visibility)
+        if not changes:
+            print(
+                f"Already initialized: {metadata['project']} "
+                f"({metadata['visibility']}); no changes"
+            )
+            return 0
+        if args.apply:
+            apply_changes(root, changes)
+            print(f"Initialized {metadata['project']} ({metadata['visibility']})")
+        else:
+            print("Initialization plan (dry run):")
+            for change in changes:
+                print(f"  {change.path}")
+            print("Pass --apply to write these local files.")
+        return 0
+    except InitError as exc:
+        print(f"project-init: {exc}", file=sys.stderr)
+        return 2
+    except OSError as exc:
+        print(f"project-init: file operation failed: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
