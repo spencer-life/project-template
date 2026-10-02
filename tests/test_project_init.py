@@ -94,7 +94,8 @@ class ProjectInitTests(unittest.TestCase):
         )
         self.assertIn(b"# widget", plan["README.md"])
         self.assertNotIn(b"<!-- template:project-name -->", plan["README.md"])
-        self.assertEqual(plan["README.md"].splitlines()[0], b"# widget")
+        self.assertEqual(plan["README.md"], b"# widget\n\nProject instructions.\n")
+        self.assertNotIn(b"\n\n\n", plan["README.md"])
         self.assertEqual(plan[".github/workflows/ci.yml"], b"name: public-ci\n")
         self.assertEqual(
             plan["renovate.json"], b'{"extends":["config:best-practices"]}\n'

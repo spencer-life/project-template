@@ -163,7 +163,10 @@ def build_plan(
         rb"(?m)^# Project template[ \t]*$", f"# {name}".encode(), readme, count=1
     )
     readme, marker_lines = re.subn(
-        rb"(?m)^<!-- template:project-name -->\r?\n?", b"", readme, count=1
+        rb"(?m)^<!-- template:project-name -->\r?\n(?:\r?\n)?",
+        b"",
+        readme,
+        count=1,
     )
     if marker_lines != 1:
         raise InitError("README.md must place the project-name marker on its own line")
