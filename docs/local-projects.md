@@ -41,7 +41,7 @@ ordinary files that travel with commits and backups, and require no sync skill.
 Use focused branches, coherent commits, and applicable checks. Merge completed
 local branches into `main` after validation within the user's authority. Record
 the delivered commit and validation in the work item, then perform the safe
-cleanup described in [Contributing](../CONTRIBUTING.md). For local stacks, the extension
+cleanup described in [the Git workflow](git-workflow.md). For local stacks, the extension
 supports local branch creation and `rebase --no-trunk`; publishing/syncing requires
 a remote.
 

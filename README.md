@@ -46,6 +46,7 @@ The initial CI checks template infrastructure. Add real application checks to
 that use them; this base does not invent empty tasks.
 
 Read [AGENTS.md](AGENTS.md) first. See [environment setup](docs/environments.md),
-[issue workflow](docs/issues.md), [stack choices](docs/stacks.md), and
+[issue workflow](docs/issues.md), [Git and maintenance workflow](docs/git-workflow.md),
+[stack choices](docs/stacks.md), and
 [Proton Pass secrets](docs/secrets.md). See
 [template maintenance](docs/template-maintenance.md) when updating the foundation.
