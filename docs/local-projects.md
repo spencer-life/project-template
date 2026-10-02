@@ -1,0 +1,69 @@
+# Start a local-only project
+
+Use a local checkout of the template as the source. Copy its tracked files into
+a fresh directory; Git archive excludes Git history, ignored issue caches, and
+machine state. Review the configuration before trusting or executing it.
+
+From the template checkout:
+
+```sh
+mkdir ../my-project
+git archive main | tar -x -C ../my-project
+cd ../my-project
+git init -b main
+mise trust
+mise run setup
+mise run project:init -- --name my-project --visibility local
+mise run project:init -- --name my-project --visibility local --apply
+git add .
+git commit -m "Initialize my-project"
+```
+
+Use a new destination directory. Do not clone the template's `.git` directory,
+carry over its remote, or reuse its ignored `.issues/` configuration. The local
+initializer requires the new Git repository's root and no configured remotes.
+Its default preview writes nothing; `--apply` updates reviewed files, records
+`local:my-project` identity, and removes active GitHub workflow/Renovate files.
+It preserves the portable examples under `.template/` for future publication.
+Repeated initialization for the same project is safe.
+
+GitHub access is unnecessary. Tool installation may require network access;
+already-installed tools can be used offline. The same mise validation tasks work
+locally. The security task audits any existing workflows and the portable example,
+and scans local Git history after the first commit.
+
+## Track work and finish it
+
+Use versioned Markdown work items under `docs/work/`; see [the issue workflow](issues.md).
+Keep `.issues/` for the GitHub mirror in hosted projects. Local work items are
+ordinary files that travel with commits and backups, and require no sync skill.
+
+Use focused branches, coherent commits, and applicable checks. Merge completed
+local branches into `main` after validation within the user's authority. Record
+the delivered commit and validation in the work item, then perform the safe
+cleanup described in [Contributing](../CONTRIBUTING.md). For local stacks, the extension
+supports local branch creation and `rebase --no-trunk`; publishing/syncing requires
+a remote.
+
+Renovate operates on hosted repositories. Review local dependency/tool updates
+regularly using the stack's native tools and mise, then validate and commit the
+manifest and lockfile together. The template does not create background timers.
+
+## Publish later
+
+Before adding a GitHub remote, intentionally convert the project to hosted mode:
+
+1. Create the intended GitHub repository using existing authorization.
+2. Restore `.github/workflows/ci.yml` and `renovate.json` from the reviewed template.
+   For public projects, use the local `.template/ci.public.yml` and
+   `.template/renovate.public.json` variants; private catalog callers require access.
+3. Update `.template/metadata.json`: keep `initialized: true`, set `project` to
+   the actual `OWNER/REPO`, and set `visibility` to `private` or `public`.
+4. Add the correct remote and follow [repository setup](repository-setup.md),
+   including a real validation PR and verified branch protection.
+5. Publish work items as GitHub issues within authority and record their links.
+   GitHub becomes the shared issue state; preserve useful local history rather
+   than maintaining two independently edited boards.
+
+Hosting conversion is explicit; the initializer refuses a different identity
+or mode rather than silently changing an initialized project.

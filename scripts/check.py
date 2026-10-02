@@ -18,17 +18,16 @@ REQUIRED = (
     ".template/metadata.json",
     ".template/ci.public.yml",
     ".template/renovate.public.json",
-    ".github/workflows/ci.yml",
-    "renovate.json",
     "ruff.toml",
     ".rumdl.toml",
 )
 TOML_CONFIGS = ("mise.toml", "ruff.toml", ".rumdl.toml")
 JSON_CONFIGS = (
     ".template/metadata.json",
-    "renovate.json",
     ".template/renovate.public.json",
 )
+ACTIVE_CONFIGS = (".github/workflows/ci.yml", "renovate.json")
+NAME_PATTERN = r"[A-Za-z0-9](?:[A-Za-z0-9._-]{0,98}[A-Za-z0-9])?"
 MANAGED_FILES = (
     "README.md",
     ".github/workflows/ci.yml",
@@ -64,13 +63,27 @@ def _check_metadata(root: Path) -> list[str]:
             ".template/metadata.json: uninitialized template must have null "
             "project and visibility"
         )
-    if initialized is True and (
-        not isinstance(project, str) or visibility not in {"public", "private"}
-    ):
-        errors.append(
-            ".template/metadata.json: initialized projects require a project "
-            "name and public/private visibility"
-        )
+    if initialized is True:
+        if visibility == "local":
+            if not isinstance(project, str) or not re.fullmatch(
+                rf"local:{NAME_PATTERN}", project
+            ):
+                errors.append(
+                    ".template/metadata.json: local projects require project "
+                    "'local:<name>'"
+                )
+        elif visibility in {"public", "private"}:
+            if not isinstance(project, str) or not re.fullmatch(
+                rf"[^/]+/{NAME_PATTERN}", project
+            ):
+                errors.append(
+                    ".template/metadata.json: hosted projects require an "
+                    "owner/repository name"
+                )
+        else:
+            errors.append(
+                ".template/metadata.json: visibility must be local, public, or private"
+            )
 
     hashes = metadata.get("managed_files")
     if not isinstance(hashes, dict) or set(hashes) != set(MANAGED_FILES):
@@ -106,9 +119,32 @@ def _check_metadata(root: Path) -> list[str]:
 
 def check(root: Path) -> list[str]:
     errors: list[str] = []
-    for relative in REQUIRED:
+    metadata: dict | None = None
+    metadata_path = root / ".template/metadata.json"
+    if metadata_path.is_file():
+        try:
+            value = json.loads(metadata_path.read_text(encoding="utf-8"))
+            if isinstance(value, dict):
+                metadata = value
+        except (OSError, UnicodeError, json.JSONDecodeError):
+            pass  # The JSON parser below reports the underlying error.
+
+    is_local = (
+        metadata is not None
+        and metadata.get("initialized") is True
+        and metadata.get("visibility") == "local"
+    )
+    required = REQUIRED if is_local else (*REQUIRED, *ACTIVE_CONFIGS)
+    for relative in required:
         if not (root / relative).is_file():
             errors.append(f"required file is missing: {relative}")
+    if is_local:
+        for relative in ACTIVE_CONFIGS:
+            path = root / relative
+            if path.exists() or path.is_symlink():
+                errors.append(
+                    f"local projects must not retain active hosted config: {relative}"
+                )
 
     for relative in TOML_CONFIGS:
         path = root / relative
@@ -119,7 +155,8 @@ def check(root: Path) -> list[str]:
         except (OSError, UnicodeError, tomllib.TOMLDecodeError) as exc:
             errors.append(f"invalid TOML {path.relative_to(root)}: {exc}")
 
-    for relative in JSON_CONFIGS:
+    json_configs = JSON_CONFIGS if is_local else (*JSON_CONFIGS, "renovate.json")
+    for relative in json_configs:
         path = root / relative
         if not path.is_file():
             continue

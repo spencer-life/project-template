@@ -99,6 +99,32 @@ class RepositoryCheckTests(unittest.TestCase):
         errors = check(self.root)
         self.assertFalse(any("checksum differs" in error for error in errors))
 
+    def test_local_project_accepts_removed_active_configs_and_work_docs(self) -> None:
+        metadata_path = self.root / ".template/metadata.json"
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        metadata.update(
+            initialized=True, project="local:offline-project", visibility="local"
+        )
+        metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
+        (self.root / ".github/workflows/ci.yml").unlink()
+        (self.root / "renovate.json").unlink()
+        work_docs = self.root / "docs/work/notes.md"
+        work_docs.parent.mkdir(parents=True)
+        work_docs.write_text("Project notes.\n", encoding="utf-8")
+        self.assertEqual(check(self.root), [])
+
+    def test_local_project_rejects_active_hosted_configs(self) -> None:
+        metadata_path = self.root / ".template/metadata.json"
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        metadata.update(
+            initialized=True, project="local:offline-project", visibility="local"
+        )
+        metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
+        errors = check(self.root)
+        self.assertTrue(
+            any("must not retain active hosted config" in error for error in errors)
+        )
+
     def test_non_template_app_configs_are_not_parsed(self) -> None:
         app = self.root / "app/generated"
         app.mkdir(parents=True)

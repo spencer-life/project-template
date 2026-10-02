@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import stat
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -138,6 +139,58 @@ class ProjectInitTests(unittest.TestCase):
         with self.assertRaisesRegex(InitError, "different project or visibility"):
             build_plan(self.root, "widget", "private", self.remote)
 
+    def test_local_mode_deletes_hosted_config_and_is_idempotent(self) -> None:
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        changes, metadata = build_plan(self.root, "offline-widget", "local")
+        plan = {change.path: change.content for change in changes}
+        self.assertEqual(plan[".github/workflows/ci.yml"], None)
+        self.assertEqual(plan["renovate.json"], None)
+        self.assertEqual(metadata["project"], "local:offline-widget")
+        self.assertEqual(metadata["visibility"], "local")
+
+        apply_changes(self.root, changes)
+        self.assertFalse((self.root / ".github/workflows/ci.yml").exists())
+        self.assertFalse((self.root / "renovate.json").exists())
+        self.assertTrue((self.root / ".template/ci.public.yml").is_file())
+        self.assertTrue((self.root / ".template/renovate.public.json").is_file())
+        self.assertEqual(build_plan(self.root, "offline-widget", "local")[0], [])
+
+    def test_local_mode_requires_git_root_without_any_remote(self) -> None:
+        with self.assertRaisesRegex(
+            InitError, "requires this checkout to be a Git repository"
+        ):
+            build_plan(self.root, "offline-widget", "local")
+
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        subprocess.run(
+            [
+                "git",
+                "remote",
+                "add",
+                "origin",
+                "https://github.com/spencer-life/project-template.git",
+            ],
+            cwd=self.root,
+            check=True,
+        )
+        with self.assertRaisesRegex(InitError, "no remotes"):
+            build_plan(self.root, "offline-widget", "local")
+        subprocess.run(["git", "remote", "remove", "origin"], cwd=self.root, check=True)
+        subprocess.run(
+            ["git", "remote", "add", "backup", "https://example.invalid/repo.git"],
+            cwd=self.root,
+            check=True,
+        )
+        with self.assertRaisesRegex(InitError, "backup"):
+            build_plan(self.root, "offline-widget", "local")
+
+    def test_local_mode_rejects_a_nested_git_root(self) -> None:
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        nested = self.root / "nested"
+        make_template(nested)
+        with self.assertRaisesRegex(InitError, "Git repository root"):
+            build_plan(nested, "offline-widget", "local")
+
     def test_apply_rolls_back_when_a_replace_fails(self) -> None:
         before = {
             relative: (self.root / relative).read_bytes()
@@ -161,6 +214,28 @@ class ProjectInitTests(unittest.TestCase):
 
         with patch("scripts.project_init.os.replace", side_effect=fail_second_replace):
             with self.assertRaisesRegex(OSError, "injected replace failure"):
+                apply_changes(self.root, changes)
+        for relative, content in before.items():
+            self.assertEqual((self.root / relative).read_bytes(), content)
+
+    def test_local_apply_rolls_back_deletions_when_a_write_fails(self) -> None:
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        changes, _ = build_plan(self.root, "offline-widget", "local")
+        before = {
+            change.path: (self.root / change.path).read_bytes() for change in changes
+        }
+        real_replace = os.replace
+        calls = 0
+
+        def fail_first_write(source: str | Path, destination: str | Path) -> None:
+            nonlocal calls
+            calls += 1
+            if calls == 1:
+                raise OSError("injected write failure")
+            real_replace(source, destination)
+
+        with patch("scripts.project_init.os.replace", side_effect=fail_first_write):
+            with self.assertRaisesRegex(OSError, "injected write failure"):
                 apply_changes(self.root, changes)
         for relative, content in before.items():
             self.assertEqual((self.root / relative).read_bytes(), content)

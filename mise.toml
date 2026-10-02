@@ -45,11 +45,7 @@ depends = ["format:check", "lint", "test"]
 [tasks.security]
 description = "Audit workflow definitions and scan Git history for secrets"
 tools = { "aqua:rhysd/actionlint" = "1.7.12", "aqua:zizmorcore/zizmor" = "1.30.1", "aqua:gitleaks/gitleaks" = "8.30.1" }
-run = [
-  "actionlint .github/workflows/ci.yml .template/ci.public.yml",
-  "zizmor --offline --no-progress .github/workflows .template/ci.public.yml",
-  "gitleaks git --redact --no-banner .",
-]
+run = "python scripts/security.py"
 
 [task_templates.issues]
 tools = { "github:mitsuhiko/gh-issue-sync" = "0.3.0" }
