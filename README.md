@@ -2,21 +2,26 @@
 
 <!-- template:project-name -->
 
-A lean foundation for projects built with Codex: repository instructions, mise
-tasks, issue tracking, CI, and explicit setup across development environments.
+A lean foundation for projects built with ChatGPT or Codex: repository
+instructions, mise tasks, issue tracking, CI, and explicit setup across
+development environments.
 Choose the application stack when the project needs it.
 
 ## Start a project
 
-1. Use GitHub's **Use this template** button to create a new repository, then clone it.
-2. Review `mise.toml`, install [mise](https://mise.jdx.dev/getting-started.html),
+For agent-led hosted setup, follow the [new project recipe](docs/new-project.md).
+It guides the agent through creating the repository, initializing it, and
+verifying the result. For human-led setup, use GitHub's **Use this template**
+button to create a repository, then clone it.
+
+1. Review `mise.toml`, install [mise](https://mise.jdx.dev/getting-started.html),
    and trust this checkout with `mise trust`.
-3. Run `mise run setup` on first use. Run it again after changing pinned tools
+2. Run `mise run setup` on first use. Run it again after changing pinned tools
    or dependency setup.
-4. Preview initialization, substituting the new name and actual visibility:
+3. Preview initialization, substituting the new name and actual visibility:
    `mise run project:init -- --name my-project --visibility private`.
-5. Apply the reviewed changes by adding `--apply`, then commit them.
-6. Follow [repository setup](docs/repository-setup.md) for GitHub settings,
+4. Apply the reviewed changes by adding `--apply`, then commit them.
+5. Follow [repository setup](docs/repository-setup.md) for GitHub settings,
    Renovate access, a real validation PR, and required checks.
 
 Public projects must select `--visibility public`; private projects outside

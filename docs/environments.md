@@ -1,7 +1,8 @@
 # Development environments
 
-Use the same checkout, instructions, and mise tasks everywhere. Determine what
-this session can actually do before choosing a workflow.
+Use the same checkout, instructions, and mise tasks everywhere. For a new hosted
+repository, follow the [new project recipe](new-project.md). Determine what this
+session can actually do before choosing a workflow.
 
 | Available capability | How to work |
 | --- | --- |
