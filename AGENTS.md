@@ -22,7 +22,8 @@ Read supporting guidance when the task needs it, before the relevant operation:
 | Branches, stacked PRs, delivery, cleanup, or dependency maintenance | [Git workflow](docs/git-workflow.md) |
 | JS/TS dependencies or implementation; application stack selection | [Stacks: aube and Intent](docs/stacks.md) |
 | Credentials or secret-dependent commands | [Secrets: Proton Pass](docs/secrets.md) |
-| Project initialization, GitHub settings, or CI access | [Repository setup](docs/repository-setup.md) |
+| Create or initialize a hosted project | [New project recipe](docs/new-project.md) |
+| GitHub settings or CI access | [Repository setup](docs/repository-setup.md) |
 | Creating a local-only project | [Local setup](docs/local-projects.md) |
 | Updating this reusable foundation | [Template maintenance](docs/template-maintenance.md) |
 | Preparing a PR | [Contributing](CONTRIBUTING.md) |
