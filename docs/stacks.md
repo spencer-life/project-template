@@ -94,6 +94,13 @@ from the universal base because its documented package-manager requirements and
 workspace tooling overlap this template's choices. None of these libraries is a
 mandatory runtime dependency. Verify current maturity before adopting a library.
 
+## Effect
+
+Add Effect only when a project needs its typed error handling, retry and
+concurrency tools, scoped resources, or service/layer dependency injection.
+Follow the [Effect adoption guide](effect.md) for gradual module adoption,
+version-matched references, and an optional source mirror.
+
 ## Other stacks
 
 For Python, Go, or Rust, pin the runtime/compiler in mise and expose the project's
