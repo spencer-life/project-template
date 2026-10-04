@@ -6,6 +6,8 @@ A lean foundation for projects built with ChatGPT or Codex: repository
 instructions, mise tasks, issue tracking, CI, and explicit setup across
 development environments.
 Choose the application stack when the project needs it.
+After mechanical initialization, adapt generated-project guidance, docs, and
+checks to the actual project; see [project adaptation](docs/project-adaptation.md).
 
 ## Start a project
 
@@ -20,7 +22,9 @@ button to create a repository, then clone it.
    or dependency setup.
 3. Preview initialization, substituting the new name and actual visibility:
    `mise run project:init -- --name my-project --visibility private`.
-4. Apply the reviewed changes by adding `--apply`, then commit them.
+4. Apply with `--apply`, follow [project adaptation](docs/project-adaptation.md)
+   to tailor generated guidance and applicable checks, run affected checks, then
+   commit.
 5. Follow [repository setup](docs/repository-setup.md) for GitHub settings,
    Renovate access, a real validation PR, and required checks.
 

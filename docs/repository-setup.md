@@ -6,6 +6,8 @@ Local initialization defaults to a preview and writes only reviewed template
 files with `--apply`. It refuses changed template files rather than overwriting
 work. Run it immediately after cloning, before customizing those files.
 For repositories without a remote, follow [local setup](local-projects.md).
+Initialization is mechanical; follow [project adaptation](project-adaptation.md)
+to tailor generated-project guidance and affected checks before setup is complete.
 
 ## Visibility and CI
 

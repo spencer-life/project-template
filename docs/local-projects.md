@@ -15,9 +15,21 @@ mise trust
 mise run setup
 mise run project:init -- --name my-project --visibility local
 mise run project:init -- --name my-project --visibility local --apply
+```
+
+These shell commands create and mechanically initialize the checkout; they do
+not choose or describe the product. Before staging, follow [project adaptation](project-adaptation.md)
+to tailor its guidance and any supported application checks. If the request is
+only for a foundation or product choices remain open, record that boundary and
+leave those choices undecided. Run `mise run ci` and other affected checks that
+exist before the first commit; do not add assumed tools or tests.
+
+```sh
 git add .
 git commit -m "Initialize my-project"
 ```
+
+After the first commit, run `mise run security` to audit the local Git history.
 
 Use a new destination directory. Do not clone the template's `.git` directory,
 carry over its remote, or reuse its ignored `.issues/` configuration. The local
