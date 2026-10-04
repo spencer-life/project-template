@@ -11,6 +11,9 @@ the affected instructions before calling setup complete. For an already
 initialized project, preserve valid project decisions and correct only remaining
 template defaults or stale facts.
 
+For UI projects, preserve or adapt the actual design context and add the
+project-specific design route described in [Design workflow](design.md).
+
 Rewrite the generated root `AGENTS.md` for the project rather than appending
 an application section to untouched template guidance. Preserve applicable
 secrets, validation, and authority rules. Retain [issue](issues.md), [Git workflow](git-workflow.md),
