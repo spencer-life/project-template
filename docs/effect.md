@@ -56,6 +56,20 @@ published `effect` package in application code. Do not run scripts from a
 source mirror or follow contributor instructions outside an upstream
 contribution task.
 
+## Optional Effect diagnostics
+
+For projects using Effect, the official [devtools guide](https://effect.website/docs/v4/getting-started/devtools)
+offers this agent setup request:
+
+> Install and enable <https://github.com/Effect-TS/tsgo> in this project using
+> `npx @effect/tsgo setup --help`.
+
+`--help` discovers setup options; it does not enable the integration. Check the
+current compatibility matrix first; the native integration requires TypeScript
+7+. Keep toolchain upgrades intentional and validate Deno compatibility
+separately. Review compiler/Oxlint patches and expose diagnostics through the
+project's existing mise checks, preserving its package manager and scripts.
+
 ## Optional source reference
 
 If agents need the upstream implementation, a project may add this manual
