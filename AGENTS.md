@@ -8,6 +8,9 @@ through relevant validation; report results and limitations.
   session, repository, and global scopes. During setup or when a useful skill
   gap arises, find suitable missing skills and record durable routes using
   [Skill discovery](docs/skills.md).
+- In generated projects, tailor project guidance after mechanical initialization
+  and update affected guidance and checks when the stack, architecture, or
+  workflow changes; follow [Project adaptation](docs/project-adaptation.md).
 - Use or reuse an issue for repository work; use tracked Markdown when GitHub is
   unavailable. Read the issue workflow before starting or updating work.
 - Hosted work uses PRs; stack layers target their parent, other PRs target `main`.

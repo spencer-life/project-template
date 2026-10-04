@@ -115,15 +115,24 @@ mise run project:init -- --name "$PROJECT_NAME" --visibility private --apply
 ```
 
 Routine plan review needs no second approval when setup is authorized. Do not
-customize the application before initialization. Run `mise run ci` and
-`mise run security`; stage only planned files and metadata. Follow the [Git
+customize the application before initialization. Once apply is complete—or when
+resuming a matching initialized project—follow [project adaptation](project-adaptation.md)
+to review remaining template defaults and tailor project guidance and affected
+checks before setup is complete. The initialized flag records mechanical state,
+not finished project guidance; preserve valid existing project decisions.
+Run `mise run ci` and `mise run security` after adaptation. Stage the planned
+initializer files and metadata plus reviewed adaptation files. Follow the [Git
 workflow](git-workflow.md) for PR, checks, review, and merge. Configure settings
 from [repository setup](repository-setup.md) using check names observed on a
 real PR; do not claim settings or app access based only on files.
 
 With GitHub access but no shell, create only if an exposed operation supports
-it. Track the setup issue and hand off initialization and checks to Codex
-execution or Cloud; do not reimplement or claim unrun checks. Publish Cloud
+it. Track the setup issue. Use available file tools to prepare reviewed guidance
+patches when practical, but do not apply managed-file edits before mechanical
+initialization. Hand off mechanical initialization, remaining adaptation, and
+unavailable checks to Codex execution or Cloud. Do not reimplement the initializer.
+Run checks supported by available tools, report unavailable checks, and do not claim
+setup is complete before guidance and validation are addressed. Publish Cloud
 separately using [environment setup](environments.md); personal skills and
 credentials do not copy. Record the URL, visibility, init commit, checks,
 settings, and app access. For local-only work, follow
