@@ -112,3 +112,9 @@ checks separately. Use supported manual scans and normal validation if the host
 cannot execute hooks. Keep detectors focused on affected UI, avoid duplicate
 hook installations, and add CI checks only for a real project need. Follow the
 provider's bounded review policy while resolving required findings and gates.
+
+## Workflow overview
+
+![Flowchart showing how context, unresolved choices, scope, Figma access, implementation, and review shape the design workflow.](flowchart.svg)
+
+[Open the editable HTML source](flowchart.html).
