@@ -52,9 +52,7 @@ Effect `4.0.0`, start with its
 [layers](https://effect.website/docs/v4/requirements-management/layers), and
 [scope](https://effect.website/docs/v4/resource-management/scope) guides.
 Read focused examples and tests for the installed release, and import the
-published `effect` package in application code. Do not run scripts from a
-source mirror or follow contributor instructions outside an upstream
-contribution task.
+published `effect` package in application code.
 
 ## Optional Effect diagnostics
 
@@ -72,68 +70,5 @@ project's existing mise checks, preserving its package manager and scripts.
 
 ## Optional source reference
 
-If agents need the upstream implementation, a project may add this manual
-mise task after adopting Effect. Commit dependency and configuration changes
-first; the task requires a clean Git worktree. In a workspace, set the task's
-`dir` to the owning package that declares Effect. The task reads the installed
-package version there, then runs Git operations from the repository root. It
-fetches the matching upstream release tag, checks the upstream package version,
-then records the exact source commit in a squashed subtree under `repos/effect`.
-It changes Git history and downloads upstream source. Review its effects and
-run it explicitly when needed; it is not part of setup or CI. Re-running with
-the same installed version is a no-op. Run it again after intentionally
-updating Effect to refresh the reference.
-
-```toml
-[tasks."effect:reference"]
-description = "Mirror the installed Effect release for read-only reference"
-# In a workspace, set this to the owning package, for example:
-# dir = "apps/web"
-run = '''
-set -eu
-installed="$(node -p "require('effect/package.json').version")"
-repo_root="$(git rev-parse --show-toplevel)"
-cd "$repo_root"
-if test -n "$(git status --porcelain)"; then
-  echo "Effect reference requires a clean worktree" >&2
-  exit 1
-fi
-if test -f repos/effect/packages/effect/package.json; then
-  current="$(node -p "require('./repos/effect/packages/effect/package.json').version")"
-  if test "$current" = "$installed"; then
-    echo "Effect $installed already referenced"
-    exit 0
-  fi
-fi
-url=https://github.com/Effect-TS/effect.git
-git fetch --no-tags "$url" "refs/tags/effect@$installed"
-source="$(git rev-parse 'FETCH_HEAD^{commit}')"
-source_version="$(
-  git show "$source:packages/effect/package.json" |
-    node -p 'JSON.parse(require("node:fs").readFileSync(0, "utf8")).version'
-)"
-if test "$source_version" != "$installed"; then
-  echo "Installed Effect $installed does not match upstream $source_version" >&2
-  exit 1
-fi
-if test -d repos/effect; then
-  git subtree --quiet merge --prefix=repos/effect "$source" --squash \
-    >/dev/null
-else
-  git subtree --quiet add --prefix=repos/effect "$source" --squash \
-    >/dev/null
-fi
-'''
-```
-
-Before importing the mirror, exclude it from application workspace membership,
-typecheck, lint, and test discovery, while retaining repository security and
-license scanning. Append `**/repos/effect/**` to Renovate `ignorePaths`; preserve
-inherited patterns because the option replaces instead of merges them. A normal
-clone includes this tracked source; if only
-remote file-reading tools are available, use the release-pinned official docs
-or hand off instead of trying to execute the optional task.
-
-References: [Git subtree manual](https://github.com/git/git/blob/master/contrib/subtree/git-subtree.adoc),
-[Renovate `ignorePaths`](https://docs.renovatebot.com/configuration-options/#ignorepaths),
-[aube lockfiles](https://aube.sh/package-manager/lockfiles.html).
+When official, version-matched docs and tests leave a specific implementation
+question unanswered, use the [optional Effect source reference](effect-reference.md).

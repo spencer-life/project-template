@@ -24,10 +24,12 @@ For a template update:
    workflow changes on an actual PR.
 
 Remove template-specific material from generated projects only when its checks,
-tasks, and documentation are updated together. Keep root repository guidance
-short and factual, with task-specific links; put growing stack details in focused
-docs. Avoid mandatory document stacks, repeated generic advice, or adding skills
-just to relocate prose. Revisit instructions when the workflow changes, using
+tasks, and documentation are updated together.
+
+Audit changed guidance for conflicts, duplicate policy, unnecessary process or
+tool assumptions, and routing gaps. Retain guidance that changes decisions and
+operational invariants; use focused conditional references for details that apply
+only to particular tasks. Revisit guidance when workflows change, using
 [OpenAI's guidance on lean instructions and progressive disclosure](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra).
 
 ## Review Actions changes

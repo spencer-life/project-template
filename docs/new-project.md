@@ -4,8 +4,19 @@ Use this recipe to create a repository from the default branch of
 `spencer-life/project-template`. Confirm the owner, name, visibility, and
 destination before creating anything. Default to owner `spencer-life` and
 private visibility unless the user specifies otherwise. Do not guess a missing
-name or replace an existing repository. Keep permanent local checkouts outside
-`playground`; in Codex Cloud, use its provided workspace.
+name or replace an existing repository. For local work, keep permanent checkouts
+outside `playground`. In Codex Cloud, clone into an unused directory inside the
+provided workspace and preserve the platform checkout and its internal remotes.
+
+If an authorized task already generated the target repository, skip repository
+creation and template generation. Set `PROJECT_OWNER`, `PROJECT_NAME`,
+`PROJECT_REPO`, and `PROJECT_DIR` using the confirmed values in [the CLI setup](#create-and-initialize-with-the-cli).
+Use its checkout only if its origin resolves to the target; otherwise run
+`gh repo clone "$PROJECT_REPO" "$PROJECT_DIR"` to clone the existing repository
+to the configured destination. For Codex Cloud, that destination must be an unused
+child of the provided workspace. Leave the platform checkout and its remotes
+untouched. Then `cd "$PROJECT_DIR"` and continue at [Verify and initialize
+the target](#verify-and-initialize-the-target).
 
 ## Choose an available operation
 
@@ -36,11 +47,13 @@ PROJECT_REPO="$PROJECT_OWNER/$PROJECT_NAME"
 PROJECT_DIR="$HOME/dev/github/$PROJECT_OWNER/$PROJECT_NAME"
 ```
 
-In Codex Cloud, substitute its provided workspace path for `PROJECT_DIR`.
+In Codex Cloud, set `PROJECT_DIR` to an unused child directory inside its
+provided workspace. Leave the platform checkout and all its remotes in place.
 
-Run `gh repo view "$PROJECT_REPO"` before creation. If it exists, stop. If it
-fails, verify authentication and access; a generic error or 404 does not prove
-the name is free. After confirming absence, create and clone to the exact path:
+For a genuinely new repository, run `gh repo view "$PROJECT_REPO"` before
+creation. If it exists, stop. If lookup fails, verify authentication and access;
+a generic error or 404 does not prove the name is free. After confirming absence,
+create and clone to the exact path:
 
 ```sh
 gh repo create "$PROJECT_REPO" --private --template spencer-life/project-template
@@ -55,22 +68,40 @@ instead of retrying blindly. Private repos outside `spencer-life` may need the
 portable workflow variants; see [repository setup](repository-setup.md) without
 changing visibility to get catalog access.
 
-If the platform checkout has an internal origin and GitHub remote, leave both
-untouched and use the fresh clone. Verify its origin and generated default
-branch:
+Use the fresh clone as the target checkout; do not retarget or remove any
+platform-provided origin or internal remotes.
+
+## Verify and initialize the target
+
+From the target directory, confirm the checkout root, origin, repository identity,
+and default branch:
 
 ```sh
+git rev-parse --show-toplevel
 git remote get-url origin
 gh repo view "$PROJECT_REPO" --json nameWithOwner,url,defaultBranchRef
 ```
 
 Confirm the origin and identity match the target. Follow [repository
 setup](repository-setup.md) to make `main` the default before PRs or branch
-protection if needed. Create or reuse a setup issue using [the issue
+protection if needed.
+
+Confirm `.template/metadata.json` identifies `spencer-life/project-template`
+and the expected template version. If `initialized` is `false`, `project` and
+`visibility` should be null. If it is `true`, confirm the recorded project and
+visibility match the target. Stop if metadata is invalid or identifies another
+project.
+
+Create or reuse a setup issue using [the issue
 workflow](issues.md). Check local and remote refs for
 `chore/initialize-project`; resume it if present, otherwise run
 `git switch -c chore/initialize-project`. Review `mise.toml` and the initializer,
 then run `mise trust` and `mise run setup`.
+
+Complete that shared preparation for either metadata state. If the metadata
+already records this target as initialized, skip only the preview and apply
+commands below, then continue with the checks that follow.
+
 Preview with the exact target name and visibility:
 
 ```sh
