@@ -12,9 +12,11 @@ initialized project, preserve valid project decisions and correct only remaining
 template defaults or stale facts.
 
 Rewrite the generated root `AGENTS.md` for the project rather than appending
-an application section to untouched template guidance. Keep shared issue, Git,
-secrets, skills, validation, and authority rules that still apply, and route to
-the relevant project docs.
+an application section to untouched template guidance. Preserve applicable
+secrets, validation, and authority rules. Retain [issue](issues.md), [Git workflow](git-workflow.md),
+and [skill-discovery](skills.md) routes, or equivalent scoped guidance preserving
+skill selection, coherent commits, validated delivery (including local `main`),
+and cleanup. Adaptation must not weaken these policies or safeguards.
 Remove template creation, local-project creation, and foundation-maintenance
 routes from the generated root. Tailor `README.md`, relevant architecture and
 setup docs, `CONTRIBUTING.md`, and `SECURITY.md` to actual usage and reporting
