@@ -11,8 +11,12 @@ the affected instructions before calling setup complete. For an already
 initialized project, preserve valid project decisions and correct only remaining
 template defaults or stale facts.
 
-For UI projects, preserve or adapt the actual design context and add the
-project-specific design route described in [Design workflow](design.md).
+For UI projects, retain and tailor applicable design references, preserve actual
+design context, and adapt the [design route](design.md) to the project. For an
+established non-UI project, remove the root design route and unused design docs;
+update remaining callers, including links in `docs/stacks.md`. Decide from the
+project's scope, not the current task: backend work in a web app still retains
+its design guidance. Keep potentially applicable guidance while scope is undecided.
 
 Rewrite the generated root `AGENTS.md` for the project rather than appending
 an application section to untouched template guidance. Preserve applicable
