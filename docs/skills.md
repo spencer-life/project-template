@@ -8,6 +8,13 @@ work. Load the full `SKILL.md` and only the supporting references needed for the
 current task before following a skill. Prefer a useful skill already available in
 the project, session, or machine.
 
+Before CLI/browser fallbacks, inspect connected plugins and MCP capabilities.
+Prefer relevant [Vercel plugin](https://vercel.com/plugin) skills and knowledge
+when exposed. Use available [Vercel MCP documentation search](https://vercel.com/docs/agent-resources/vercel-mcp/tools)
+for Vercel product docs; Skills.sh discovery is a separate capability. Choose
+actual exposed tools and schemas. Check access in each session; a ChatGPT
+connection does not guarantee Codex Cloud access.
+
 During setup, when stack or task needs materially change, and whenever work
 reveals a useful remaining gap, search for a fitting skill. Existing skills may
 already cover the need; ecosystem search is for concrete gaps, not a setup ritual.
