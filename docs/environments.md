@@ -56,7 +56,8 @@ Paste this with a connected repository or provide the files it requests:
 > Work in OWNER/REPO. Inspect README.md and files relevant to my task. Detect
 > whether you have a checkout, shell, network access,
 > and GitHub authentication. Use repository mise tasks where execution is
-> available. Follow docs/issues.md for meaningful work. Prepare reviewable changes
+> available. Follow docs/skills.md to select relevant available skills when they
+> apply. Follow docs/issues.md for meaningful work. Prepare reviewable changes
 > within my authorized scope, and report validation you could and could not run.
 
 Repository connections differ in read/write and execution capabilities. Check the
