@@ -15,6 +15,7 @@ a configured MCP or plugin does not establish authentication or working access.
 | --- | --- |
 | [Agent Browser](https://github.com/vercel-labs/agent-browser) | Headless interaction, screenshots/recordings, debugging, independent sessions, and supported audits or WebMCP commands. Load the installed skill and check help for version-specific operations. |
 | [Playwright CLI](https://github.com/microsoft/playwright-cli) | Interactive browser exploration and reproducible flows using its actual CLI skill/help. Use [Playwright best practices](https://playwright.dev/docs/best-practices) for maintained tests; a CLI exploration is not a committed regression test. |
+| [Goal-driven e2e](e2e.md) | Optional maintained behavioral tests for meaningful web or mobile journeys; complements visual and accessibility review. Preserve the incumbent test framework for ordinary deterministic coverage. |
 | [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Console/network inspection, responsive emulation, supported audits, and performance traces. Inspect the tool's categories: the reviewed Lighthouse tool excludes performance, which uses tracing separately. |
 | Available native browser | Visual/manual review and host-specific integrations. Use the actual browser interface; an ordinary Chrome session cannot establish ChatGPT annotation support. |
 
