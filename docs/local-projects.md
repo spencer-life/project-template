@@ -68,7 +68,7 @@ Before adding a GitHub remote, intentionally convert the project to hosted mode:
 1. Create the intended GitHub repository using existing authorization.
 2. Restore `.github/workflows/ci.yml` and `renovate.json` from the reviewed template.
    For public projects, use the local `.template/ci.public.yml` and
-   `.template/renovate.public.json` variants; private catalog callers require access.
+   `.template/renovate.public.json` variants; the private Renovate preset requires access.
 3. Update `.template/metadata.json`: keep `initialized: true`, set `project` to
    the actual `OWNER/REPO`, and set `visibility` to `private` or `public`.
 4. Add the correct remote and follow [repository setup](repository-setup.md),

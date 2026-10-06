@@ -11,19 +11,40 @@ to tailor generated-project guidance and affected checks before setup is complet
 
 ## Visibility and CI
 
-Private repositories under `spencer-life` can use the SHA-pinned workflow callers
-from `spencer-life/github-workflows` when shared-workflow access permits it.
-Public repositories cannot call that private catalog. Initialize them with
+The template uses a local, change-aware CI workflow for all repository owners and
+visibilities. Private repositories under `spencer-life` can use the Renovate
+preset from `spencer-life/github-workflows` when catalog access permits it.
+Public repositories cannot access that private catalog. Initialize them with
 `--visibility public` to install the portable local CI and public Renovate config.
-Private repositories belonging to another owner should use those same portable
-variants if catalog access is unavailable; copy them intentionally and record
+Private repositories belonging to another owner should use the public Renovate
+variant if catalog access is unavailable; copy it intentionally and record
 the choice in the project docs. Never change catalog visibility as a workaround.
 
-The portable workflow derives from catalog commit
-`d57e457e327c7bae7d36adda3ecaa27fe9e6cab2`. Shared callers use the same reviewed
-commit. Review newer source before updating the pin. Actions are SHA-pinned,
+Both CI variants retain the reviewed action pins from catalog commit
+`d57e457e327c7bae7d36adda3ecaa27fe9e6cab2`, with change routing owned by this
+template. Review newer source before updating pins. Actions are SHA-pinned,
 checkout does not persist credentials, and checks use `pull_request`, not
 `pull_request_target`. No release or deployment workflow is included.
+
+### Select checks by changed files
+
+`scripts/ci_scope.py` classifies the full PR diff, including deleted and renamed
+paths. Root Markdown files and Markdown under `docs/` qualify for docs-only
+validation. Other paths run full CI. Manual runs, missing diff context, and empty
+diffs run all checks.
+
+| Change | Checks and runner allocation |
+| --- | --- |
+| Documentation only | `core / ci`: Markdown lint, template integrity, and committed-secret scan on one runner |
+| Code/configuration or unknown paths | `core / ci`: full `mise run ci` and committed-secret scan on one runner |
+| Workflow/security inputs | Core checks plus `security / security`: actionlint and zizmor on a second runner |
+
+The secret scan always runs in core. The workflow-audit job reports skipped when
+irrelevant and allocates no runner; core failures still block merging. Keep both
+required check names. GitHub [accepts conditionally skipped jobs](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks#handling-skipped-but-required-checks).
+When adapting the project, update scope classification for new validation inputs;
+keep unknown paths conservative. CI uses `security:workflows` to avoid repeating
+the secret scan; local `mise run security` retains the complete audit.
 
 ## Settings
 
