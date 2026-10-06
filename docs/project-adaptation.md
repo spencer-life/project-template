@@ -18,6 +18,12 @@ update remaining callers, including links in `docs/stacks.md`. Decide from the
 project's scope, not the current task: backend work in a web app still retains
 its design guidance. Keep potentially applicable guidance while scope is undecided.
 
+During new UI project setup, follow [UI/UX Pro Max setup](design/ui-ux-pro-max.md)
+to install or reuse the original upstream skill on the local Codex machine.
+Retain a concise route in the generated `AGENTS.md` for new UI work or unsettled
+design direction: upstream source, `$ui-ux-pro-max`, and the documented availability
+fallback. Use it to explore the user's design goals before implementation.
+
 Rewrite the generated root `AGENTS.md` for the project rather than appending
 an application section to untouched template guidance. Preserve applicable
 secrets, validation, and authority rules. Retain [issue](issues.md), [Git workflow](git-workflow.md),
