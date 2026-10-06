@@ -1,12 +1,13 @@
 from __future__ import annotations
 
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import call, patch
 
-from scripts.security import run_security
+from scripts.security import main, run_security
 
 
 class SecurityRunnerTests(unittest.TestCase):
@@ -60,6 +61,60 @@ class SecurityRunnerTests(unittest.TestCase):
                 run_security(self.root)
         self.assertIs(caught.exception, failure)
         self.assertEqual(runner.call_count, 2)
+
+    def test_workflows_only_skips_secret_scan(self) -> None:
+        with patch("scripts.security.subprocess.run") as runner:
+            run_security(self.root, workflows=True, secrets=False)
+
+        self.assertEqual(runner.call_count, 2)
+        self.assertEqual(runner.call_args_list[0].args[0][0], "actionlint")
+        self.assertEqual(runner.call_args_list[1].args[0][0], "zizmor")
+
+    def test_workflows_only_audit_failure_propagates(self) -> None:
+        failure = subprocess.CalledProcessError(7, ["actionlint"])
+        with patch("scripts.security.subprocess.run", side_effect=failure) as runner:
+            with self.assertRaises(subprocess.CalledProcessError) as caught:
+                run_security(self.root, workflows=True, secrets=False)
+        self.assertIs(caught.exception, failure)
+        runner.assert_called_once()
+
+    def test_secrets_only_skips_workflow_validation(self) -> None:
+        with patch("scripts.security.workflow_files") as workflow_files:
+            with patch("scripts.security.subprocess.run") as runner:
+                run_security(self.root, workflows=False, secrets=True)
+
+        workflow_files.assert_not_called()
+        runner.assert_called_once_with(
+            ["gitleaks", "git", "--redact", "--no-banner", "."],
+            cwd=self.root,
+            check=True,
+        )
+
+    def test_secrets_only_failure_propagates(self) -> None:
+        failure = subprocess.CalledProcessError(5, ["gitleaks"])
+        with patch("scripts.security.subprocess.run", side_effect=failure) as runner:
+            with self.assertRaises(subprocess.CalledProcessError) as caught:
+                run_security(self.root, workflows=False, secrets=True)
+        self.assertIs(caught.exception, failure)
+        runner.assert_called_once()
+
+    def test_secrets_only_cli_selects_secret_scan(self) -> None:
+        with patch.object(sys, "argv", ["security.py", "--secrets-only"]):
+            with patch("scripts.security.Path.cwd", return_value=self.root):
+                with patch("scripts.security.run_security") as run:
+                    self.assertEqual(main(), 0)
+
+        run.assert_called_once_with(self.root, workflows=False, secrets=True)
+
+    def test_single_purpose_cli_options_are_mutually_exclusive(self) -> None:
+        with patch.object(
+            sys,
+            "argv",
+            ["security.py", "--secrets-only", "--workflows-only"],
+        ):
+            with self.assertRaises(SystemExit) as caught:
+                main()
+        self.assertEqual(caught.exception.code, 2)
 
 
 if __name__ == "__main__":

@@ -28,8 +28,9 @@ button to create a repository, then clone it.
 5. Follow [repository setup](docs/repository-setup.md) for GitHub settings,
    Renovate access, a real validation PR, and required checks.
 
-Public projects must select `--visibility public`; private projects outside
-`spencer-life` also need portable CI unless they can access the shared workflows.
+Public projects must select `--visibility public`. CI is portable across owners;
+private projects outside `spencer-life` also need the public Renovate config
+unless they can access the shared preset.
 Initialization checks the new Git remote and refuses to modify this template.
 GitHub copies files; it does **not** copy repository settings, bot access, secrets,
 or a Codex environment.

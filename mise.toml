@@ -47,6 +47,16 @@ description = "Audit workflow definitions and scan Git history for secrets"
 tools = { "aqua:rhysd/actionlint" = "1.7.12", "aqua:zizmorcore/zizmor" = "1.30.1", "aqua:gitleaks/gitleaks" = "8.30.1" }
 run = "python scripts/security.py"
 
+[tasks."security:workflows"]
+description = "Audit workflow definitions; CI core already scans committed secrets"
+tools = { "aqua:rhysd/actionlint" = "1.7.12", "aqua:zizmorcore/zizmor" = "1.30.1" }
+run = "python scripts/security.py --workflows-only"
+
+[tasks."security:secrets"]
+description = "Scan committed Git history for secrets"
+tools = { "aqua:gitleaks/gitleaks" = "8.30.1" }
+run = "python scripts/security.py --secrets-only"
+
 [task_templates.issues]
 tools = { "github:mitsuhiko/gh-issue-sync" = "0.3.0" }
 
