@@ -14,6 +14,12 @@ Refinements preserve identity and behavior; redesigns preserve product facts and
 constraints while establishing a replacement direction. Missing `DESIGN.md`
 alone does not mean the project has no established design.
 
+For new UI repositories, follow [UI/UX Pro Max setup and exploration](ui-ux-pro-max.md)
+before implementation. For an unsettled visual direction, use the skill's searches
+to compare relevant options against user goals and existing context, then carry
+the selected direction into Impeccable and editable Figma work. Keep established
+design decisions when the request calls for refinement.
+
 For providers supporting it, run their documented context loader once per
 session from the project root, using the selected skill's base directory and a
 focused target. If execution is unavailable, read existing context directly and

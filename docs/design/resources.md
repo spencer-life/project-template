@@ -8,6 +8,7 @@ does not mean a tool is installed, enabled, or callable.
 
 | Resource | Trigger and responsibility |
 | --- | --- |
+| [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | New UI repository setup and early exploration of styles, palettes, typography, and product patterns from user goals. Use the original upstream skill; follow [setup and exploration](ui-ux-pro-max.md). |
 | [Impeccable](https://impeccable.style/docs/) | Default workflow for applicable UI design, iteration, critique, and polish. Load enabled skill guidance and relevant stages; generated context and checks supplement project truth. |
 | [Figma MCP](https://developers.figma.com/docs/figma-mcp-server/) | Substantial design with available access: editable frames, components, variables, states, and design context. Follow installed Figma skill prerequisites. |
 | [Tinte](https://github.com/Railly/tinte) | Optional semantic theme/token reference; preserve the existing brand. |
