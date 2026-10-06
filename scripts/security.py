@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import subprocess
 import sys
 from pathlib import Path
@@ -26,20 +27,41 @@ def workflow_files(root: Path) -> list[str]:
     return [*files, PUBLIC_WORKFLOW]
 
 
-def run_security(root: Path) -> None:
-    files = workflow_files(root)
-    commands = (
-        ["actionlint", *files],
-        ["zizmor", "--offline", "--no-progress", *files],
-        ["gitleaks", "git", "--redact", "--no-banner", "."],
-    )
-    for command in commands:
-        subprocess.run(command, cwd=root, check=True)
+def run_security(root: Path, *, workflows: bool = True, secrets: bool = True) -> None:
+    if workflows:
+        files = workflow_files(root)
+        commands = (
+            ["actionlint", *files],
+            ["zizmor", "--offline", "--no-progress", *files],
+        )
+        for command in commands:
+            subprocess.run(command, cwd=root, check=True)
+    if secrets:
+        subprocess.run(
+            ["gitleaks", "git", "--redact", "--no-banner", "."],
+            cwd=root,
+            check=True,
+        )
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    audit_mode = parser.add_mutually_exclusive_group()
+    audit_mode.add_argument(
+        "--workflows-only",
+        action="store_true",
+        help="run workflow audits without scanning Git history for secrets",
+    )
+    audit_mode.add_argument(
+        "--secrets-only",
+        action="store_true",
+        help="scan Git history for secrets without running workflow audits",
+    )
+    args = parser.parse_args()
     try:
-        run_security(Path.cwd())
+        run_security(
+            Path.cwd(), workflows=not args.secrets_only, secrets=not args.workflows_only
+        )
     except subprocess.CalledProcessError as exc:
         print(
             f"security check failed: {exc.cmd[0]} exited with {exc.returncode}",
