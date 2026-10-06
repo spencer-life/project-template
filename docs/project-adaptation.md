@@ -21,8 +21,10 @@ its design guidance. Keep potentially applicable guidance while scope is undecid
 During new UI project setup, follow [UI/UX Pro Max setup](design/ui-ux-pro-max.md)
 to install or reuse the original upstream skill on the local Codex machine.
 Retain a concise route in the generated `AGENTS.md` for new UI work or unsettled
-design direction: upstream source, `$ui-ux-pro-max`, and the documented availability
-fallback. Use it to explore the user's design goals before implementation.
+design direction: upstream source, explicit `$ui-ux-pro-max` invocation, and the
+documented availability fallback. Keep the global skill's
+`policy.allow_implicit_invocation: false` setting after setup and updates. Use it
+to explore the user's design goals before implementation.
 
 Rewrite the generated root `AGENTS.md` for the project rather than appending
 an application section to untouched template guidance. Preserve applicable

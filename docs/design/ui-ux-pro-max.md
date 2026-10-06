@@ -20,16 +20,32 @@ npx ui-ux-pro-max-cli@latest init --ai codex --global
 `--global` installs on the local machine under the user's home directory; it is
 not a repository-scoped install. The reviewed Codex target is
 `~/.agents/skills/ui-ux-pro-max/`, including `SKILL.md`, scripts, and data. Verify
-the actual installer output and installed paths. Keep the upstream files intact;
-do not rewrite the skill, maintain a template fork, or copy its body into project
-guidance. Avoid forcing an overwrite of an existing installation.
+the actual installer output and installed paths. Keep the upstream `SKILL.md`,
+scripts, and data intact; do not maintain a template fork or copy its body into
+project guidance. Avoid forcing an overwrite of an existing installation.
+
+Keep the global skill explicit-only so it cannot activate implicitly in unrelated
+projects. After installing or reusing it, ensure its `agents/openai.yaml` contains:
+
+```yaml
+policy:
+  allow_implicit_invocation: false
+```
+
+Create this host metadata file if absent; otherwise merge only this policy value,
+preserving other metadata and a recovery copy before changing it. This invocation
+setting is the intended local configuration; the upstream skill content stays
+unchanged. Verify it after updates or reinstallations as well. OpenAI documents
+that [explicit skill invocation still works with this policy](https://learn.chatgpt.com/docs/build-skills#optional-metadata).
 
 Read the installed `SKILL.md` and needed references before use. The bundled
 search scripts require Python 3; this template already pins Python through mise.
 Follow the installed skill's prerequisites and fallback when searches cannot run.
-Restart Codex if required for discovery, then verify skill availability. Invoke
-`$ui-ux-pro-max` with the design request when exposed, or apply the full installed
-guidance manually as described in [skill discovery](../skills.md).
+Restart Codex if required for discovery, then verify skill availability and the
+explicit-only policy. For applicable design work, include `$ui-ux-pro-max` in the
+task or delegation input. When native invocation is unavailable, follow the
+selected-skill authority and manual-guidance rules in [skill discovery](../skills.md).
+Keep implicit invocation disabled.
 
 Keep this machine setup separate from `mise run setup` and CI. A global install
 does not travel with Git clones or establish availability in Cloud or a teammate's
