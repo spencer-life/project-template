@@ -65,7 +65,7 @@ For a public target, use `--public` and later `--visibility public` in both
 initializer commands. Do not add `--source`, a README, a license, or
 `--include-all-branches`; avoid ambiguous clone paths. Inspect partial creation
 instead of retrying blindly. Private repos outside `spencer-life` may need the
-portable workflow variants; see [repository setup](repository-setup.md) without
+public Renovate preset; see [repository setup](repository-setup.md) without
 changing visibility to get catalog access.
 
 Use the fresh clone as the target checkout; do not retarget or remove any
