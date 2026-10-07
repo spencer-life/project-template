@@ -20,9 +20,11 @@ Private repositories belonging to another owner should use the public Renovate
 variant if catalog access is unavailable; copy it intentionally and record
 the choice in the project docs. Never change catalog visibility as a workaround.
 
-Both CI variants retain the reviewed action pins from catalog commit
+Both CI variants originate from reviewed catalog commit
 `d57e457e327c7bae7d36adda3ecaa27fe9e6cab2`, with change routing owned by this
-template. Review newer source before updating pins. Actions are SHA-pinned,
+template. Their mise-action pin is reviewed `v5.1.1`, commit
+`2d8d4cafcbd33be2ea37d2b6f5ad595363d1f1ca` (Node 24 action runtime).
+Review newer source before updating pins. Actions are SHA-pinned,
 checkout does not persist credentials, and checks use `pull_request`, not
 `pull_request_target`. No release or deployment workflow is included.
 

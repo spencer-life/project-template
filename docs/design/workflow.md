@@ -1,31 +1,32 @@
-# Design context, Impeccable, and Figma
+# Design context and focused iteration
 
-Use [the design router](../design.md) to select the relevant work. Reuse one
-enabled Impeccable provider and its actual skill directory; a global skill and a
-plugin can ship different versions. Load that provider's full `SKILL.md` and
-only the applicable playbook. Preserve its invocation policy using [skill discovery](../skills.md).
-A route in this repository is guidance, not proof of native activation or access.
+Use [the design router](../design.md) to select relevant work. Reuse one enabled
+Impeccable provider and its actual skill directory; a global skill and a plugin
+can ship different versions. Load its full `SKILL.md` and only the applicable
+playbook. Follow [skill discovery](../skills.md) for invocation and fallbacks;
+a repository route is not proof of native activation or tool access.
 
 ## Establish and preserve context
 
-Inspect the target surface, product truth, incumbent implementation, design
-files, and relevant screenshots before choosing preserve, extend, or redesign.
-Refinements preserve identity and behavior; redesigns preserve product facts and
+Inspect the target surface, product truth, incumbent implementation, design files,
+and relevant screenshots before choosing preserve, extend, or redesign.
+Refinements preserve identity and behavior. Redesigns preserve product facts and
 constraints while establishing a replacement direction. Missing `DESIGN.md`
 alone does not mean the project has no established design.
 
-For new UI repositories, follow [UI/UX Pro Max setup and exploration](ui-ux-pro-max.md)
-before implementation. For an unsettled visual direction, use the skill's searches
-to compare relevant options against user goals and existing context, then carry
-the selected direction into Impeccable and editable Figma work. Keep established
-design decisions when the request calls for refinement.
+For new UI, complete the applicable [design setup](setup.md). When direction is
+unsettled, compare a few meaningfully different options against the user's goals
+and recommend one. Use [UI/UX Pro Max](ui-ux-pro-max.md) or other reference tools
+only when they help answer that question. Do not turn exploration into mandatory
+wireframes, multiple tool imports, or an approval round for every routine choice.
+Honor the [stack decision boundary](../stacks.md#add-the-stack-the-project-needs).
 
 For providers supporting it, run their documented context loader once per
 session from the project root, using the selected skill's base directory and a
 focused target. If execution is unavailable, read existing context directly and
 report loader, detector, and hook verification as unavailable. Follow the loaded
 version's stale-context instructions; diagnosis does not authorize unrelated
-repairs. Read its craft guidance immediately before UI edits.
+repairs. Read relevant craft guidance immediately before UI edits.
 
 | Record | Ownership |
 | --- | --- |
@@ -33,94 +34,114 @@ repairs. Read its craft guidance immediately before UI edits.
 | `DESIGN.md` or established design documentation | Shared visual rules, actual tokens, components, and references |
 | `.impeccable/design.json` | Generated companion metadata; use the selected tool's writer |
 | `.impeccable/surfaces/` | Surface-specific purpose and direction when supported |
-| Figma file | Editable designs, variants, variables, and meaningful interaction states |
+| A selected Figma or MagicPath project | Editable design work when used; record its actual URL and status |
 
-Keep these records consistent rather than maintaining conflicting design
-systems. Record the Figma URL/node and component/token mappings in project
-context. Track durable facts and supported shared configuration; keep local
-consent, caches, credentials, and host trust out of shared design records.
+Keep these records consistent rather than maintaining conflicting design systems.
+Document chosen themes, typography, component/primitive flavor, and meaningful
+interaction exceptions. Preserve the deliberate [Inter preference](../design.md).
+Keep local consent, caches, credentials, and host trust out of shared records.
 [Impeccable context](https://impeccable.style/docs/context/).
 
 Impeccable's current document workflow follows the [Google Labs DESIGN.md format](https://github.com/google-labs-code/design.md).
-That format is evolving; retain established project conventions and use the
-selected provider's compatible schema. When adopting it, pin the reviewed
-`@google/design.md` linter with the project's package manager and expose its real
-lint command through mise. The upstream example is
-`npx @google/design.md lint DESIGN.md`; adapt execution to [the project's dependency owner](../stacks.md).
-It validates the document/schema and supported token/contrast checks, not the
-rendered application. Keep optional tool-specific details in their supported
-companions, not competing token definitions.
+Retain established project conventions and the selected provider's compatible
+schema. When adopting its linter, pin the reviewed `@google/design.md` with the
+project's package owner and expose its real command through mise. The upstream
+example is `npx @google/design.md lint DESIGN.md`; it validates supported document
+and token checks, not the rendered application. Avoid competing token definitions.
+
+## Choose the smallest useful design surface
+
+Use a runnable representative screen when interaction, layout responsiveness,
+or actual component behavior is the question. Use Figma or MagicPath when editable
+visual exploration or a requested design artifact is the goal and the tools have
+working access. A screenshot or generated reference can guide direction but is
+not an editable interface or tested implementation. Do not require a round trip
+through every design tool before writing code.
+
+Start with realistic content and the important states. Resolve the direction on
+one screen or flow before expanding across the application. Small refinements
+can use existing context and go straight to a scoped edit and verification.
+Preserve earlier variants unless their removal is requested. Record useful
+references and decisions so the next session does not restart exploration.
+
+When using Figma, reuse the existing file/library and conventions. Use native
+frames, components, variants, variables, and meaningful responsive/interaction
+states rather than describing a flattened image as editable UI. Load the
+applicable installed Figma skills before native writes or design-to-code reads.
+Inspect actual tool schemas and access; capture-to-design has host limitations.
+Use Code Connect or component mappings when they materially improve reuse.
+Adapt generated code to the project's components and reconcile meaningful design
+changes. If writes are unavailable, report that boundary without claiming the
+Figma record was updated. [Figma tool guidance](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/).
+
+For other design tools, apply the same boundaries: inspect the actual supported
+operations, preserve existing work, record the selected artifact, and validate
+any exported code in the application rather than treating the export as finished.
+
+## Implement with clear owners
+
+Before applicable web-feature implementation, use Modern Web Guidance to search
+and retrieve the relevant platform pattern, checking browser targets/fallbacks.
+For an adopted Fluid interface, use its [stack and component recipe](fluid.md),
+read the matching craft section, and compose only the pieces that screen needs.
+Use React Best Practices for fitting rendering and data-flow concerns, not to
+impose Next.js on a Vite app. [Resource routing](resources.md) resolves overlap.
+
+One existing set of tokens and intentional decisions controls the result. A
+platform guide is not a reason to swap out an established primitive, nor is a
+generic aesthetic warning a reason to replace Inter or retime approved motion.
+Correctness and accessibility issues still need evidence-based resolution.
 
 ## Choose the relevant Impeccable work
 
 These are agent requests using a supported Codex skill selector, not shell
-commands. Use the actual exposed selector if the provider is namespaced. Other
-hosts follow [skill discovery](../skills.md) for native or manual guidance.
+commands. Use the actual exposed selector if the provider is namespaced.
 
 | Request | When it fits |
 | --- | --- |
-| `$impeccable init` | Capture missing or materially changed product context; it does not choose a visual system |
+| `$impeccable init` | Capture missing or materially changed product context |
 | `$impeccable shape` or new-work playbook | Establish a new surface or redesign direction |
-| `$impeccable document` | Capture an existing design system from actual code |
-| `$impeccable extract` | Consolidate reusable tokens/components when needed |
-| `$impeccable live` / supported variant commands | Iterate alternatives in a runnable browser with the provider's overlay support |
-| `$impeccable critique` / `$impeccable audit` | UX/visual review or technical quality review, respectively |
-| Targeted fix/refinement, then `$impeccable polish` | Resolve actual findings and finish within scope |
-| `$impeccable doctor` | Requested setup/drift diagnosis; may perform documented mechanical repairs |
+| `$impeccable document` | Capture the design system already present in code |
+| `$impeccable extract` | Consolidate proven reusable tokens/components when needed |
+| `$impeccable live` / supported variant commands | Iterate alternatives with verified runtime/browser support |
+| `$impeccable critique` / `$impeccable audit` | Visual/UX review or technical quality review |
+| Targeted refinement, then `$impeccable polish` | Resolve actual findings and finish within scope |
+| `$impeccable doctor` | Requested setup/drift diagnosis with its documented repair boundaries |
 
-Select stages for the task; a small refinement can proceed from incumbent
-context without a full workshop. Use realistic content, appropriate assets, and
-one representative screen/flow before broad expansion. Impeccable Live requires
-its documented runtime/browser support; a runnable page alone does not establish
-an active overlay. Ordinary browser inspection is the fallback.
-[Current playbooks](https://github.com/pbakaus/impeccable), [doctor](https://impeccable.style/docs/doctor/).
+These are alternatives for a task, not a checklist to execute in full. For Fluid
+motion, use its measured review; for composition, hierarchy, content, and broader
+UX use Impeccable. Combine duplicate findings and recheck changed behavior. Add
+independent technical or visual review when it provides different evidence.
+[Current playbooks](https://github.com/pbakaus/impeccable), [browser verification](verification.md).
 
-## Editable Figma before substantial implementation
-
-For substantial new UI or redesigns, default to developing the editable design
-in Figma before implementation when tools and file access support it. Reuse the
-existing file/library and conventions; organize native frames, components,
-variants, styles/variables, and relevant responsive/interaction states so the
-user can revisit the design. For small changes, use the existing design and
-update only meaningful affected records.
-
-A generated image can help establish direction or serve as a reference layer;
-it is not editable UI. Use native Figma creation/editing tools for editable
-structure. Capture-to-design operations have client/platform limitations and
-should not be assumed to create a new design from scratch. Inspect actual
-schemas, access, and available skills before choosing a tool.
-
-Load the applicable Figma skills: new-file creation, composed-design creation,
-`figma-use` before native writes, and design-to-code before fetching implementation
-context. Use design-system/library queries and Code Connect when mappings
-materially improve reuse. Adapt generated examples to the approved framework,
-real project components, and existing tokens; verify the result in the app.
-Keep meaningful code, Figma, and documented decisions reconciled. If editable
-writes are unavailable, record the limitation and prepare a reviewable design or
-handoff without claiming the Figma record is complete.
-[Figma tools and prompts](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/).
+Impeccable Live needs its documented runtime/browser support; a runnable page
+alone does not establish an active overlay. Ordinary browser inspection is the
+fallback. Report exactly which checks ran and what remains unverified.
 
 ## Enable applicable automatic checks
 
-During applicable project setup, invoke `$impeccable hooks on`, then
-`$impeccable hooks status` using the selected provider's hook playbook. Review
-its project changes and dependencies. Host support, executable scripts, plugin
-enablement, and hook trust are separate prerequisites: installing a plugin or
-writing hook configuration does not prove execution. Codex skips untrusted
-non-managed plugin hooks until the user reviews/trusts the current definition.
-Where required, prepare the concrete definition for the user's host trust step
-in Settings → Hooks or `/hooks`; never bypass it.
+Hooks are optional project/host setup, not a prerequisite for designing. When
+selected and supported, invoke `$impeccable hooks on`, then `$impeccable hooks status`
+using the selected provider's playbook. Review generated configuration and
+dependencies; do not install duplicate hooks. Host support, executable scripts,
+plugin enablement, and hook trust are separate prerequisites.
+
+Where Codex requires it, prepare the actual hook definition for the user's
+review/trust step in Settings → Hooks or `/hooks`; never bypass that step or
+pretrust hooks in the template. Installing a plugin or writing configuration
+does not prove execution. Verify detector output after an applicable edit;
+silence is inconclusive. Record configured versus observed checks separately and
+use supported manual scans if automatic hooks cannot run.
 [Impeccable hooks](https://impeccable.style/docs/hooks/), [OpenAI hook support](https://developers.openai.com/plugins/build/plugins).
 
-Verify relevant detector execution after an actual applicable UI edit and
-inspect its result; silence is inconclusive. Record configured versus observed
-checks separately. Use supported manual scans and normal validation if the host
-cannot execute hooks. Keep detectors focused on affected UI, avoid duplicate
-hook installations, and add CI checks only for a real project need. Follow the
-provider's bounded review policy while resolving required findings and gates.
+Keep detectors focused, preserve intentional choices with narrow supported
+exceptions, and retain required quality checks. Do not suppress accessibility
+or broad categories merely to produce a clean report. Add browser CI only for
+meaningful repeatable coverage, not every optional design tool.
 
 ## Workflow overview
 
-![Flowchart showing how context, unresolved choices, scope, Figma access, implementation, and review shape the design workflow.](flowchart.svg)
+![Read context, explore only when needed, implement one representative flow with task-specific guidance, verify the experience, and preserve the decisions.](flowchart.svg)
 
-[Open the editable HTML source](flowchart.html).
+[Open the accessible HTML view](flowchart.html). The SVG is the single editable
+diagram source; the HTML view does not maintain a second copy.
