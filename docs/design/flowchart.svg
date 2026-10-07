@@ -1,134 +1,74 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="600" viewBox="0 0 720 600" role="img" aria-labelledby="flowchart-title flowchart-desc" id="flowchart-root">
-          <title id="flowchart-title">Design workflow</title>
-          <desc id="flowchart-desc">A design workflow that holds unresolved substantial stack choices for the user's decision, then routes small refinements or substantial design work through the appropriate design, implementation, and review steps.</desc>
-          <!--
-            Diagram Design v2.6.51 source: assets/template.html and references/type-flowchart.md.
-            Copyright (c) 2025 Cathryn Lavery. Licensed under the MIT License.
-            Permission is hereby granted, free of charge, to any person obtaining a copy
-            of this software and associated documentation files (the "Software"), to deal
-            in the Software without restriction, including without limitation the rights
-            to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-            copies of the Software, and to permit persons to whom the Software is
-            furnished to do so, subject to the following conditions:
-            The above copyright notice and this permission notice shall be included in all
-            copies or substantial portions of the Software.
-            THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-            IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-            FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-            AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-            LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-            OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-            SOFTWARE.
-          -->
-          <defs>
-      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
-      #flowchart-root { color-scheme: light;
-      --paper: #f5f5f5;
-      --ink: #2d3142;
-      --muted: #4f5d75;
-      --soft: #7a8399;
-      --rule: rgba(45, 49, 66, 0.12);
-      --accent: #eb6c36;
-      --accent-tint: rgba(235, 108, 54, 0.08); }
-      #flowchart-root { color: var(--ink); font-family: 'Geist', Arial, sans-serif; }
-      #flowchart-root figure { margin: 0; }
-      #flowchart-root .diagram-container { width: 100%;
-      max-width: 720px;
-      min-width: 0;
-      overflow-x: auto;
-      overscroll-behavior-inline: contain;
-      scrollbar-gutter: stable; }
-      #flowchart-root .diagram-container:focus-visible { outline: 2px solid var(--accent);
-      outline-offset: 3px; }
-      #flowchart-root figcaption { max-inline-size: 72ch;
-      margin-block-start: 12px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.55; }
-      #flowchart-root .diagram-container { overflow-x: visible; }</style>
-            <marker id="flowchart-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-              <polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/>
-            </marker>
-            <marker id="flowchart-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-              <polygon points="0 0, 8 3, 0 6" fill="#eb6c36"/>
-            </marker>
-            <marker id="flowchart-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-              <polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
-            </marker>
-          </defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="760" viewBox="0 0 800 760" role="img" aria-labelledby="flowchart-title flowchart-desc">
+  <title id="flowchart-title">Focused design workflow</title>
+  <desc id="flowchart-desc">Read product and design context. Explore only when direction is unsettled, using an appropriate medium. Select guidance for the actual task and stack. Implement a representative screen or flow. Verify behavior, accessibility, and visual quality with distinct checks. Fix observed problems and preserve decisions. Refinements reuse existing context; no design tool or custom registry is a mandatory step.</desc>
+  <!--
+    Replaces the template's Diagram Design-derived workflow illustration.
+    Original attribution retained:
+    Copyright (c) 2025 Cathryn Lavery. Licensed under the MIT License.
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+  -->
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M1 1 L7 4 L1 7" fill="none" stroke="#65656b" stroke-width="1.5"/>
+    </marker>
+    <style>
+      text { font-family: Inter, Arial, sans-serif; fill: #252529; }
+      .heading { font-size: 20px; font-weight: 600; }
+      .body { font-size: 15px; fill: #505057; }
+      .number { font-size: 17px; font-weight: 600; }
+      .arrow { fill: none; stroke: #65656b; stroke-width: 2; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="800" height="760" fill="#f6f5f3"/>
+  <path class="arrow" d="M400 140 V174"/>
+  <path class="arrow" d="M400 274 V308"/>
+  <path class="arrow" d="M400 408 V442"/>
+  <path class="arrow" d="M400 560 V594"/>
 
-          <rect width="720" height="600" fill="#f5f5f5"/>
+  <rect x="36" y="40" width="728" height="100" rx="12" fill="#ffffff"/>
+  <text x="58" y="74" class="number">1</text>
+  <text x="92" y="74" class="heading">Read context; resolve the actual question</text>
+  <text x="92" y="102" class="body">Preserve established choices. Explore only an unsettled direction.</text>
+  <text x="92" y="123" class="body">Use code, references, or an editable design tool when it helps.</text>
 
-          <!-- Orthogonal connectors are painted before nodes. -->
-          <path d="M360 80 H400" fill="none" stroke="#eb6c36" stroke-width="1.5" marker-end="url(#flowchart-arrow-accent)"/>
-          <path d="M240 120 V152" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flowchart-arrow)"/>
-          <path d="M540 112 V128 Q540 136 532 136 H408 Q400 136 400 144 V188 Q400 196 392 196 H360" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flowchart-arrow)"/>
-          <path d="M120 196 H48 Q40 196 40 204 V488 Q40 496 48 496 H120" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flowchart-arrow)"/>
-          <path d="M240 240 V272" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flowchart-arrow)"/>
-          <path d="M240 328 V360" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flowchart-arrow)"/>
-          <path d="M360 400 H512 Q520 400 520 408 V448 Q520 456 512 456 H288 Q280 456 280 464 V472" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flowchart-arrow)"/>
-          <path d="M240 440 V456 Q240 464 232 464 H208 Q200 464 200 472" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flowchart-arrow)"/>
-          <path d="M360 496 H400" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#flowchart-arrow)"/>
+  <rect x="36" y="174" width="728" height="100" rx="12" fill="#ffffff"/>
+  <text x="58" y="208" class="number">2</text>
+  <text x="92" y="208" class="heading">Select guidance for the task and stack</text>
+  <text x="92" y="236" class="body">Impeccable: visual/UX. Fluid: adopted interaction system.</text>
+  <text x="92" y="257" class="body">Modern Web: browser implementation. React: relevant performance.</text>
 
-          <!-- Branch labels: each sits beside its stroke with an opaque paper mask. -->
-          <rect x="368" y="60" width="26" height="12" rx="2" fill="#f5f5f5"/>
-          <text x="381" y="69" fill="#4f5d75" font-size="8" font-family="'Geist Mono', 'Courier New', monospace" text-anchor="middle" letter-spacing="0.06em">YES</text>
+  <rect x="36" y="308" width="728" height="100" rx="12" fill="#ffffff"/>
+  <text x="58" y="342" class="number">3</text>
+  <text x="92" y="342" class="heading">Implement one representative screen or flow</text>
+  <text x="92" y="370" class="body">Use real content, existing tokens, and only needed components.</text>
+  <text x="92" y="391" class="body">Inspect registry changes; preserve customized source and lockfiles.</text>
 
-          <rect x="250" y="126" width="28" height="12" rx="2" fill="#f5f5f5"/>
-          <text x="264" y="135" fill="#4f5d75" font-size="8" font-family="'Geist Mono', 'Courier New', monospace" text-anchor="middle" letter-spacing="0.06em">NO</text>
+  <rect x="36" y="442" width="728" height="118" rx="12" fill="#ffffff"/>
+  <text x="58" y="476" class="number">4</text>
+  <text x="92" y="476" class="heading">Verify the experience, not just the source</text>
+  <text x="92" y="504" class="body">Behavior, states, keyboard, touch, contrast, and reduced motion.</text>
+  <text x="92" y="525" class="body">Measure Fluid interactions; critique broader UX with Impeccable.</text>
+  <text x="92" y="546" class="body">Combine duplicate findings and disclose unavailable checks.</text>
 
-          <rect x="48" y="334" width="44" height="12" rx="2" fill="#f5f5f5"/>
-          <text x="70" y="343" fill="#4f5d75" font-size="8" font-family="'Geist Mono', 'Courier New', monospace" text-anchor="middle" letter-spacing="0.06em">SMALL</text>
-
-          <rect x="154" y="250" width="76" height="12" rx="2" fill="#f5f5f5"/>
-          <text x="192" y="259" fill="#4f5d75" font-size="8" font-family="'Geist Mono', 'Courier New', monospace" text-anchor="middle" letter-spacing="0.06em">SUBSTANTIAL</text>
-
-          <rect x="396" y="380" width="84" height="12" rx="2" fill="#f5f5f5"/>
-          <text x="438" y="389" fill="#4f5d75" font-size="8" font-family="'Geist Mono', 'Courier New', monospace" text-anchor="middle" letter-spacing="0.06em">EDITABLE FIGMA</text>
-
-          <rect x="144" y="446" width="88" height="12" rx="2" fill="#f5f5f5"/>
-          <text x="188" y="455" fill="#4f5d75" font-size="8" font-family="'Geist Mono', 'Courier New', monospace" text-anchor="middle" letter-spacing="0.04em">FALLBACK</text>
-
-          <!-- Context / unresolved stack decision. -->
-          <polygon points="240,40 360,80 240,120 120,80" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-          <text x="240" y="68" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', Arial, sans-serif" text-anchor="middle">Review context</text>
-          <text x="240" y="81" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', Arial, sans-serif" text-anchor="middle">new / unresolved</text>
-          <text x="240" y="94" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', Arial, sans-serif" text-anchor="middle">substantial stack choice?</text>
-
-          <!-- Consequential approval boundary. -->
-          <rect x="400" y="48" width="280" height="64" rx="6" fill="#eb6c36" fill-opacity="0.08" stroke="#eb6c36" stroke-width="1.2"/>
-          <text x="540" y="75" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', Arial, sans-serif" text-anchor="middle">Recommend fit + tradeoffs</text>
-          <text x="540" y="93" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Courier New', monospace" text-anchor="middle">wait for the user's decision</text>
-
-          <!-- Scope decision. -->
-          <polygon points="240,152 360,196 240,240 120,196" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-          <text x="240" y="200" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', Arial, sans-serif" text-anchor="middle">Design scope?</text>
-
-          <!-- Direction can use a mockup, without making image generation a dependency. -->
-          <rect x="112" y="272" width="256" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-          <text x="240" y="294" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', Arial, sans-serif" text-anchor="middle">Set design direction</text>
-          <text x="240" y="312" fill="#4f5d75" font-size="8" font-family="'Geist Mono', 'Courier New', monospace" text-anchor="middle">mock up if useful &amp; available</text>
-
-          <!-- Figma branch. -->
-          <polygon points="240,360 360,400 240,440 120,400" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-          <text x="240" y="395" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', Arial, sans-serif" text-anchor="middle">Figma tools +</text>
-          <text x="240" y="410" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', Arial, sans-serif" text-anchor="middle">design write access?</text>
-
-          <!-- Shared implementation and review. -->
-          <rect x="120" y="472" width="240" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-          <text x="240" y="492" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', Arial, sans-serif" text-anchor="middle">Implement representative flow</text>
-          <text x="240" y="508" fill="#4f5d75" font-size="8" font-family="'Geist Mono', 'Courier New', monospace" text-anchor="middle">Impeccable defaults where applicable</text>
-
-          <rect x="400" y="472" width="280" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-          <text x="540" y="492" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', Arial, sans-serif" text-anchor="middle">Review, fix, reconcile design context</text>
-          <text x="540" y="508" fill="#4f5d75" font-size="8" font-family="'Geist Mono', 'Courier New', monospace" text-anchor="middle">states · responsive · keyboard · a11y · motion</text>
-
-          <!-- Horizontal legend strip. -->
-          <line x1="40" y1="540" x2="680" y2="540" stroke="#2d3142" stroke-opacity="0.12" stroke-width="0.8"/>
-          <text x="40" y="562" fill="#4f5d75" font-size="8" font-family="'Geist Mono', 'Courier New', monospace" letter-spacing="0.14em">SHAPE KEY</text>
-          <polygon points="172,552 184,560 172,568 160,560" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-          <text x="194" y="563" fill="#4f5d75" font-size="8.5" font-family="'Geist', Arial, sans-serif">Decision</text>
-          <rect x="292" y="556" width="24" height="12" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-          <text x="326" y="563" fill="#4f5d75" font-size="8.5" font-family="'Geist', Arial, sans-serif">Action</text>
-        </svg>
+  <rect x="36" y="594" width="728" height="100" rx="12" fill="#e8ece9"/>
+  <text x="58" y="628" class="number">5</text>
+  <text x="92" y="628" class="heading">Fix, recheck, and preserve decisions</text>
+  <text x="92" y="656" class="body">Expand only after the direction works. Keep one source of design truth.</text>
+  <text x="92" y="677" class="body">Small refinements take the short path; tools are not mandatory stages.</text>
+  <text x="400" y="735" class="body" text-anchor="middle">No compulsory Figma step. No new registry service. No blanket skill audit.</text>
+</svg>

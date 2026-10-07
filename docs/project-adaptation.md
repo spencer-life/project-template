@@ -13,18 +13,21 @@ template defaults or stale facts.
 
 For UI projects, retain and tailor applicable design references, preserve actual
 design context, and adapt the [design route](design.md) to the project. For an
-established non-UI project, remove the root design route and unused design docs;
+established non-UI project, remove the root design route, unused design docs, and
+unused design-tool configuration such as the template's `.impeccable/config.json`;
 update remaining callers, including links in `docs/stacks.md`. Decide from the
 project's scope, not the current task: backend work in a web app still retains
 its design guidance. Keep potentially applicable guidance while scope is undecided.
 
-During new UI project setup, follow [UI/UX Pro Max setup](design/ui-ux-pro-max.md)
-to install or reuse the original upstream skill on the local Codex machine.
-Retain a concise route in the generated `AGENTS.md` for new UI work or unsettled
-design direction: upstream source, explicit `$ui-ux-pro-max` invocation, and the
-documented availability fallback. Keep the global skill's
-`policy.allow_implicit_invocation: false` setting after setup and updates. Use it
-to explore the user's design goals before implementation.
+During new UI project setup, follow [Design setup](design/setup.md) to install or
+reuse the applicable upstream guidance. Retain short triggers, sources/selectors,
+and availability fallbacks in the generated `AGENTS.md`. For compatible React
+apps adopting Fluid, configure its registry and selected components in the actual
+app; do not add an app scaffold or a custom registry to the neutral foundation.
+Preserve Inter as the starting preference unless project-specific choices differ.
+Verify portable skill resources, runtime access, and actual checks separately;
+a global installation is not Cloud setup. UI/UX Pro Max and editable design
+tools are optional, and existing invocation restrictions remain in force.
 
 Rewrite the generated root `AGENTS.md` for the project rather than appending
 an application section to untouched template guidance. Preserve applicable
