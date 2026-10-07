@@ -10,7 +10,7 @@ normal CI validates reproducibility; live registry checks require network access
 
 The initial adapter inventories root `mise.toml` tools, including task/template
 pins, root npm v2/v3 lockfiles, and root pnpm/aube lockfiles through the
-project-pinned `aube list --json --depth 0` inventory. Exactly one lockfile owner
+project-pinned `aube list --json --depth 0 --lockfile-only` inventory. Exactly one lockfile owner
 is required; no conversion or competing lockfile is created. Direct dependencies
 are queried through npm registry metadata with its native range semantics. npm queries use
 its configured registry and `--prefer-online`; mise queries bypass its versions
@@ -63,7 +63,7 @@ exit `1` means available updates, deprecation, or npm vulnerability findings nee
 review; exit `2` means incomplete, unsupported, failed source queries, or invalid
 holds. Network errors and unsupported lockfiles never become a clean result.
 Security uses `npm audit --package-lock-only --json` for npm lockfiles, or native
-`aube audit --json` for pnpm/aube lockfiles, separately from ordinary updates.
+`aube audit --json --audit-level info` for pnpm/aube lockfiles, separately from ordinary updates.
 Both include transitive lockfile dependencies. No audit fix is applied.
 Tool/vendor advisory review remains manual and is explicitly reported.
 
