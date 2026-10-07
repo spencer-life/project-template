@@ -64,6 +64,26 @@ can use existing context and go straight to a scoped edit and verification.
 Preserve earlier variants unless their removal is requested. Record useful
 references and decisions so the next session does not restart exploration.
 
+For new UI or a substantial redesign, work through only the stages that resolve
+the task's uncertainty: research product goals, users, constraints, and open
+questions; establish a small foundation of semantic tokens and key flows; sketch
+or wireframe only when it helps resolve uncertainty; develop high-fidelity
+design when it improves review; and build one representative real screen or
+flow when implementation is needed. Revise the foundation from what that screen
+proves, promote only recurring validated patterns to shared components, check
+real content and states, responsive behavior, accessibility, and motion, then
+stop at the agreed scope. Small refinements can use existing context and a
+scoped edit without repeating the sequence.
+
+ChatGPT can clarify goals and trade-offs; Codex can inspect and implement in the
+existing stack; MagicPath and Impeccable can support scoped exploration and
+critique; Figma can support editable design when useful and available. These
+are options, not prerequisites. This sequence is informed by a user-provided
+screenshot of Lisa Demchenko's design process; its exact post permalink was not
+provided. [Lisa's portfolio](https://www.demchenko.design/). For the same
+task-specific approach to instructions, see OpenAI's
+[guidance on lean, progressively disclosed instructions](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra).
+
 When using Figma, reuse the existing file/library and conventions. Use native
 frames, components, variants, variables, and meaningful responsive/interaction
 states rather than describing a flattened image as editable UI. Load the
