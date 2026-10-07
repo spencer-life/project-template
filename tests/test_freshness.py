@@ -255,6 +255,7 @@ class FreshnessTests(unittest.TestCase):
             "go.mod",
             "pom.xml",
             "build.gradle",
+            "build.gradle.kts",
         ):
             for nested in (False, True):
                 with (
