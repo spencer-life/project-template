@@ -20,7 +20,7 @@ UI/UX Pro Max are options, not prerequisites for implementation.
 | Task | Guidance |
 | --- | --- |
 | First UI setup, upstream skill installation, or Cloud portability | [Design setup](design/setup.md) |
-| Fluid components, registry setup, custom motion, or measured interaction review | [Fluid Functionalism](design/fluid.md): use `$fluid-functionalism` when available; otherwise read the upstream skill and relevant references |
+| Fluid components, registry setup, custom motion, or measured interaction review | [Fluid Functionalism](design/fluid.md): explicit `$fluid-functionalism` selection only; follow the [invocation policy](design/fluid.md#explicit-only-invocation) |
 | Product/design context, representative screens, critique, or hooks | [Workflow](design/workflow.md) |
 | Optional exploration of an unsettled direction | [UI/UX Pro Max](design/ui-ux-pro-max.md) |
 | Unsettled or material stack choices | [Stack selection and approval](stacks.md#add-the-stack-the-project-needs) |

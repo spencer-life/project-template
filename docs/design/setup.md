@@ -52,6 +52,11 @@ npx --yes skills@1.7.0 add GoogleChrome/modern-web-guidance --skill modern-web-g
 npx impeccable install --providers=codex --scope=project --no-hooks
 ```
 
+For Fluid, apply and verify the [explicit-only metadata policy](fluid.md#explicit-only-invocation)
+after installation, updates, or reuse, before considering skill setup complete.
+Carry that policy into the generated `AGENTS.md` route; do not rely on automatic
+selection or change other skills' invocation settings.
+
 Review current installer help/source before executing a changed version. Inspect
 what was written, including resources outside the skill folder, and record the
 resolved installer version and upstream revision. `skills-lock.json` records
