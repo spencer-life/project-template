@@ -1,24 +1,29 @@
 # Design and UI work
 
-Use this route for interface design, UX, visual changes, components, accessibility,
-and motion. Impeccable is the default for applicable UI work; choose stages for
-the task and honor project decisions and explicit direction.
+Start from the product, existing interface, and requested scope. Preserve an
+established design unless a redesign is requested. For new UI without a chosen
+font, start with **Inter**; it is an intentional preference, not a defect to
+replace for novelty. Project-specific typography and explicit user choices win.
 
-For a new UI repository, set up the original [UI/UX Pro Max skill](design/ui-ux-pro-max.md)
-on the local Codex machine and use it to explore directions from the user's goals
-before implementation. Its recommendations inform the Impeccable/Figma workflow.
+Use distinct guidance for distinct decisions: Impeccable for visual/UX judgment,
+Fluid Functionalism for the adopted interaction system, Modern Web Guidance for
+browser implementation, and React Best Practices for React performance. Load
+only what the task needs, not every skill or every audit on every edit.
 
-Substantial new UI or redesigns default to editable Figma before implementation
-when write access is available; otherwise document the fallback. Small refinements
-can use existing implementation and design context.
-
-Load only the references needed for the task:
+During new web-project setup, follow [Design setup](design/setup.md). This base
+remains stack-neutral: it does not install application components, host a registry,
+or configure a user's global tools. New compatible React apps without an existing
+component system start with Fluid, installed selectively; established apps and
+other stacks keep their chosen system. Figma, MagicPath, generated references, and
+UI/UX Pro Max are options, not prerequisites for implementation.
 
 | Task | Guidance |
 | --- | --- |
-| Context, Impeccable stages, editable Figma, or hooks | [Workflow](design/workflow.md) |
-| New UI repository setup or exploring design directions | [UI/UX Pro Max](design/ui-ux-pro-max.md) |
+| First UI setup, upstream skill installation, or Cloud portability | [Design setup](design/setup.md) |
+| Fluid components, registry setup, custom motion, or measured interaction review | [Fluid Functionalism](design/fluid.md): use `$fluid-functionalism` when available; otherwise read the upstream skill and relevant references |
+| Product/design context, representative screens, critique, or hooks | [Workflow](design/workflow.md) |
+| Optional exploration of an unsettled direction | [UI/UX Pro Max](design/ui-ux-pro-max.md) |
 | Unsettled or material stack choices | [Stack selection and approval](stacks.md#add-the-stack-the-project-needs) |
-| Tools, components, design skills, or motion | [Resource routing](design/resources.md) |
+| Skill responsibilities, component choices, or overlapping guidance | [Resource routing](design/resources.md) |
 | Browser review, accessibility, performance, or host integrations | [Verification](design/verification.md) |
-| Skill invocation, availability, or missing capabilities | [Skill discovery](skills.md) |
+| Native invocation, availability, or manual-guidance fallback | [Skill discovery](skills.md) |
