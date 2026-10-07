@@ -5,6 +5,18 @@ follow [skill discovery](../skills.md) for invocation and fallbacks. A reference
 does not mean a tool is installed, enabled, or callable. Use [design setup](setup.md)
 for missing applicable skills instead of installing whole catalogues.
 
+## UI icons
+
+Use Hugeicons as the only UI icon library. Choose official free assets, or assets
+already covered by the project's valid Hugeicons license and permitted for its
+use; do not acquire paid assets for template work. Do not use another icon
+library, emoji as UI icons, or hand-drawn, generated, or custom SVG UI icons. If
+a needed symbol is missing, choose the closest Hugeicons alternative or ask
+before using another source. This rule covers interface icons only; artwork,
+logos, charts and diagrams, and ordinary chat-status emojis are outside its
+scope. See the official [Hugeicons library](https://hugeicons.com/icons) and
+[license](https://hugeicons.com/faq/general/license).
+
 ## Owners and overlap
 
 | Resource | Trigger and responsibility |

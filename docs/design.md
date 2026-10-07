@@ -24,6 +24,7 @@ UI/UX Pro Max are options, not prerequisites for implementation.
 | Product/design context, representative screens, critique, or hooks | [Workflow](design/workflow.md) |
 | Optional exploration of an unsettled direction | [UI/UX Pro Max](design/ui-ux-pro-max.md) |
 | Unsettled or material stack choices | [Stack selection and approval](stacks.md#add-the-stack-the-project-needs) |
+| UI icon selection and use | [UI icon policy](design/resources.md#ui-icons) |
 | Skill responsibilities, component choices, or overlapping guidance | [Resource routing](design/resources.md) |
 | Browser review, accessibility, performance, or host integrations | [Verification](design/verification.md) |
 | Native invocation, availability, or manual-guidance fallback | [Skill discovery](skills.md) |
