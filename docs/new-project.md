@@ -120,6 +120,10 @@ resuming a matching initialized project—follow [project adaptation](project-ad
 to review remaining template defaults and tailor project guidance and affected
 checks before setup is complete. The initialized flag records mechanical state,
 not finished project guidance; preserve valid existing project decisions.
+After adding a chosen official scaffold, run the [bootstrap freshness
+check](dependency-freshness-check.md) before the first development commit.
+Review compatible updates, owned holds, security findings, and unsupported coverage;
+a scaffold tagged `latest` can still select older dependencies.
 Run `mise run ci` and `mise run security` after adaptation. Stage the planned
 initializer files and metadata plus reviewed adaptation files. Follow the [Git
 workflow](git-workflow.md) for PR, checks, review, and merge. Configure settings
