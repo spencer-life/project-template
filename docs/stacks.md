@@ -18,10 +18,14 @@ Record only consequential architecture choices.
 
 ## JavaScript and TypeScript
 
-Use mise to pin Node and aube. Starting versions validated during template
-creation are Node `24.21.0`, aube `2.6.0`, and optional `npm:@tanstack/intent`
-`0.5.0`; verify current support/security before starting a later project.
-Add them to `[tools]` rather than relying on a machine's active versions.
+Use mise to pin Node and aube. The template's historical starting examples,
+recorded on 2026-10-02, are Node `24.21.0`, aube `2.6.0`, and optional
+`npm:@tanstack/intent` `0.5.0`. These are dated validated examples, not evergreen
+version recommendations. Before a new project adopts them, query current official
+tool sources, review runtime support and package-manager compatibility, and choose
+supported versions deliberately. Add the chosen versions to `[tools]` rather than
+relying on a machine's active versions. Frozen setup reproduces that selection;
+it does not upgrade it or establish freshness.
 
 Use aube for dependencies and scripts. Preserve an existing supported lockfile.
 For a new project, choose `pnpm-lock.yaml` so Renovate can maintain the lockfile;
