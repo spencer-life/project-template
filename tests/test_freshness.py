@@ -169,6 +169,41 @@ class FreshnessTests(unittest.TestCase):
             self.assertEqual(report["exit_code"], 2)
             self.assertIn("nested", report["errors"][0])
 
+    def test_native_aube_inventory_and_security_keep_the_chosen_lockfile(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            self.sample(root)
+            (root / "package-lock.json").unlink()
+            (root / "pnpm-lock.yaml").write_text("lockfileVersion: 9.0\n")
+
+            def native(command, root, **kwargs):
+                if command[:2] == ["aube", "list"]:
+                    return [{"dependencies": {"is-number": {"version": "7.0.0"}}}]
+                if command[:2] == ["aube", "audit"]:
+                    return {
+                        "advisories": {"123": {"severity": "high"}},
+                        "metadata": {
+                            "vulnerabilities": {
+                                "info": 0,
+                                "low": 0,
+                                "moderate": 0,
+                                "high": 1,
+                                "critical": 0,
+                            }
+                        },
+                    }
+                return self.response(command, root, **kwargs)
+
+            with patch.object(freshness, "query", native):
+                report = freshness.inventory(root, NOW)
+            self.assertEqual(report["exit_code"], 1)
+            self.assertEqual(report["security"]["total"], 1)
+            self.assertEqual(report["application_adapter"], "aube list/audit")
+            self.assertFalse((root / "package-lock.json").exists())
+            self.assertEqual(
+                (root / "pnpm-lock.yaml").read_text(), "lockfileVersion: 9.0\n"
+            )
+
     def test_incomplete_audit_report_is_not_a_clean_security_result(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

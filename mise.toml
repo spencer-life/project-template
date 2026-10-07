@@ -86,5 +86,5 @@ extends = "issues"
 run = "gh-issue-sync push --dry-run"
 
 [tasks."deps:freshness"]
-description = "Query live upstream versions and npm lockfile security; never upgrade"
+description = "Query live upstream versions and application lockfile security; never upgrade"
 run = "python scripts/freshness.py"

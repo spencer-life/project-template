@@ -70,6 +70,8 @@ def eligible(releases: list[str], prefix: str) -> str:
 def policy(root: Path) -> dict:
     path = root / "dependency-freshness.json"
     data = json.loads(path.read_text()) if path.exists() else {}
+    if not isinstance(data, dict):
+        raise CheckError("freshness policy must be an object")
     if set(data) - {"tool_constraints", "holds"}:
         raise CheckError("unknown freshness policy field")
     if not isinstance(data.get("tool_constraints", {}), dict) or not isinstance(
@@ -183,6 +185,8 @@ def tool_inventory(root: Path, config: dict, rules: dict, today: dt.date) -> lis
 
 
 def npm_inventory(root: Path, manifest: dict, lock: dict) -> list[dict]:
+    if not isinstance(manifest, dict) or not isinstance(lock, dict):
+        raise CheckError("manifest and lockfile must be objects")
     if any(
         manifest.get(key) for key in ("workspaces", "overrides", "resolutions")
     ) or lock.get("lockfileVersion") not in {2, 3}:
@@ -259,11 +263,70 @@ def npm_inventory(root: Path, manifest: dict, lock: dict) -> list[dict]:
     return rows
 
 
-def security(root: Path, has_npm: bool) -> dict:
+def application_lock(root: Path) -> tuple[dict, bool]:
+    names = (
+        "aube-lock.yaml",
+        "pnpm-lock.yaml",
+        "bun.lock",
+        "yarn.lock",
+        "npm-shrinkwrap.json",
+        "package-lock.json",
+    )
+    found = [name for name in names if (root / name).is_file()]
+    if len(found) != 1:
+        raise CheckError(
+            "application needs exactly one supported lockfile; "
+            "missing or competing owners are unsupported"
+        )
+    if found[0] in {"package-lock.json", "npm-shrinkwrap.json"}:
+        return json.loads((root / found[0]).read_text()), False
+    if found[0] not in {"aube-lock.yaml", "pnpm-lock.yaml"}:
+        raise CheckError(
+            f"{found[0]}: unsupported; add a native inventory/audit adapter"
+        )
+    data = query(["aube", "list", "--json", "--depth", "0"], root)
+    if not isinstance(data, list) or len(data) != 1 or not isinstance(data[0], dict):
+        raise CheckError(
+            "aube list must return exactly one root project; workspaces need an adapter"
+        )
+    packages = {}
+    for section in (
+        "dependencies",
+        "devDependencies",
+        "optionalDependencies",
+        "peerDependencies",
+    ):
+        for name, entry in data[0].get(section, {}).items():
+            packages[f"node_modules/{name}"] = {"version": entry.get("version")}
+    # Normalize only in memory; never convert or create a competing lockfile.
+    return {"lockfileVersion": 3, "packages": packages}, True
+
+
+def security(root: Path, has_npm: bool, native_aube: bool = False) -> dict:
     result = {"tools": "manual vendor advisory review required; not automated"}
     if not has_npm:
         return {**result, "npm": "not applicable"}
+    if native_aube:
+        audit = query(["aube", "audit", "--json"], root, audit=True)
+        if not isinstance(audit, dict):
+            raise CheckError("aube audit returned an unsupported report")
+        counts = audit.get("metadata", {}).get("vulnerabilities", {})
+        severities = {"info", "low", "moderate", "high", "critical"}
+        if (
+            not isinstance(audit.get("advisories"), dict)
+            or set(counts) != severities
+            or any(type(n) is not int or n < 0 for n in counts.values())
+        ):
+            raise CheckError("aube audit returned an unsupported report")
+        return {
+            **result,
+            "npm": audit["advisories"],
+            "total": sum(counts.values()),
+            "adapter": "aube audit",
+        }
     audit = query(["npm", "audit", "--json", "--package-lock-only"], root, audit=True)
+    if not isinstance(audit, dict):
+        raise CheckError("npm audit returned an unsupported report")
     if not isinstance(audit.get("vulnerabilities"), dict) or not isinstance(
         audit.get("metadata", {}).get("vulnerabilities", {}).get("total"), int
     ):
@@ -317,16 +380,16 @@ def inventory(root: Path, now: dt.datetime | None = None) -> dict:
         config = tomllib.loads((root / "mise.toml").read_text())
         report["dependencies"] = tool_inventory(root, config, rules, now.date())
         has_npm = (root / "package.json").is_file()
+        native_aube = False
         if has_npm:
-            if not (root / "package-lock.json").is_file():
-                raise CheckError(
-                    "package manifest requires an npm v2/v3 lockfile adapter; "
-                    "pnpm/aube/yarn/Bun are unsupported here"
-                )
+            lock, native_aube = application_lock(root)
             report["dependencies"] += npm_inventory(
                 root,
                 json.loads((root / "package.json").read_text()),
-                json.loads((root / "package-lock.json").read_text()),
+                lock,
+            )
+            report["application_adapter"] = (
+                "aube list/audit" if native_aube else "npm lockfile/audit"
             )
         for path in (
             "pyproject.toml",
@@ -351,7 +414,7 @@ def inventory(root: Path, now: dt.datetime | None = None) -> dict:
                 apply_hold(row, holds, now.date())
             except CheckError as exc:
                 report["errors"].append(str(exc))
-        report["security"] = security(root, has_npm)
+        report["security"] = security(root, has_npm, native_aube)
     except (CheckError, OSError, ValueError, TypeError) as exc:
         report["errors"].append(str(exc))
     incomplete = report["errors"] or any(

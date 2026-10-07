@@ -9,7 +9,10 @@ rewrites requests, or upgrades dependencies. Do not add it to frozen CI installs
 normal CI validates reproducibility; live registry checks require network access.
 
 The initial adapter inventories root `mise.toml` tools, including task/template
-pins, and root npm v2/v3 `package-lock.json` direct dependencies. npm queries use
+pins, root npm v2/v3 lockfiles, and root pnpm/aube lockfiles through the
+project-pinned `aube list --json --depth 0` inventory. Exactly one lockfile owner
+is required; no conversion or competing lockfile is created. Direct dependencies
+are queried through npm registry metadata with its native range semantics. npm queries use
 its configured registry and `--prefer-online`; mise queries bypass its versions
 host with an expired remote cache. Every row records the selected request/lock
 version, current eligible release, latest available release, and the check time.
@@ -59,12 +62,13 @@ Exit `0` means current or explicitly held **within this adapter's declared scope
 exit `1` means available updates, deprecation, or npm vulnerability findings need
 review; exit `2` means incomplete, unsupported, failed source queries, or invalid
 holds. Network errors and unsupported lockfiles never become a clean result.
-npm security uses `npm audit --package-lock-only --json` separately from ordinary
-updates, including transitive lockfile dependencies. No audit fix is applied.
+Security uses `npm audit --package-lock-only --json` for npm lockfiles, or native
+`aube audit --json` for pnpm/aube lockfiles, separately from ordinary updates.
+Both include transitive lockfile dependencies. No audit fix is applied.
 Tool/vendor advisory review remains manual and is explicitly reported.
 
-pnpm/aube, Yarn, Bun, workspaces, nested manifests, alternate mise configs, complex
-tool declarations, and non-npm application ecosystems need their native
+Yarn, Bun, workspaces, nested manifests, alternate mise configs, complex
+tool declarations, overrides, and non-npm application ecosystems need their native
 inventory/security adapter. This checker does not create a competing npm lockfile
 or replace the chosen package manager. If the project needs one of these, implement
 and validate the native adapter before declaring its bootstrap review complete;
@@ -74,4 +78,6 @@ checks and verified app access.
 References: [mise remote versions](https://mise.jdx.dev/cli/ls-remote.html),
 [mise cache lifetime](https://mise.jdx.dev/configuration/settings.html#fetch_remote_versions_cache),
 [npm registry queries](https://docs.npmjs.com/cli/v11/commands/npm-view/), and
-[npm audit](https://docs.npmjs.com/cli/v11/commands/npm-audit/).
+[npm audit](https://docs.npmjs.com/cli/v11/commands/npm-audit/),
+[aube lockfiles](https://aube.sh/package-manager/lockfiles.html), and
+[aube audit](https://aube.sh/cli/audit.html).
