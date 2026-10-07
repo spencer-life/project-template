@@ -107,6 +107,10 @@ same cleanup checks. Preserve a recovery path before destructive Git operations.
 
 ## Keep repositories healthy
 
+Use the [dependency freshness policy](dependency-freshness.md) for bootstrap and
+maintenance: reproducibility, compatible updates, expiring holds, and prompt
+security review.
+
 Review open issues, PRs, active stacks, branches/worktrees, and dependency status
 periodically and when returning to a project. Resolve obsolete work deliberately;
 record blocked or deferred work rather than leaving its purpose unexplained.
