@@ -84,3 +84,7 @@ run = "gh-issue-sync status"
 description = "Preview pending issue publication without publishing"
 extends = "issues"
 run = "gh-issue-sync push --dry-run"
+
+[tasks."deps:freshness"]
+description = "Query live upstream versions and application lockfile security; never upgrade"
+run = "python scripts/freshness.py"
