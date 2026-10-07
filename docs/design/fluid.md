@@ -5,6 +5,30 @@ teaches composition and interaction rules; the existing `@fluid` shadcn registry
 supplies source code copied into your application. Neither requires a new registry
 repository, a clone of Fluid's demo app, or the entire component catalogue.
 
+## Explicit-only invocation
+
+Keep Fluid explicit-only. After installing, updating, or choosing to reuse its
+installation, merge the [policy fragment](../../.template/skills/fluid-functionalism/agents/openai.yaml)
+into that skill's `agents/openai.yaml`. Set `policy.allow_implicit_invocation` to
+the YAML boolean `false`, not a quoted string. Create the file if absent; otherwise
+preserve all other metadata, including `interface`, `dependencies`, and other
+policy keys. Keep the upstream `SKILL.md`, references, and scripts unchanged.
+
+Resolve the actual selected installation path and review the resulting diff.
+The fragment stored in `.template/` is not active skill metadata until applied
+beside a real installed `SKILL.md`; this template does not install Fluid itself.
+Apply only within the authorized installation scope; do not change unrelated
+skills or global Codex settings. If the selected provider is read-only or does
+not support this policy, report the limitation rather than claiming setup is complete.
+
+Select `$fluid-functionalism` explicitly in the Codex task or authorized delegation
+input; other hosts use their supported selector. A generic UI request or a route
+in `AGENTS.md` is not explicit selection. Manual guidance is a fallback only after
+explicit selection when native invocation is unavailable; follow [skill discovery](../skills.md).
+Verify the effective metadata after updates and test explicit selection in the
+actual host, reloading when needed. Do not enable implicit invocation to work
+around a discovery problem. See [OpenAI's metadata reference](https://learn.chatgpt.com/docs/build-skills#optional-metadata).
+
 ## Inspect before changing the app
 
 Load the upstream skill and run its `scripts/stack.mjs` with Node against the
