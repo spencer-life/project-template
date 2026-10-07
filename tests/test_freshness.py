@@ -178,8 +178,10 @@ class FreshnessTests(unittest.TestCase):
 
             def native(command, root, **kwargs):
                 if command[:2] == ["aube", "list"]:
+                    self.assertIn("--lockfile-only", command)
                     return [{"dependencies": {"is-number": {"version": "7.0.0"}}}]
                 if command[:2] == ["aube", "audit"]:
+                    self.assertEqual(command[-2:], ["--audit-level", "info"])
                     return {
                         "advisories": {"123": {"severity": "high"}},
                         "metadata": {
@@ -204,6 +206,32 @@ class FreshnessTests(unittest.TestCase):
                 (root / "pnpm-lock.yaml").read_text(), "lockfileVersion: 9.0\n"
             )
 
+    def test_native_audit_requests_info_even_when_project_filters_high(self):
+        for severity in ("info", "low", "moderate"):
+            with (
+                self.subTest(severity=severity),
+                tempfile.TemporaryDirectory() as folder,
+            ):
+                root = Path(folder)
+                (root / "aube-workspace.yaml").write_text("audit:\n  level: high\n")
+
+                def audit(command, root, severity=severity, **kwargs):
+                    counts = dict.fromkeys(
+                        ("info", "low", "moderate", "high", "critical"), 0
+                    )
+                    counts[severity] = 1
+                    return {
+                        "advisories": {"123": {"severity": severity}}
+                        if command[-2:] == ["--audit-level", "info"]
+                        else {},
+                        "metadata": {"vulnerabilities": counts},
+                    }
+
+                with patch.object(freshness, "query", audit):
+                    result = freshness.security(root, True, True)
+                self.assertEqual(result["total"], 1)
+                self.assertEqual(result["npm"]["123"]["severity"], severity)
+
     def test_incomplete_audit_report_is_not_a_clean_security_result(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -218,6 +246,65 @@ class FreshnessTests(unittest.TestCase):
 
             with patch.object(freshness, "query", broken):
                 self.assertEqual(freshness.inventory(root, NOW)["exit_code"], 2)
+
+    def test_all_unsupported_manifests_fail_at_root_and_nested(self):
+        for name in (
+            "pyproject.toml",
+            "requirements.txt",
+            "Cargo.toml",
+            "go.mod",
+            "pom.xml",
+            "build.gradle",
+        ):
+            for nested in (False, True):
+                with (
+                    self.subTest(name=name, nested=nested),
+                    tempfile.TemporaryDirectory() as folder,
+                ):
+                    root = Path(folder)
+                    (root / "mise.toml").write_text("[tools]\n")
+                    directory = root / "apps" if nested else root
+                    directory.mkdir(exist_ok=True)
+                    (directory / name).write_text("")
+                    with patch.object(freshness, "query", self.response):
+                        report = freshness.inventory(root, NOW)
+                    self.assertEqual(report["exit_code"], 2)
+                    self.assertTrue(any(name in error for error in report["errors"]))
+
+    def test_hold_on_incomplete_dependency_returns_json_report(self):
+        for failure in ("git-spec", "missing-lock-entry"):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                self.sample(root)
+                if failure == "git-spec":
+                    (root / "package.json").write_text(
+                        json.dumps(
+                            {"dependencies": {"is-number": "github:example/package"}}
+                        )
+                    )
+                else:
+                    (root / "package-lock.json").write_text(
+                        json.dumps({"lockfileVersion": 3, "packages": {}})
+                    )
+                (root / "dependency-freshness.json").write_text(
+                    json.dumps(
+                        {
+                            "holds": {
+                                "npm:is-number": {
+                                    "selected": "7.0.0",
+                                    "reason": "Compatibility",
+                                    "owner": "maintainer",
+                                    "review_on": "2026-10-20",
+                                }
+                            }
+                        }
+                    )
+                )
+                with patch.object(freshness, "query", self.response):
+                    report = freshness.inventory(root, NOW)
+                self.assertEqual(report["exit_code"], 2)
+                self.assertIn("incomplete", json.dumps(report))
+                self.assertEqual(report["dependencies"][-1]["status"], "incomplete")
 
 
 if __name__ == "__main__":

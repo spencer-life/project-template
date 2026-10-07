@@ -13,6 +13,15 @@ import sys
 import tomllib
 from pathlib import Path
 
+UNSUPPORTED_MANIFESTS = {
+    "pyproject.toml",
+    "requirements.txt",
+    "Cargo.toml",
+    "go.mod",
+    "pom.xml",
+    "build.gradle",
+}
+
 
 class CheckError(Exception):
     """The inventory is incomplete or unsupported."""
@@ -96,6 +105,8 @@ def apply_hold(row: dict, holds: dict, today: dt.date) -> None:
         review = dt.date.fromisoformat(hold["review_on"])
     except ValueError as exc:
         raise CheckError(f"{row['id']}: invalid hold review date") from exc
+    if row.get("status") == "incomplete" or "selected" not in row:
+        raise CheckError(f"{row['id']}: cannot apply a hold to an incomplete inventory")
     if review <= today or hold["selected"] != row["selected"]:
         raise CheckError(f"{row['id']}: hold expired or selected version changed")
     row["hold"] = hold
@@ -284,7 +295,7 @@ def application_lock(root: Path) -> tuple[dict, bool]:
         raise CheckError(
             f"{found[0]}: unsupported; add a native inventory/audit adapter"
         )
-    data = query(["aube", "list", "--json", "--depth", "0"], root)
+    data = query(["aube", "list", "--json", "--depth", "0", "--lockfile-only"], root)
     if not isinstance(data, list) or len(data) != 1 or not isinstance(data[0], dict):
         raise CheckError(
             "aube list must return exactly one root project; workspaces need an adapter"
@@ -307,7 +318,9 @@ def security(root: Path, has_npm: bool, native_aube: bool = False) -> dict:
     if not has_npm:
         return {**result, "npm": "not applicable"}
     if native_aube:
-        audit = query(["aube", "audit", "--json"], root, audit=True)
+        audit = query(
+            ["aube", "audit", "--json", "--audit-level", "info"], root, audit=True
+        )
         if not isinstance(audit, dict):
             raise CheckError("aube audit returned an unsupported report")
         counts = audit.get("metadata", {}).get("vulnerabilities", {})
@@ -369,9 +382,7 @@ def inventory(root: Path, now: dt.datetime | None = None) -> dict:
                     "package.json",
                     "mise.toml",
                     ".mise.toml",
-                    "pyproject.toml",
-                    "Cargo.toml",
-                    "go.mod",
+                    *UNSUPPORTED_MANIFESTS,
                 } and (len(relative.parts) > 1 or name == ".mise.toml"):
                     report["errors"].append(
                         f"{relative}: nested/alternate configuration "
@@ -391,14 +402,7 @@ def inventory(root: Path, now: dt.datetime | None = None) -> dict:
             report["application_adapter"] = (
                 "aube list/audit" if native_aube else "npm lockfile/audit"
             )
-        for path in (
-            "pyproject.toml",
-            "requirements.txt",
-            "Cargo.toml",
-            "go.mod",
-            "pom.xml",
-            "build.gradle",
-        ):
+        for path in sorted(UNSUPPORTED_MANIFESTS):
             if (root / path).exists():
                 report["errors"].append(
                     f"{path}: add the ecosystem's native inventory/audit adapter"

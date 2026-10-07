@@ -13,9 +13,13 @@ and audit tools. Review compatible updates, regenerate the existing lockfile wit
 its owner, and run the actual project checks. Record unavailable/unsupported
 coverage explicitly; cached installs and passing CI are not freshness evidence.
 
-Keep compatible updates moving through the existing Renovate maintenance flow.
-Verify bot access and recent Dashboard/run activity at setup and when returning
-to a project; periodically review unresolved updates and tool pins. Release-age
+For hosted repositories using Renovate, keep compatible updates moving through
+the existing maintenance flow. Verify bot access and recent Dashboard/run
+activity at setup and when returning to a project; periodically review unresolved
+updates and tool pins. For local-only projects, run the validated freshness task
+or native inventory and audit commands at setup, when returning to development,
+and after material stack changes; review and apply compatible updates manually.
+Local-only projects do not need a hosted bot or background automation. Release-age
 cooldowns reduce immediate exposure to new releases; they do not detect stale
 pins, prove compatibility, or guarantee a merge. Maintain reproducibility while
 reviewing updates intentionally. Major upgrades require manual migration review.
