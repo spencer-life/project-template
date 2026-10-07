@@ -20,6 +20,7 @@ UNSUPPORTED_MANIFESTS = {
     "go.mod",
     "pom.xml",
     "build.gradle",
+    "build.gradle.kts",
 }
 
 
