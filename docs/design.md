@@ -12,9 +12,10 @@ only what the task needs, not every skill or every audit on every edit.
 
 During new web-project setup, follow [Design setup](design/setup.md). This base
 remains stack-neutral: it does not install application components, host a registry,
-or configure a user's global tools. Compatible React applications use Fluid
-selectively; other stacks keep their own components. Figma, MagicPath, generated
-references, and UI/UX Pro Max are options, not prerequisites for implementation.
+or configure a user's global tools. New compatible React apps without an existing
+component system start with Fluid, installed selectively; established apps and
+other stacks keep their chosen system. Figma, MagicPath, generated references, and
+UI/UX Pro Max are options, not prerequisites for implementation.
 
 | Task | Guidance |
 | --- | --- |

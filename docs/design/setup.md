@@ -7,10 +7,12 @@ runtime, package owner, and host first using [skill discovery](../skills.md) and
 
 ## Select the applicable set
 
-For a new web UI, install or reuse Impeccable and Modern Web Guidance. For a
-compatible React app adopting Fluid, also install or reuse Fluid Functionalism
-and Vercel React Best Practices. Preserve an existing component system unless a
-change is requested; do not migrate an incompatible stack just to use Fluid.
+For a new web UI, install or reuse Impeccable and Modern Web Guidance. For React
+UI, also install or reuse Vercel React Best Practices. For a new compatible React
+app with no established component system, use Fluid as the preferred starting
+component/interaction system and install or reuse its skill. Preserve an existing
+component system unless a change is requested; do not migrate an incompatible
+stack just to use Fluid.
 
 | Guidance | Upstream source and native Codex selector | Use |
 | --- | --- | --- |
@@ -37,8 +39,10 @@ check its runtime requirements before use. One-off CLI execution does not change
 the project's dependency owner or justify adding a second lockfile.
 
 ```sh
-# Choose these only for a compatible React project adopting Fluid.
+# Choose Fluid for a compatible React project using that component system.
 npx --yes skills@1.7.0 add mickadesign/fluid-functionalism --skill fluid-functionalism --agent codex --yes --copy
+
+# React guidance is useful independently of the selected component library.
 npx --yes skills@1.7.0 add vercel-labs/agent-skills --skill vercel-react-best-practices --agent codex --yes --copy
 
 # Applicable web-platform guidance, without unrelated skills from the same repo.
