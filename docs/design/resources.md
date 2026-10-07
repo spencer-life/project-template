@@ -81,6 +81,16 @@ complex timelines or scroll/SVG when warranted. Prefer opacity/transforms when
 suitable, respect reduced motion, and measure the result. Library-specific rules
 are not universal browser or accessibility rules.
 
+### Motion restraint
+
+For adopted Fluid components, follow Fluid's own motion guidance. Keep other
+feedback brief, with text, controls, important edges, and action outcomes clear.
+Use a restrained gooey blend only to connect related shapes as they split;
+reserve motion blur for genuinely fast movement. Honor
+`prefers-reduced-motion`: remove nonessential movement, gooey effects, and
+blur, then communicate state without motion or with brief opacity. Essential
+actions and feedback should remain clear with reduced motion enabled.
+
 Use Find Skills for concrete gaps, Context7 for current APIs, and Exa for broader
 research when available. Prefer official docs/upstream source and publisher
 llms.txt indexes. [Verification](verification.md) owns browser selection, host
