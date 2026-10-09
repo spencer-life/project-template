@@ -96,9 +96,13 @@ The user reports updating Muse on October 9, 2026 to target exact full-tree
 revisions including assets, full SHAs, explicit missing coverage, safe caching, one
 updated comment, five-minute polling and no merging. Runtime behavior remains
 unverified. The updated spec reports PASS/FAIL/INCOMPLETE and a head recheck
-before execution. Muse still reports being unable to fetch Evan public images
-and estimates twenty-minute file downloads; binary-complete Git clone/fetch
-is unverified, so affected coverage remains INCOMPLETE. The original supplied
+before execution. Muse reports Git is installed and can reach GitHub, but its
+connector credentials do not authenticate Git: private checkout is blocked by
+missing Git authentication. Its proposed repository-scoped read-only token has
+not been approved; credential creation or installation is outside this rollout.
+Binary-complete private checkout and Evan image coverage remain INCOMPLETE.
+Any future fetch credential must be stored securely and isolated from PR code
+and dependency installation scripts. The original supplied
 spec covered eight repositories and excluded
 the template; verify current scope rather than assuming this refresh added it.
 Polling or a prior report is not proof that a particular head was checked.
