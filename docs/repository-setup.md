@@ -107,3 +107,18 @@ References: [GitHub templates](https://docs.github.com/en/repositories/creating-
 [workflow reuse access](https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations),
 [secure Actions](https://docs.github.com/en/actions/reference/security/secure-use),
 and [required checks](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks).
+
+## Local evidence and hosted safeguards
+
+Executor-owned validation and Muse fallback follow the environment guidance.
+Local evidence does not replace a required GitHub check or its expected app
+source. Preserve existing check names, workflows and protection; proposing a
+status-publishing bridge or reduced hosted execution is a separate phase requiring
+review of exact-SHA attestation, trust boundaries and failure behavior.
+Do not disable required workflows based on local PASS or an arbitrary PR comment.
+
+Inspect the effective Renovate configuration as well as app access: the shared
+catalog preset enables some automerge rules, while the template overrides them
+off. Flag inherited/effective automerge discrepancies for user review; do not
+change bot configuration or settings as part of a guidance refresh. Bot authority
+must be reconciled with the KETA approval policy before relying on it.

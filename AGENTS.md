@@ -14,9 +14,9 @@ through relevant validation; report results and limitations.
 - Use or reuse an issue for repository work; use tracked Markdown when GitHub is
   unavailable. Read the issue workflow before starting or updating work.
 - Hosted work uses PRs; stack layers target their parent, other PRs target `main`.
-  Commit coherent work frequently, push useful checkpoints, and merge routine
-  work after validation and applicable safeguards. The Git workflow defines
-  authority and exceptions; scoped repository rules and user directions apply.
+  Commit coherent work frequently and push useful checkpoints within scope.
+  KETA reviews current-head evidence and blockers, then asks for specific user
+  merge approval. The Git workflow defines authority and exceptions; scoped repository rules and user directions apply.
 - Run affected checks. Use `mise run ci` for setup, task, or validation changes;
   use `mise run security` for workflow or security changes.
 
@@ -37,3 +37,13 @@ Read supporting guidance when the task needs it, before the relevant operation:
 | Creating a local-only project | [Local setup](docs/local-projects.md) |
 | Updating this reusable foundation | [Template maintenance](docs/template-maintenance.md) |
 | Preparing a PR | [Contributing](CONTRIBUTING.md) |
+
+## Local-first checks and merge review
+
+The coding executor runs applicable repository mise checks in its own environment
+(local or cloud); Muse covers execution or coverage gaps. Follow
+[executor-owned validation](docs/environments.md#executor-owned-validation) for
+exact-revision evidence and passed/failed/skipped/unavailable/intentionally
+inapplicable reports. Local CI PASS is not security clearance or merge eligibility.
+KETA reviews current-head evidence and blockers, then asks for specific user
+merge approval under [the Git workflow](docs/git-workflow.md#keta-merge-approval).
