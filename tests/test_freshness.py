@@ -308,5 +308,45 @@ class FreshnessTests(unittest.TestCase):
                 self.assertEqual(report["dependencies"][-1]["status"], "incomplete")
 
 
+class MiseSidecarTests(unittest.TestCase):
+    def test_only_verified_mise_tool_sidecar_manifest_is_recognized(self):
+        import shutil
+
+        source = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            shutil.copyfile(source / "mise.lock", root / "mise.lock")
+            shutil.copytree(source / ".mise", root / ".mise")
+            config = freshness.tomllib.loads((source / "mise.toml").read_text())
+            expected = Path(".mise/locks/pipx-pyflakes/4.0.3/pyproject.toml")
+            self.assertEqual(freshness.mise_sidecar_manifests(root, config), {expected})
+            manifest = root / expected
+            original = manifest.read_text()
+            manifest.write_text(original.replace("pyflakes==4.0.3", "unrelated==1.0.0"))
+            with self.assertRaisesRegex(freshness.CheckError, "manifest differs"):
+                freshness.mise_sidecar_manifests(root, config)
+            manifest.write_text(original)
+            graph = manifest.with_name("uv.lock")
+            graph.write_text(graph.read_text() + "\n# changed\n")
+            with self.assertRaisesRegex(freshness.CheckError, "digest differs"):
+                freshness.mise_sidecar_manifests(root, config)
+
+            shutil.copyfile(
+                source / ".mise" / expected.relative_to(".mise").with_name("uv.lock"),
+                graph,
+            )
+            shutil.copyfile(source / "mise.toml", root / "mise.toml")
+            with patch.object(freshness, "tool_inventory", return_value=[]):
+                self.assertEqual(freshness.inventory(root, NOW)["errors"], [])
+                other = root / ".mise/locks/unrelated/pyproject.toml"
+                other.parent.mkdir(parents=True)
+                other.write_text("[project]\n")
+                report = freshness.inventory(root, NOW)
+                self.assertEqual(report["exit_code"], 2)
+                self.assertTrue(
+                    any("unrelated/pyproject.toml" in e for e in report["errors"])
+                )
+
+
 if __name__ == "__main__":
     unittest.main()

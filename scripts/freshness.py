@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -352,6 +353,57 @@ def security(root: Path, has_npm: bool, native_aube: bool = False) -> dict:
     }
 
 
+def mise_sidecar_manifests(root: Path, config: dict) -> set[Path]:
+    """Recognize verified mise tool metadata, never ignore a whole directory."""
+    lock_path = root / "mise.lock"
+    if not lock_path.exists():
+        return set()
+    lock = tomllib.loads(lock_path.read_text())
+    declarations = dict(config.get("tools", {}))
+    for section in ("tasks", "task_templates"):
+        for task in config.get(section, {}).values():
+            declarations.update(task.get("tools", {}))
+    manifests: set[Path] = set()
+    for name, entries in lock.get("tools", {}).items():
+        for entry in entries:
+            graph = entry.get("uv")
+            if graph is None:
+                continue
+            relative = Path(graph["path"])
+            if (
+                relative.is_absolute()
+                or ".." in relative.parts
+                or relative.parts[:2] != (".mise", "locks")
+                or not (root / relative).resolve().is_relative_to(root.resolve())
+            ):
+                raise CheckError("unsafe mise sidecar path")
+            backend = entry.get("backend", "")
+            if not backend.startswith(("pipx:", "pypi:")) or declarations.get(
+                name
+            ) != entry.get("version"):
+                raise CheckError("mise sidecar is not a declared pinned Python tool")
+            manifest = tomllib.loads((root / relative / "pyproject.toml").read_text())
+            project = manifest.get("project", {})
+            expected = backend.split(":", 1)[1] + "==" + entry["version"]
+            if (
+                set(manifest) != {"project"}
+                or set(project)
+                != {"name", "version", "requires-python", "dependencies"}
+                or project.get("name") != "mise-pypi-tool-environment"
+                or project.get("version") != "0.0.0"
+                or project.get("dependencies") != [expected]
+            ):
+                raise CheckError(
+                    "mise sidecar manifest differs from pinned tool metadata"
+                )
+            content = (root / relative / "uv.lock").read_text().replace("\r\n", "\n")
+            digest = "sha256:" + hashlib.sha256(content.encode()).hexdigest()
+            if graph.get("digest") != digest:
+                raise CheckError("mise sidecar digest differs from mise.lock")
+            manifests.add(relative / "pyproject.toml")
+    return manifests
+
+
 def inventory(root: Path, now: dt.datetime | None = None) -> dict:
     now = now or dt.datetime.now(dt.UTC)
     report = {
@@ -362,6 +414,8 @@ def inventory(root: Path, now: dt.datetime | None = None) -> dict:
     }
     try:
         rules = policy(root)
+        config = tomllib.loads((root / "mise.toml").read_text())
+        sidecars = mise_sidecar_manifests(root, config)
         for directory, children, files in os.walk(root):
             children[:] = [
                 name
@@ -379,6 +433,8 @@ def inventory(root: Path, now: dt.datetime | None = None) -> dict:
             ]
             for name in files:
                 relative = (Path(directory) / name).relative_to(root)
+                if relative in sidecars:
+                    continue
                 if name in {
                     "package.json",
                     "mise.toml",
@@ -389,7 +445,6 @@ def inventory(root: Path, now: dt.datetime | None = None) -> dict:
                         f"{relative}: nested/alternate configuration "
                         "requires a native adapter"
                     )
-        config = tomllib.loads((root / "mise.toml").read_text())
         report["dependencies"] = tool_inventory(root, config, rules, now.date())
         has_npm = (root / "package.json").is_file()
         native_aube = False
@@ -420,7 +475,7 @@ def inventory(root: Path, now: dt.datetime | None = None) -> dict:
             except CheckError as exc:
                 report["errors"].append(str(exc))
         report["security"] = security(root, has_npm, native_aube)
-    except (CheckError, OSError, ValueError, TypeError) as exc:
+    except (CheckError, OSError, ValueError, TypeError, KeyError) as exc:
         report["errors"].append(str(exc))
     incomplete = report["errors"] or any(
         r["status"] == "incomplete" for r in report["dependencies"]
