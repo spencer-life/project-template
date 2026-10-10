@@ -139,9 +139,12 @@ class AgentMapTests(unittest.TestCase):
                 data = json.loads(changes["docs/agent-map.json"])
                 ids = {r["id"] for r in data["routes"]}
                 self.assertFalse({"create", "maintenance"} & ids)
+                self.assertTrue({"environments", "skills", "work", "delivery"} <= ids)
                 self.assertEqual("motion" in ids, scope != "established-non-ui")
                 self.assertEqual(validate(self.root), [])
                 self.assertIn("(docs/agent-map.json)", changes["AGENTS.md"])
+                self.assertIn("docs/environments.md", changes["AGENTS.md"])
+                self.assertIn("docs/skills.md", changes["AGENTS.md"])
                 self.assertNotIn("docs/new-project.md", changes["AGENTS.md"])
                 self.assertEqual(plan(self.root, scope), changes)
         for path in (self.root / "docs/work").glob("000*.md"):

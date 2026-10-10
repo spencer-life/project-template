@@ -37,6 +37,7 @@ def environment(root: Path, inherited: dict[str, str]) -> dict[str, str]:
         "MISE_DATA_DIR": state / "data",
         "MISE_CACHE_DIR": state / "cache",
         "MISE_STATE_DIR": state / "state",
+        "UV_CACHE_DIR": state / "uv-cache",
     }.items():
         env[name] = str(path)
     env["MISE_TRUSTED_CONFIG_PATHS"] = str(root) + os.pathsep + str(config)

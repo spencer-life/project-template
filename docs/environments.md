@@ -224,8 +224,10 @@ linux-x64,linux-arm64,macos-x64,macos-arm64`. Commit `mise.lock` and any
 `.mise/locks` sidecars. Linux x64 covers CI; the other entries support local
 Linux and macOS. Test actual installs on supported hosts before claiming platform
 execution coverage. Aqua/GitHub and core Python record artifact URLs/checksums;
-PyPI/pipx requires a dependency graph sidecar. The existing uv pin is installed
-during base setup so lock replay has a compatible uv before task tools install. Other backends may lock only the
+PyPI/pipx requires a dependency graph sidecar. The existing uv and
+Pyflakes pins are installed during base setup: uv must be available before Python
+lock replay, and base setup exposes the locked Pyflakes installation on PATH
+before workflow tasks run. Other backends may lock only the
 top-level version. Installed tool caches are trusted without byte revalidation;
 a clean install provides stronger download verification evidence.
 
