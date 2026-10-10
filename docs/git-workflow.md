@@ -4,6 +4,11 @@ Use this flow for each task: issue or tracked work item, focused branch or stack
 coherent commits, relevant checks, confirmed delivery, then cleanup and tracker
 completion. Carry unfinished work and blocked validation in the handoff.
 Repository instructions apply even when personal skills are absent.
+Choose the [available CLI, API, or MCP route](environments.md#choose-tools-by-capability)
+for the current environment. Shell examples below describe operations, not a
+requirement to launch a terminal when a supported connector can complete them.
+Verify branch, base and current file SHA before connector writes; preserve
+concurrent edits. Remote file edits still need the same validation and review.
 
 ## Standing delivery policy
 

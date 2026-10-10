@@ -9,18 +9,23 @@ Use distinct guidance for distinct decisions: Impeccable for visual/UX judgment,
 Fluid Functionalism for the adopted interaction system, Modern Web Guidance for
 browser implementation, and React Best Practices for React performance. Load
 only what the task needs, not every skill or every audit on every edit.
+For any animation or motion work, always load and apply the relevant
+[Emil guidance](design/emil-skills.md), including work within Fluid. Preserve
+Fluid's adopted tokens and components; resolve conflicts explicitly.
 
 During new web-project setup, follow [Design setup](design/setup.md). This base
 remains stack-neutral: it does not install application components, host a registry,
 or configure a user's global tools. New compatible React apps without an existing
-component system start with Fluid, installed selectively; established apps and
+component system must use Fluid as the foundational component/interaction system,
+installed selectively. Record a concrete compatibility blocker or explicit user
+exception rather than silently skipping it. Established apps and
 other stacks keep their chosen system. Figma, MagicPath, generated references, and
 UI/UX Pro Max are options, not prerequisites for implementation.
 
 | Task | Guidance |
 | --- | --- |
 | First UI setup, upstream skill installation, or Cloud portability | [Design setup](design/setup.md) |
-| Fluid components, registry setup, custom motion, or measured interaction review | [Fluid Functionalism](design/fluid.md): explicit `$fluid-functionalism` selection only; follow the [invocation policy](design/fluid.md#explicit-only-invocation) |
+| Fluid components, registry setup, custom motion, or measured interaction review | [Fluid Functionalism](design/fluid.md): required for adopted Fluid UI work; project-local automatic selection under the [invocation policy](design/fluid.md#project-local-automatic-invocation) |
 | Product/design context, representative screens, critique, or hooks | [Workflow](design/workflow.md) |
 | Optional exploration of an unsettled direction | [UI/UX Pro Max](design/ui-ux-pro-max.md) |
 | Unsettled or material stack choices | [Stack selection and approval](stacks.md#add-the-stack-the-project-needs) |

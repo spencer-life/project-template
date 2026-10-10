@@ -80,6 +80,12 @@ any exported code in the application rather than treating the export as finished
 
 ## Implement with clear owners
 
+For every animation or motion task, load and apply the relevant
+[Emil skills](emil-skills.md), including work within Fluid. Use matching planning,
+implementation, and review guidance for the actual task. Preserve the adopted
+interaction tokens and resolve conflicts explicitly; do not silently skip the
+required guidance or run unrelated skill workflows.
+
 Before applicable web-feature implementation, use Modern Web Guidance to search
 and retrieve the relevant platform pattern, checking browser targets/fallbacks.
 For an adopted Fluid interface, use its [stack and component recipe](fluid.md),

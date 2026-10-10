@@ -9,7 +9,7 @@ runtime, package owner, and host first using [skill discovery](../skills.md) and
 
 For a new web UI, install or reuse Impeccable and Modern Web Guidance. For React
 UI, also install or reuse Vercel React Best Practices. For a new compatible React
-app with no established component system, use Fluid as the preferred starting
+app with no established component system, use Fluid as the required foundational
 component/interaction system and install or reuse its skill. Preserve an existing
 component system unless a change is requested; do not migrate an incompatible
 stack just to use Fluid.
@@ -25,10 +25,10 @@ Composition Patterns, Next.js skills, Building Components, and additional design
 reviewers are conditional; [resource routing](resources.md) defines their jobs.
 UI/UX Pro Max is optional exploration, not a fifth required installation.
 
-For an opted-in design craft or motion gap, use the [Emil project-skill recipe](emil-skills.md).
-Install only selected skills in the app; keep the optional pack outside discovery
-until the project opts in; normal project-local automatic selection is allowed.
-It adds no default install.
+For every animation or motion task, use the [Emil project-skill recipe](emil-skills.md).
+Install or reuse the relevant project-local skills, including implementation and
+review guidance when those operations apply. Enable project-local automatic
+invocation; do not change global copies or install the entire catalogue.
 
 ## Install missing guidance, not a whole catalogue
 
@@ -57,10 +57,12 @@ npx --yes skills@1.7.0 add GoogleChrome/modern-web-guidance --skill modern-web-g
 npx impeccable install --providers=codex --scope=project --no-hooks
 ```
 
-For Fluid, apply and verify the [explicit-only metadata policy](fluid.md#explicit-only-invocation)
-after installation, updates, or reuse, before considering skill setup complete.
-Carry that policy into the generated `AGENTS.md` route; do not rely on automatic
-selection or change other skills' invocation settings.
+For Fluid and selected Emil skills, use project-local copies and apply their
+documented `policy.allow_implicit_invocation: true` metadata after installation,
+updates, or reuse. Follow [Fluid policy](fluid.md#project-local-automatic-invocation)
+and [Emil policy](emil-skills.md#enable-project-local-automatic-invocation).
+Carry the required triggers into generated `AGENTS.md`; automatic selection
+alone does not guarantee guidance is used. Keep global settings untouched.
 
 Review current installer help/source before executing a changed version. Inspect
 what was written, including resources outside the skill folder, and record the

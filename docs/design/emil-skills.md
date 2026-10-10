@@ -1,10 +1,17 @@
-# Emil skills: opt-in project guidance
+# Emil skills: required motion guidance
 
-Use [Emil Kowalski's skills](https://github.com/emilkowalski/skills) for a concrete
-design-engineering or motion gap. They are optional, design-only guidance, not a
-baseline install or an automatic review of every task. Preserve Impeccable's
-broader UX role and adopted Fluid components/tokens; do not add a competing
-motion system or reopen settled product decisions. Follow [resource routing](resources.md).
+For any animation or motion work, always load and apply the relevant
+[Emil Kowalski skills](https://github.com/emilkowalski/skills): planning,
+implementation, refinement, debugging, and review, including CSS-only motion and
+work within Fluid. This is required guidance, not an optional gap-filler.
+Install the needed skills only in the project. Do not install the whole catalogue
+or modify global skill settings.
+
+Preserve Impeccable's broader UX role and adopted Fluid components/tokens.
+Use Emil's guidance to inform the motion work without adding a competing system
+or independently retiming Fluid components. Explain concrete conflicts and
+resolve them against accessibility, product requirements, and the adopted system;
+do not silently skip either source. Follow [resource routing](resources.md).
 
 ## Select one job
 
@@ -17,14 +24,14 @@ instruction to install all of them.
 | `$emil-design-eng` | Focused interface craft/polish; give a concrete task rather than a bare invocation. |
 | `$animate` | Implement a requested animation; preserve existing libraries, tokens and reduced-motion behavior. |
 | `$find-animation-opportunities` | Read-only search for useful motion and deliberate stillness; proposes, never implements. |
-| `$review-animations` | Review a motion diff; retain upstream explicit-selection metadata and do not turn findings into unsolicited fixes. |
+| `$review-animations` | Review motion changes; project-local automatic invocation is enabled, but findings do not authorize unsolicited fixes. |
 | `$improve-animations` | Audit and write plans; does not change app source in audit mode. Execution is a separate explicitly requested mode. |
 | `$break-ui` | Requested adversarial fixture testing: dev-only data/toggle or prototype route, synthetic data, report and stop before fixes unless requested. Never ship the test toggle. |
 
 Native/mobile/library/prototype skills are conditional on the actual app and
 request; inspect upstream rather than installing its entire catalogue.
 
-## Review and install in the opted-in app
+## Review and install in the project
 
 Run setup only from the intended app repository root when installation is within
 scope. Keep the source checkout outside skill discovery. Review the upstream
@@ -33,8 +40,8 @@ the pinned installer source/help before executing third-party code and honor
 host approvals. Installation is not authorization to run skill commands, alter
 an application, install its dependencies or widen access.
 
-The example installs only the read-only opportunity finder from the reviewed
-source ref. Choose another reviewed name only for its matching design task.
+The example installs animation implementation and review guidance from the
+reviewed source ref. Add other reviewed names only for their matching tasks.
 It uses the existing compatible Node runtime and [skills CLI](../skills.md);
 do not add Node to the neutral template or run these commands each session.
 
@@ -52,9 +59,13 @@ npx --yes skills@1.7.0 add "$emil_source_dir/source" --list
 # Refuse symlinked discovery parents and an existing target.
 test ! -L .agents
 test ! -L .agents/skills
-test ! -e .agents/skills/find-animation-opportunities
-test ! -L .agents/skills/find-animation-opportunities
-npx --yes skills@1.7.0 add "$emil_source_dir/source" --skill find-animation-opportunities --agent codex --yes --copy
+for skill in animate review-animations; do
+  test ! -e ".agents/skills/$skill"
+  test ! -L ".agents/skills/$skill"
+done
+for skill in animate review-animations; do
+  npx --yes skills@1.7.0 add "$emil_source_dir/source" --skill "$skill" --agent codex --yes --copy
+done
 ```
 
 Run the guarded install as a sequence that stops on any failed command. Do not
@@ -71,51 +82,45 @@ can contain the temporary checkout path: record the official source and full ref
 in the app's durable guidance as well; neither that path nor a selector pins an
 upstream revision. The committed files are the portable installation.
 
-## Allow project selection and verify discovery
+## Enable project-local automatic invocation
 
-Do not add a blanket `policy.allow_implicit_invocation: false` restriction to
-these project installations. Normal project-local discovery and automatic
-selection are appropriate in the opted-in design project. Preserve upstream
-front matter, metadata and enabled/disabled state rather than overriding each
-skill's invocation semantics. In particular, the pinned `review-animations`
-skill sets `disable-model-invocation: true`; preserve that upstream front matter.
-For Codex, also merge the following into the selected project's
-`.agents/skills/review-animations/agents/openai.yaml`, creating the file if absent:
+For each selected Emil skill installed inside this project's
+`.agents/skills/<name>`, merge the following into `agents/openai.yaml`,
+creating the file if absent:
 
 ```yaml
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true
 ```
 
-Use the YAML boolean `false`, not a quoted string. Preserve existing `interface`,
-`dependencies` and other policy fields; do not overwrite the whole metadata file.
-The upstream front-matter flag alone is not Codex's documented invocation control;
-[Codex's metadata policy](https://learn.chatgpt.com/docs/build-skills#optional-metadata)
-prevents implicit invocation while permitting explicit `$review-animations` use.
-Apply this exception only to that opted-in project installation and verify the
-effective metadata after installation or updates. If the provider is read-only
-or the host cannot enforce the policy, report the limitation rather than claiming
-the explicit-only setup is complete. Do not apply this restriction to the other
-Emil skills or change global settings; other skills' existing policies, including
-Fluid's, remain unchanged.
+Use the YAML boolean `true`. Preserve `interface`, `dependencies`, and
+unrelated policy fields. This user-authorized project policy overrides the
+earlier explicit-only exception for `review-animations`. Its reviewed upstream
+front matter contains `disable-model-invocation: true`; set that flag to
+`false` in the project-local copy as well so the selection instructions do not
+contradict one another. Record this small metadata customization and reapply it
+deliberately after upstream updates; preserve the skill body and operational
+boundaries. Never edit a global copy or follow a project symlink into one.
 
-This foundation embeds no Emil skill corpus and installs nothing automatically.
+Check actual install paths, skill discovery, and effective metadata after setup
+or updates. Automatic selection is permitted, not guaranteed. The mandatory
+motion route requires reading and applying the matching skill even if native
+selection misses it; explicit selectors remain available. If installation or
+native selection is unavailable, apply the reviewed skill and references
+manually within the authorized task and report the unverified capability.
+Do not claim native activation merely because a file or route exists.
 
-Reload the host if needed, confirm the selected skill is discoverable, and allow
-normal automatic selection for matching design tasks except for the restricted
-`review-animations` skill. An explicit selector also
-works for a concrete task, for example:
+Selection does not authorize unrelated actions: opportunity discovery remains
+read-only, audit mode remains an audit, and fixes need the task's authority.
+Use only the skills relevant to the work; mandatory motion guidance does not
+mean running every script or every review on every edit. Non-motion engineering
+does not trigger these skills. Broader design craft uses the matching skill
+when applicable.
 
-> $find-animation-opportunities Inspect the settings screen for useful motion;
-> report proposals and rejected candidates only, without editing application code.
-
-Project scope keeps these installed skills out of unrelated repositories;
-installed names and descriptions may still enter context within this project.
-Install only selected skills and keep the optional pack outside discovery until
-the project opts in. Do not claim zero context or verified native activation
-merely because a file or route exists. If installation or native selection is
-unavailable, apply reviewed manual guidance only within the authorized task and
-report the unverified capability.
+This neutral template provides the setup policy and routes, without installing
+an application or executing skill commands. Generated projects track the selected
+skill files and metadata so cloud clones receive the same guidance.
+[Codex metadata reference](https://learn.chatgpt.com/docs/build-skills#optional-metadata).
 
 Source review: [Emil skills at e8a175d](https://github.com/emilkowalski/skills/tree/e8a175de22ae1e49370fc144c1f3bb9aeedf988d),
 2026-10-10; [skills CLI 1.7.0](https://github.com/vercel-labs/skills/tree/7407f3893ad4dceab546ac002c3ef806e4000c73).
