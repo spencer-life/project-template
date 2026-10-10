@@ -66,3 +66,9 @@ Run the checks supported by the actual project after adaptation. An explicitly
 requested bare foundation can be complete with the stack and deployment
 undecided. Report missing required project facts or unavailable required checks
 instead of claiming completion.
+
+Prune the [machine-readable map](agent-map.md) with `project:adapt` after
+initialization, using the established whole-project scope. Preserve its link from
+root AGENTS.md. That mechanical step does not personalize the stack or guidance.
+The inherited numbered work records are marked template history; do not treat
+them as open project work or publish them as new project issues.

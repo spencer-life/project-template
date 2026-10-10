@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "routes": [
+    {
+      "id": "setup",
+      "trigger": "Set up or adapt this project",
+      "scope": "project",
+      "reads": [
+        {
+          "doc": "docs/project-adaptation.md"
+        },
+        {
+          "route": "environments"
+        },
+        {
+          "doc": "docs/repository-setup.md",
+          "when": "Hosted repository settings or CI access need setup"
+        }
+      ],
+      "tasks": [
+        "setup",
+        "project:init",
+        "project:adapt"
+      ]
+    },
+    {
+      "id": "create",
+      "trigger": "Create a repository from this template",
+      "scope": "template",
+      "reads": [
+        {
+          "doc": "docs/new-project.md"
+        },
+        {
+          "doc": "docs/local-projects.md",
+          "when": "Creating a local-only repository"
+        },
+        {
+          "route": "setup"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "id": "environments",
+      "trigger": "Choose tools, execution environment, or resolve missing access",
+      "scope": "project",
+      "reads": [
+        {
+          "doc": "docs/environments.md"
+        },
+        {
+          "doc": "docs/secrets.md",
+          "when": "Commands require credentials or secrets"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "id": "work",
+      "trigger": "Track repository work or update issue status",
+      "scope": "project",
+      "reads": [
+        {
+          "doc": "docs/issues.md"
+        },
+        {
+          "doc": "docs/work/README.md",
+          "when": "GitHub is unavailable or project is local-only"
+        }
+      ],
+      "tasks": [
+        "issues:init",
+        "issues:pull",
+        "issues:status",
+        "issues:new",
+        "issues:plan"
+      ]
+    },
+    {
+      "id": "ui",
+      "trigger": "Design or implement UI, components, accessibility, or visual polish",
+      "scope": "design",
+      "reads": [
+        {
+          "doc": "docs/design.md"
+        },
+        {
+          "doc": "docs/design/setup.md",
+          "when": "Setting up a new UI project or missing design tools"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "id": "motion",
+      "trigger": "Any motion task: plan, implement, refine, debug, or review animation",
+      "scope": "design",
+      "reads": [
+        {
+          "doc": "docs/design/emil-skills.md"
+        },
+        {
+          "route": "ui"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "id": "dependencies",
+      "trigger": "Select stack, review dependencies, or implement JS/TS",
+      "scope": "project",
+      "reads": [
+        {
+          "doc": "docs/dependency-freshness.md"
+        },
+        {
+          "doc": "docs/stacks.md",
+          "when": "Selecting application stack or working on JS/TS dependencies"
+        },
+        {
+          "doc": "docs/effect.md",
+          "when": "Project uses or is evaluating Effect"
+        }
+      ],
+      "tasks": [
+        "deps:freshness"
+      ]
+    },
+    {
+      "id": "ci-security",
+      "trigger": "Change checks, workflows, credentials, or investigate security",
+      "scope": "project",
+      "reads": [
+        {
+          "doc": "docs/environments.md#executor-owned-validation"
+        },
+        {
+          "doc": "SECURITY.md",
+          "when": "Reporting a sensitive vulnerability"
+        },
+        {
+          "doc": "docs/repository-setup.md",
+          "when": "Changing GitHub settings or CI access"
+        }
+      ],
+      "tasks": [
+        "ci",
+        "security",
+        "security:workflows",
+        "security:secrets"
+      ]
+    },
+    {
+      "id": "delivery",
+      "trigger": "Branch, commit, prepare or review a PR, deliver or clean up",
+      "scope": "project",
+      "reads": [
+        {
+          "doc": "docs/git-workflow.md"
+        },
+        {
+          "doc": "CONTRIBUTING.md",
+          "when": "Preparing a PR"
+        },
+        {
+          "doc": "docs/pr-disposition.md",
+          "when": "Reviewing a PR next action"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "id": "skills",
+      "trigger": "Discover, install, invoke, or maintain skills",
+      "scope": "project",
+      "reads": [
+        {
+          "doc": "docs/skills.md"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "id": "pilots",
+      "trigger": "Evaluate optional hk, jactionlint, hooks or Rust cache",
+      "scope": "project",
+      "reads": [
+        {
+          "doc": "docs/tooling-pilot.md"
+        }
+      ],
+      "tasks": [
+        "pilot:check",
+        "pilot:workflows"
+      ]
+    },
+    {
+      "id": "maintenance",
+      "trigger": "Update this reusable template",
+      "scope": "template",
+      "reads": [
+        {
+          "doc": "docs/template-maintenance.md"
+        },
+        {
+          "route": "ci-security"
+        }
+      ],
+      "tasks": [
+        "ci",
+        "security"
+      ]
+    }
+  ]
+}

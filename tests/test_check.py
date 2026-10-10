@@ -15,7 +15,21 @@ class RepositoryCheckTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
         files = {
-            "AGENTS.md": "# Instructions\n",
+            "AGENTS.md": "[Map](docs/agent-map.json)\n",
+            "docs/agent-map.json": json.dumps(
+                {
+                    "version": 1,
+                    "routes": [
+                        {
+                            "id": "test",
+                            "trigger": "Test",
+                            "scope": "project",
+                            "reads": [{"doc": "AGENTS.md"}],
+                            "tasks": [],
+                        }
+                    ],
+                }
+            ),
             "README.md": "# Project\n",
             "mise.toml": '[tools]\npython = "3.13"\n',
             ".github/workflows/ci.yml": "name: CI\n",

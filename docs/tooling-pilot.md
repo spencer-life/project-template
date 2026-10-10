@@ -83,3 +83,7 @@ in an active Rust project provide a useful baseline.
    Cargo configuration if the experiment changed it; retain cache data until
    deletion is separately requested. No speculative cache cleanup is part of
    adopting this template.
+
+For upstream details, consult the official [hk index](https://hk.jdx.dev/llms.txt)
+and [jactionlint index](https://jactionlint.jdx.dev/llms.txt) only for relevant pilot
+questions.

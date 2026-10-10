@@ -1,7 +1,10 @@
 # Work item: Add a flexible design sequence
 
-Status: open
-GitHub issue: pending
+Template history: this record describes foundation work, not open work in a
+generated project. Create a new project-specific item when needed.
+
+Status: template-history
+GitHub issue: not applicable (template provenance)
 
 ## Problem
 

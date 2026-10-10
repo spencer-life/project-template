@@ -58,9 +58,13 @@ selector for native explicit-only selection: `$skill-name` in Codex task or
 delegation inputs, or ChatGPT's `@` skill selector when available. An `AGENTS.md`
 mention alone is not native activation. When task or project instructions authorize
 selected-skill guidance but native invocation is unavailable, read and apply the
-full skill and needed references as manual guidance. Do not bypass a user or
-skill's explicit-selection requirement, change flags, claim native activation, or
-infer tools or authority. Otherwise use official documentation or hand off missing
+full skill and needed references as manual guidance. Project-local Fluid and selected Emil copies have the user-authorized
+implicit-invocation policy described in [Fluid](design/fluid.md) and
+[Emil](design/emil-skills.md); follow those scoped instructions, including relevant
+Emil guidance for every motion task. Preserve global settings and unrelated
+explicit-only skills. Outside those scoped policies, do not bypass explicit
+selection requirements or change flags. Never claim native activation from an
+index or infer tools or authority. Otherwise use official documentation or hand off missing
 access or tools. The CLI's Codex global target (`~/.codex/skills`) may differ from
 `~/.agents/skills`; its listing alone is incomplete.
 A selector such as `owner/repo@skill-name` names a skill, not a pinned version.
@@ -73,3 +77,5 @@ discovery.
 References: [skills CLI](https://github.com/vercel-labs/skills),
 [find-skills](https://skills.sh/vercel-labs/skills/find-skills), and
 [ChatGPT skills](https://learn.chatgpt.com/docs/build-skills).
+
+For skill format questions, use the official [Agent Skills documentation index](https://agentskills.io/llms.txt).

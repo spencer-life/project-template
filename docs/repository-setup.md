@@ -160,3 +160,6 @@ catalog preset enables some automerge rules, while the template overrides them
 off. Flag inherited/effective automerge discrepancies for user review; do not
 change bot configuration or settings as part of a guidance refresh. Bot authority
 must be reconciled with the KETA approval policy before relying on it.
+
+For GitHub behavior not covered here, select relevant documentation from the
+[official GitHub index](https://docs.github.com/llms.txt).

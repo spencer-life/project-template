@@ -1,5 +1,8 @@
 min_version = "2026.9.17"
 
+[tool_config]
+locked = true
+
 [tools]
 python = "3.12.15"
 "aqua:astral-sh/ruff" = "0.16.10"
@@ -8,7 +11,11 @@ python = "3.12.15"
 
 [tasks.setup]
 description = "Install repository tools and validate task configuration"
-run = ["mise install", "mise tasks validate", "python scripts/check.py"]
+run = [
+  "mise install --locked",
+  "mise tasks validate",
+  "python scripts/check.py",
+]
 
 [tasks."project:init"]
 description = "Preview local project initialization; pass --apply to write files"
@@ -98,3 +105,7 @@ run = "hk check --all --check --no-stage --stash none --safe"
 description = "Optional offline jactionlint correctness pilot, only with active workflows"
 tools = { "github:jdx/jactionlint" = "2.0.2", uv = "0.12.23", "pipx:pyflakes" = "4.0.3" }
 run = "python scripts/workflow_pilot.py"
+
+[tasks."project:adapt"]
+description = "Preview navigation pruning after initialization; select whole-project scope"
+run = "python scripts/project_adapt.py"
