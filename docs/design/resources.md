@@ -83,13 +83,20 @@ are not universal browser or accessibility rules.
 
 ### Motion restraint
 
-For adopted Fluid components, follow Fluid's own motion guidance. Keep other
-feedback brief, with text, controls, important edges, and action outcomes clear.
-Use a restrained gooey blend only to connect related shapes as they split;
-reserve motion blur for genuinely fast movement. Honor
-`prefers-reduced-motion`: remove nonessential movement, gooey effects, and
-blur, then communicate state without motion or with brief opacity. Essential
-actions and feedback should remain clear with reduced motion enabled.
+For every animation or motion task, apply the relevant [Emil guidance](emil-skills.md).
+For adopted Fluid components, preserve Fluid's interaction tokens and behavior;
+reconcile conflicting recommendations explicitly rather than applying competing
+timing systems. Keep interaction feedback responsive and text, controls, important
+edges, and action outcomes clear. Choose duration for the actual purpose; longer
+storytelling or ambient motion is not automatically a defect.
+
+Gooey blends and motion blur are contextual techniques, not default requirements.
+Use them only when they clarify an approved effect, remain legible and perform
+well; related shapes separating or genuinely fast movement are examples, not
+reasons to add effects to ordinary controls. Honor `prefers-reduced-motion`:
+remove nonessential movement, gooey effects, and blur, and communicate state
+without motion or through suitable restrained feedback. Essential actions and
+feedback must remain clear with reduced motion enabled.
 
 Use Find Skills for concrete gaps, Context7 for current APIs, and Exa for broader
 research when available. Prefer official docs/upstream source and publisher
