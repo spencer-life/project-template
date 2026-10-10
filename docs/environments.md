@@ -121,6 +121,34 @@ area and current task definitions to select core, security and specialist
 coverage; `mise run ci` alone does not imply `mise run security` or browser,
 asset, database or integration coverage. Preserve project-specific gates.
 
+Start with fast relevant checks in the current coding environment: formatting,
+lint, types, and focused tests. Here "local" means the executor's available
+checkout, including a Codex Cloud workspace, not necessarily the user's PC.
+Use the same project tasks as hosted CI; do not invent a parallel Makefile or
+package-manager workflow when mise already owns the entry points.
+
+Then validate the behavior actually affected. Run relevant integration, browser/
+E2E, security, or container-build checks when the environment supports them.
+Do not classify these as CI-only merely because they can be slow. A UI interaction
+change can require browser evidence; a container change can require a build;
+workflow/security changes require the applicable security task. Preserve the
+required acceptance contract and report missing coverage rather than silently
+reducing it to unit tests.
+
+Use hosted runners for required independent checks, supported OS/runtime matrices,
+or capabilities unavailable in the current executor. A matrix-only failure may
+still be reproducible locally on the matching runtime; inspect the failure before
+assuming it can only be fixed in CI. Deployment remains a separately authorized
+operation, not a local validation command.
+
+`act` is optional troubleshooting, not a required setup dependency or proof of
+GitHub behavior. Its [documented limitations](https://nektosact.com/not_supported.html)
+include permissions, environments, OIDC and other hosted features. Prefer direct
+repository checks plus workflow linting, and verify actual event/status behavior
+on GitHub when workflows change. Do not run placeholder `echo` jobs as evidence
+of passing lint, tests or builds, use blanket `git add .` across unrelated edits,
+or install dependencies again before every command.
+
 Use Muse as fallback only when the executor cannot execute or lacks required
 coverage. Do not duplicate a check when trusted evidence covers the exact full
 commit SHA, required check contract, inputs and environment. Record the evidence
