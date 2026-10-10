@@ -4,13 +4,16 @@ Use repository mise tasks and preserve unrelated edits. Carry authorized work
 through relevant validation; report results and limitations.
 
 - Keep secrets and real secret references out of commits, logs, and chat.
-- Before substantive work, select, load, and use relevant skills available in
-  session, repository, and global scopes. During setup or when a useful skill
-  gap arises, find suitable missing skills and record durable routes using
-  [Skill discovery](docs/skills.md).
-- In generated projects, tailor project guidance after mechanical initialization
-  and update affected guidance and checks when the stack, architecture, or
-  workflow changes; follow [Project adaptation](docs/project-adaptation.md).
+- Use applicable skills from session, repository, or global scopes when they
+  materially improve the task. Load only their relevant guidance; do not load a
+  skill solely to satisfy a process step. Preserve explicit-selection rules.
+  During setup or for a concrete capability gap, follow
+  [Skill discovery](docs/skills.md) and record durable routes.
+- For new projects, follow [New project recipe](docs/new-project.md) or
+  [Local setup](docs/local-projects.md) through mechanical initialization, then
+  [Project adaptation](docs/project-adaptation.md): tailor UI design guidance or
+  remove it for established non-UI projects. Update affected guidance and checks
+  when the stack, architecture, or workflow changes.
 - Use or reuse an issue for repository work; use tracked Markdown when GitHub is
   unavailable. Read the issue workflow before starting or updating work.
 - Hosted work uses PRs; stack layers target their parent, other PRs target `main`.
