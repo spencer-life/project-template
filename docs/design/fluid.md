@@ -133,7 +133,8 @@ icon policy](resources.md#ui-icons), map every icon slot used by selected Fluid
 components to Hugeicons through the documented `IconProvider`/named-slot API.
 Do not leave slots omitted, because they fall back to Lucide, or use Lucide UI
 icons elsewhere. If a selected component needs a symbol with no suitable
-Hugeicons asset, choose the closest Hugeicons alternative or ask. Verify actual
+Hugeicons asset, choose a semantically accurate Hugeicons alternative, use clear
+text when appropriate, or ask; never substitute a misleading symbol. Verify actual
 imports and rendered output; a playground choice or shadcn setting is not proof.
 Inspect selected source and the project's dependency owner before changing
 packages. Dependency presence alone does not permit rendering icons from another
