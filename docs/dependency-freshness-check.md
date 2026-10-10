@@ -10,7 +10,8 @@ normal CI validates reproducibility; live registry checks require network access
 
 The adapter is one input to the [required freshness gate](dependency-freshness.md#required-new-project-freshness-gate),
 not a complete inventory of every tool or ecosystem. Separately inspect inputs
-outside its scope, including GitHub Action/reusable-workflow pins, container
+outside its scope, including the minimum/workflow-pinned mise binary,
+GitHub Action/reusable-workflow pins, container
 images, and copied component/skill revisions. Its compatible-major result does
 not discharge the new-project requirement to review newer stable major releases.
 Use native inventories and official upstream checks for uncovered inputs, and

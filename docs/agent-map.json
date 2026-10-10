@@ -15,6 +15,10 @@
         {
           "doc": "docs/repository-setup.md",
           "when": "Hosted repository settings or CI access need setup"
+        },
+        {
+          "doc": "docs/dependency-freshness.md#required-new-project-freshness-gate",
+          "when": "Bootstrapping a new project: review newest supported stable inputs and newer release lines, or record justified holds"
         }
       ],
       "tasks": [
@@ -121,6 +125,10 @@
         {
           "doc": "docs/effect.md",
           "when": "Project uses or is evaluating Effect"
+        },
+        {
+          "doc": "docs/dependency-freshness-check.md",
+          "when": "Running the automated freshness report or assessing its coverage and limitations"
         }
       ],
       "tasks": [

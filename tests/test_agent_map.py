@@ -145,6 +145,8 @@ class AgentMapTests(unittest.TestCase):
                 self.assertIn("(docs/agent-map.json)", changes["AGENTS.md"])
                 self.assertIn("docs/environments.md", changes["AGENTS.md"])
                 self.assertIn("docs/skills.md", changes["AGENTS.md"])
+                self.assertIn("specific user", changes["AGENTS.md"])
+                self.assertIn("merge approval", changes["AGENTS.md"])
                 self.assertNotIn("docs/new-project.md", changes["AGENTS.md"])
                 self.assertEqual(plan(self.root, scope), changes)
         for path in (self.root / "docs/work").glob("000*.md"):
