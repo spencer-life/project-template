@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -30,8 +31,14 @@ def workflow_files(root: Path) -> list[str]:
 def run_security(root: Path, *, workflows: bool = True, secrets: bool = True) -> None:
     if workflows:
         files = workflow_files(root)
+        pyflakes = shutil.which("pyflakes")
+        if pyflakes is None:
+            raise FileNotFoundError(
+                "Pyflakes is required for inline Python coverage; "
+                "run the repository security task through Mise"
+            )
         commands = (
-            ["actionlint", *files],
+            ["actionlint", f"-pyflakes={pyflakes}", *files],
             ["zizmor", "--offline", "--no-progress", *files],
         )
         for command in commands:

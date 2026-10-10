@@ -25,6 +25,11 @@ Composition Patterns, Next.js skills, Building Components, and additional design
 reviewers are conditional; [resource routing](resources.md) defines their jobs.
 UI/UX Pro Max is optional exploration, not a fifth required installation.
 
+For an opted-in design craft or motion gap, use the [Emil project-skill recipe](emil-skills.md).
+Install only selected skills in the app; keep the optional pack outside discovery
+until the project opts in; normal project-local automatic selection is allowed.
+It adds no default install.
+
 ## Install missing guidance, not a whole catalogue
 
 Reuse one enabled provider per skill. For repeatable repository/Cloud use, prefer
