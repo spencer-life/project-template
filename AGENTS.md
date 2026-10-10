@@ -3,6 +3,12 @@
 Use repository mise tasks and preserve unrelated edits. Carry authorized work
 through relevant validation; report results and limitations.
 
+These instructions apply to ChatGPT, local Codex, and Codex Cloud. Inspect the
+available checkout, shell, GitHub tools, and permissions; follow
+[Environment routes](docs/environments.md#choose-tools-by-capability).
+Use direct tools when sufficient. Do not start another execution task solely to
+read files or perform supported GitHub operations.
+
 - Keep secrets and real secret references out of commits, logs, and chat.
 - Use applicable skills from session, repository, or global scopes when they
   materially improve the task. Load only their relevant guidance; do not load a
