@@ -33,6 +33,7 @@ Read supporting guidance when the task needs it, before the relevant operation:
 | Bootstrap dependency freshness or ongoing version review | [Dependency freshness](docs/dependency-freshness.md) |
 | JS/TS dependencies or implementation; application stack selection | [Stacks: aube and Intent](docs/stacks.md) |
 | UI/UX, visual design, components, accessibility, or motion | [Design workflow](docs/design.md) |
+| Any animation or motion work | [Emil skills](docs/design/emil-skills.md): required relevant guidance, project-local automatic invocation; preserve the adopted interaction system |
 | New UI project, design-tool setup, or missing design skills | [Design setup](docs/design/setup.md): select the applicable upstream skills; configure Fluid only in a compatible app |
 | Credentials or secret-dependent commands | [Secrets: Proton Pass](docs/secrets.md) |
 | Create or initialize a hosted project | [New project recipe](docs/new-project.md) |
