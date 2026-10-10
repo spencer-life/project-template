@@ -5,6 +5,24 @@ follow [skill discovery](../skills.md) for invocation and fallbacks. A reference
 does not mean a tool is installed, enabled, or callable. Use [design setup](setup.md)
 for missing applicable skills instead of installing whole catalogues.
 
+## UI icons
+
+For new projects without an established icon system, use Hugeicons as the only
+UI icon library. Preserve an existing project's approved icon system unless a
+migration is requested; record that project-specific choice. Choose official
+free assets, or assets already covered by the project's valid Hugeicons license
+and permitted for its use; do not acquire paid assets for template work.
+In a Hugeicons project, do not use another icon library, emoji as UI icons, or
+hand-drawn, generated, or custom SVG UI icons. If a needed symbol is missing,
+choose a semantically accurate Hugeicons alternative, use clear text when
+appropriate, or ask before using another source. Never use a misleading icon
+just to satisfy the library rule. Give interactive icons accessible names and
+preserve meaningful text/context; decorative icons must not add redundant
+screen-reader output. This rule covers interface icons only; artwork,
+logos, charts and diagrams, and ordinary chat-status emojis are outside its
+scope. See the official [Hugeicons library](https://hugeicons.com/icons) and
+[license](https://hugeicons.com/faq/general/license).
+
 ## Owners and overlap
 
 | Resource | Trigger and responsibility |
@@ -80,6 +98,23 @@ API for small programmatic effects, Motion for UI gestures/layout, and GSAP for
 complex timelines or scroll/SVG when warranted. Prefer opacity/transforms when
 suitable, respect reduced motion, and measure the result. Library-specific rules
 are not universal browser or accessibility rules.
+
+### Motion restraint
+
+For every animation or motion task, apply the relevant [Emil guidance](emil-skills.md).
+For adopted Fluid components, preserve Fluid's interaction tokens and behavior;
+reconcile conflicting recommendations explicitly rather than applying competing
+timing systems. Keep interaction feedback responsive and text, controls, important
+edges, and action outcomes clear. Choose duration for the actual purpose; longer
+storytelling or ambient motion is not automatically a defect.
+
+Gooey blends and motion blur are contextual techniques, not default requirements.
+Use them only when they clarify an approved effect, remain legible and perform
+well; related shapes separating or genuinely fast movement are examples, not
+reasons to add effects to ordinary controls. Honor `prefers-reduced-motion`:
+remove nonessential movement, gooey effects, and blur, and communicate state
+without motion or through suitable restrained feedback. Essential actions and
+feedback must remain clear with reduced motion enabled.
 
 Use Find Skills for concrete gaps, Context7 for current APIs, and Exa for broader
 research when available. Prefer official docs/upstream source and publisher

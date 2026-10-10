@@ -64,6 +64,32 @@ can use existing context and go straight to a scoped edit and verification.
 Preserve earlier variants unless their removal is requested. Record useful
 references and decisions so the next session does not restart exploration.
 
+For new UI or a substantial redesign, establish the product goals, users,
+constraints, key flows, and a small semantic-token foundation before expanding
+the design. These outcomes are required; reuse verified existing answers instead
+of repeating research. Resolve one representative screen or flow first. When
+implementation is in scope, validate it with real content, important states,
+responsive behavior, accessibility, and relevant motion checks before expanding.
+
+Wireframes and separate high-fidelity mockups are conditional tools: use them
+when they resolve uncertainty or improve review, not as mandatory deliverables.
+If an outcome is inapplicable or blocked, record the concrete scope reason or
+missing evidence rather than silently skipping it. Revise the foundation from
+what the representative screen proves and promote only recurring validated
+patterns to shared components. For motion work, always apply the relevant
+[Emil guidance](emil-skills.md) and preserve adopted Fluid behavior.
+Stop at the agreed scope. Small refinements use existing context and a scoped
+edit with affected validation, without repeating the full setup sequence.
+
+ChatGPT can clarify goals and trade-offs; Codex can inspect and implement in the
+existing stack; MagicPath and Impeccable can support scoped exploration and
+critique; Figma can support editable design when useful and available. These
+are options, not prerequisites. This sequence is informed by a user-provided
+screenshot of Lisa Demchenko's design process; its exact post permalink was not
+provided. [Lisa's portfolio](https://www.demchenko.design/). For the same
+task-specific approach to instructions, see OpenAI's
+[guidance on lean, progressively disclosed instructions](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra).
+
 When using Figma, reuse the existing file/library and conventions. Use native
 frames, components, variants, variables, and meaningful responsive/interaction
 states rather than describing a flattened image as editable UI. Load the

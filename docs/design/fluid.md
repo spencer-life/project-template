@@ -133,13 +133,18 @@ list of timing numbers into project policy. Prefer wrappers and supported APIs
 over changing generated internals, and read the installed source before adapting
 it. Do not let a second craft skill independently retime the same components.
 
-Fluid supplies Lucide defaults. Honor the project's approved icon library through
-its documented `IconProvider`/named-slot mapping instead of replacing icons
-individually in every component. Map all slots used by the selected components:
-omitted slots still fall back to Lucide. A playground icon choice or a shadcn
-setting does not prove that installed Fluid code uses it; inspect imports and
-the rendered result. Do not remove a default dependency while imports still need
-it. Use only appropriately licensed icons.
+Fluid supplies Lucide defaults. For a project following the [Hugeicons-only UI
+icon policy](resources.md#ui-icons), map every icon slot used by selected Fluid
+components to Hugeicons through the documented `IconProvider`/named-slot API.
+Do not leave slots omitted, because they fall back to Lucide, or use Lucide UI
+icons elsewhere. If a selected component needs a symbol with no suitable
+Hugeicons asset, choose a semantically accurate Hugeicons alternative, use clear
+text when appropriate, or ask; never substitute a misleading symbol. Verify actual
+imports and rendered output; a playground choice or shadcn setting is not proof.
+Inspect selected source and the project's dependency owner before changing
+packages. Dependency presence alone does not permit rendering icons from another
+library; do not add runtime packages as part of this documentation guidance. Use
+only official free or appropriately licensed Hugeicons assets.
 
 ## Measure without inventing findings
 
