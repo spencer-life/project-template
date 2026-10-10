@@ -64,16 +64,22 @@ can use existing context and go straight to a scoped edit and verification.
 Preserve earlier variants unless their removal is requested. Record useful
 references and decisions so the next session does not restart exploration.
 
-For new UI or a substantial redesign, work through only the stages that resolve
-the task's uncertainty: research product goals, users, constraints, and open
-questions; establish a small foundation of semantic tokens and key flows; sketch
-or wireframe only when it helps resolve uncertainty; develop high-fidelity
-design when it improves review; and build one representative real screen or
-flow when implementation is needed. Revise the foundation from what that screen
-proves, promote only recurring validated patterns to shared components, check
-real content and states, responsive behavior, accessibility, and motion, then
-stop at the agreed scope. Small refinements can use existing context and a
-scoped edit without repeating the sequence.
+For new UI or a substantial redesign, establish the product goals, users,
+constraints, key flows, and a small semantic-token foundation before expanding
+the design. These outcomes are required; reuse verified existing answers instead
+of repeating research. Resolve one representative screen or flow first. When
+implementation is in scope, validate it with real content, important states,
+responsive behavior, accessibility, and relevant motion checks before expanding.
+
+Wireframes and separate high-fidelity mockups are conditional tools: use them
+when they resolve uncertainty or improve review, not as mandatory deliverables.
+If an outcome is inapplicable or blocked, record the concrete scope reason or
+missing evidence rather than silently skipping it. Revise the foundation from
+what the representative screen proves and promote only recurring validated
+patterns to shared components. For motion work, always apply the relevant
+[Emil guidance](emil-skills.md) and preserve adopted Fluid behavior.
+Stop at the agreed scope. Small refinements use existing context and a scoped
+edit with affected validation, without repeating the full setup sequence.
 
 ChatGPT can clarify goals and trade-offs; Codex can inspect and implement in the
 existing stack; MagicPath and Impeccable can support scoped exploration and
