@@ -44,12 +44,12 @@ depends = ["format:check", "lint", "test"]
 
 [tasks.security]
 description = "Audit workflow definitions and scan Git history for secrets"
-tools = { "aqua:rhysd/actionlint" = "1.7.12", "aqua:zizmorcore/zizmor" = "1.30.1", "aqua:gitleaks/gitleaks" = "8.30.1" }
+tools = { "aqua:rhysd/actionlint" = "1.7.12", uv = "0.12.23", "pipx:pyflakes" = "4.0.3", "aqua:zizmorcore/zizmor" = "1.30.1", "aqua:gitleaks/gitleaks" = "8.30.1" }
 run = "python scripts/security.py"
 
 [tasks."security:workflows"]
 description = "Audit workflow definitions; CI core already scans committed secrets"
-tools = { "aqua:rhysd/actionlint" = "1.7.12", "aqua:zizmorcore/zizmor" = "1.30.1" }
+tools = { "aqua:rhysd/actionlint" = "1.7.12", uv = "0.12.23", "pipx:pyflakes" = "4.0.3", "aqua:zizmorcore/zizmor" = "1.30.1" }
 run = "python scripts/security.py --workflows-only"
 
 [tasks."security:secrets"]
@@ -88,3 +88,13 @@ run = "gh-issue-sync push --dry-run"
 [tasks."deps:freshness"]
 description = "Query live upstream versions and application lockfile security; never upgrade"
 run = "python scripts/freshness.py"
+
+[tasks."pilot:check"]
+description = "Optional check-only hk pilot; never installs Git hooks"
+tools = { hk = "2.5.0", "github:jdx/jactionlint" = "2.0.2", uv = "0.12.23", "pipx:pyflakes" = "4.0.3" }
+run = "hk check --all --check --no-stage --stash none --safe"
+
+[tasks."pilot:workflows"]
+description = "Optional offline jactionlint correctness pilot, only with active workflows"
+tools = { "github:jdx/jactionlint" = "2.0.2", uv = "0.12.23", "pipx:pyflakes" = "4.0.3" }
+run = "python scripts/workflow_pilot.py"

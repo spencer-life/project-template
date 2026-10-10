@@ -12,6 +12,11 @@ from scripts.security import main, run_security
 
 class SecurityRunnerTests(unittest.TestCase):
     def setUp(self) -> None:
+        pyflakes = patch(
+            "scripts.security.shutil.which", return_value="/tools/pyflakes"
+        )
+        pyflakes.start()
+        self.addCleanup(pyflakes.stop)
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
         (self.root / ".github/workflows/nested").mkdir(parents=True)
@@ -37,7 +42,11 @@ class SecurityRunnerTests(unittest.TestCase):
         self.assertEqual(
             runner.call_args_list,
             [
-                call(["actionlint", *files], cwd=self.root, check=True),
+                call(
+                    ["actionlint", "-pyflakes=/tools/pyflakes", *files],
+                    cwd=self.root,
+                    check=True,
+                ),
                 call(
                     ["zizmor", "--offline", "--no-progress", *files],
                     cwd=self.root,
@@ -61,6 +70,13 @@ class SecurityRunnerTests(unittest.TestCase):
                 run_security(self.root)
         self.assertIs(caught.exception, failure)
         self.assertEqual(runner.call_count, 2)
+
+    def test_missing_pyflakes_fails_before_workflow_checks_can_pass(self) -> None:
+        with patch("scripts.security.shutil.which", return_value=None):
+            with patch("scripts.security.subprocess.run") as runner:
+                with self.assertRaisesRegex(FileNotFoundError, "Pyflakes is required"):
+                    run_security(self.root, workflows=True, secrets=False)
+        runner.assert_not_called()
 
     def test_workflows_only_skips_secret_scan(self) -> None:
         with patch("scripts.security.subprocess.run") as runner:
