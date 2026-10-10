@@ -44,7 +44,7 @@ hooks {
         check = new CommandSpec {
           effect = "read"
           command = new Command {
-            argv = List("jactionlint", "--profile", "correctness", "--no-online", "--no-baseline", "--", "{{files}}")
+            argv = List("python", "scripts/workflow_pilot.py", "{{files}}")
           }
         }
       }

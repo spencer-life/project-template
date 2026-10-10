@@ -10,6 +10,13 @@ from scripts.workflow_pilot import main
 
 
 class WorkflowPilotTests(unittest.TestCase):
+    def setUp(self) -> None:
+        pyflakes = patch(
+            "scripts.workflow_pilot.shutil.which", return_value="/tools/pyflakes"
+        )
+        pyflakes.start()
+        self.addCleanup(pyflakes.stop)
+
     def test_local_project_does_not_audit_the_inactive_public_asset(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -39,6 +46,13 @@ class WorkflowPilotTests(unittest.TestCase):
             )
             self.assertIn("--no-online", command)
             self.assertIn("--no-baseline", command)
+            self.assertIn("/tools/pyflakes", command)
+
+    def test_missing_pyflakes_blocks_an_active_workflow(self) -> None:
+        with patch("scripts.workflow_pilot.shutil.which", return_value=None):
+            with patch("scripts.workflow_pilot.subprocess.run") as runner:
+                self.assertEqual(main([".github/workflows/ci.yml"]), 2)
+        runner.assert_not_called()
 
 
 if __name__ == "__main__":

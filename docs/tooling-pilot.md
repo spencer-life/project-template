@@ -34,15 +34,22 @@ jactionlint runs offline with the correctness profile and no baseline. It adds
 checks to those of actionlint; parity on a small corpus does not justify removing
 actionlint. Keep actionlint, zizmor, Gitleaks and full repository checks until
 matched-version comparisons cover real workflows, reusable callers, expression
-errors and inline shell/Python. External ShellCheck and Pyflakes integrations
-depend on those executables being installed; record their versions or missing
-coverage. Neither pilot task installs them. Online audit rules and automatic
-fixes need a separate scoped review.
+errors and inline shell/Python. The workflow security and pilot tasks explicitly
+provide Pyflakes 4.0.3 and its installer uv 0.12.23 through Mise's
+`pipx:pyflakes` compatibility backend (an isolated PyPI install). This setup
+was validated with Mise 2026.10.7; the exact minimum version was not rerun. Both
+runners require its executable and pass the resolved path to their linter;
+missing Pyflakes blocks active workflow checks instead of silently dropping
+inline Python coverage. The hk workflow step uses the same guarded pilot runner.
+These task-scoped tools do not alter the global tool declarations or OS Python.
+External ShellCheck remains a separately installed integration; record its
+version or missing coverage. Online audit rules and automatic fixes need a
+separate scoped review.
 
 For incremental checks, use the pinned environment, for example:
 
 ```sh
-mise exec hk@2.5.0 jactionlint@2.0.2 -- hk check --unstaged --check --no-stage --stash none --safe
+mise exec hk@2.5.0 jactionlint@2.0.2 uv@0.12.23 pipx:pyflakes@4.0.3 -- hk check --unstaged --check --no-stage --stash none --safe
 ```
 
 This is feedback on selected files, not evidence that the full `ci`/`security`
