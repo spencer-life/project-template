@@ -30,9 +30,9 @@ mise run issues:plan
 
 The new issue is a local draft with a `T`-prefixed ID. Edit its Markdown body, then
 preview a scoped push, for example `gh-issue-sync push --dry-run T123abc`, before
-the authorized `gh-issue-sync push T123abc`. These direct commands require the
-CLI on PATH; use the mise-pinned tool environment when necessary:
-`mise exec github:mitsuhiko/gh-issue-sync@0.3.0 -- gh-issue-sync push --dry-run 42`.
+the authorized `gh-issue-sync push T123abc`. If the sync CLI is not on PATH, use `mise run issues:plan -- <ID>` for the
+scoped preview and the authorized direct GitHub route below for publication;
+do not repeat task-tool version pins in `mise exec` arguments.
 After publication the filename uses the real issue number. Scope later pushes to
 that number. Remote creation, updates, comments, and closure follow the same
 authorization as direct GitHub operations.
@@ -63,3 +63,22 @@ source; avoid maintaining two independently edited trackers.
 
 Keep secrets out of issues, work items, and comments. Use the reporting route in
 `SECURITY.md` for sensitive vulnerabilities.
+
+## Direct CLI operations
+
+Prerequisites: confirm `PROJECT_REPO` from the actual origin, approved access and
+working `gh`. These reads return matching issue IDs/status/body; a nonzero error
+means unavailable access or a bad target, not an empty tracker:
+
+```sh
+gh issue list --repo "$PROJECT_REPO" --state open --json number,title,url
+gh issue view "$ISSUE" --repo "$PROJECT_REPO" --json number,title,body,state,url
+```
+
+Within authorized work-tracking scope, prepare an exact body file and create a
+new issue with `gh issue create --repo "$PROJECT_REPO" --title "$TITLE" --body-file "$BODY_FILE"`,
+or update the owning issue with `gh issue edit "$ISSUE" --repo "$PROJECT_REPO" --body-file "$BODY_FILE"`.
+Expect exit `0` and verify the issue with the read above. Inspect partial state on
+failure rather than blindly creating duplicates. A connector may use its exposed
+issue operations or GitHub's `GET/POST/PATCH /repos/{owner}/{repo}/issues` endpoints
+with the corresponding issue number; inspect its actual schema and authority.

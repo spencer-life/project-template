@@ -158,3 +158,42 @@ user for specific merge approval identifying the repository, PR, head SHA and
 any stack layers. Routine automatic merging is not authorized by a green check,
 a Muse report or this guidance. Recheck the head and blockers before executing
 an approved merge; a changed head needs renewed review and approval.
+
+## Ordinary PR commands and current-head evidence
+
+Prerequisites: confirmed `PROJECT_REPO`, owning `BRANCH`, issue, authorized push
+and draft creation, working Git/gh, and affected checks already run. Inspect first:
+
+```sh
+git status --short
+git diff --check
+git rev-parse HEAD
+gh pr list --repo "$PROJECT_REPO" --head "$BRANCH" --json number,url,headRefOid
+```
+
+Expect exit `0` and the intended revision/diff; an empty PR list means no matching
+PR only after successful lookup. Preserve unrelated edits and resolve whitespace
+errors. Prepare a concrete PR body file before these authorized writes:
+
+```sh
+git push -u origin "$BRANCH"
+gh pr create --repo "$PROJECT_REPO" --base main --head "$BRANCH" --draft --title "$TITLE" --body-file "$BODY_FILE"
+```
+
+Inspect a partial push/create failure instead of repeating it blindly; update the
+existing PR when present. Ordinary pushes do not authorize force pushes or history
+rewrites. Verify actual remote head and required checks with these reads:
+
+```sh
+gh pr view "$PR" --repo "$PROJECT_REPO" --json headRefOid,baseRefName,isDraft,statusCheckRollup,reviewDecision
+gh pr checks "$PR" --repo "$PROJECT_REPO" --watch
+```
+
+`checks` exits `0` only for passing selected checks; nonzero/pending/failed results
+must be inspected, not bypassed. Review all required checks, unresolved conversations,
+app sources and effective rules on the exact head. A successful check does not grant
+merge authority. Preserve the specific user approval described in
+[KETA review](#keta-merge-approval); a changed head requires renewed review/approval.
+For connector-only operation, inspect its exposed PR/check schemas or use GitHub's
+`GET /repos/{owner}/{repo}/pulls/{number}` and commit checks/status endpoints.
+Do not invent a generic MCP tool name or claim required review from a status alone.

@@ -261,3 +261,40 @@ The generated lock has no macOS x64 artifacts for optional hk and gh-issue-sync:
 the pinned upstream releases do not provide those artifacts. Core checks and
 security tools have entries for all four requested platforms; optional tasks on
 unsupported hosts must report unavailable rather than resolve around the lock.
+
+### Execute and interpret the repository checks
+
+Prerequisites: reviewed checkout/config, an installed compatible mise binary,
+Python for the wrapper, network access for missing official tools, and existing
+GitHub access only for commands that need it. The clean-agent entry point is:
+
+```sh
+python3 scripts/mise_project.py config ls
+python3 scripts/mise_project.py tasks ls
+python3 scripts/mise_project.py run setup
+```
+
+The first two reads must show the intended project files/tool graph and task
+names, with no unrelated machine declarations. `setup` installs missing tools
+and may write ignored local tool/cache state; it is not a read-only inspection.
+Expect exit `0` and valid configuration/task/integrity messages. On nonzero, stop
+and inspect trust, lock/platform coverage, access or validation errors; never
+substitute unlocked installation or broaden trust to make it pass.
+After an authorized pin change, regenerate using the lock command in this section,
+review `git diff -- mise.toml mise.lock .mise/locks`, and run the existing `ci` and
+`security` tasks through the same wrapper. Ordinary clean CI can invoke these
+mise tasks directly. Their success is exit `0`; failure, skipped coverage and
+unavailable app checks must be recorded on the exact revision. Setup/install
+success proves reproducibility within covered inputs, not bootstrap freshness.
+
+For any recipe using `mise`, the isolated equivalent is
+`python3 scripts/mise_project.py` followed by the same arguments. Use that route
+consistently for setup, initialization, freshness and validation on a machine
+with unrelated global config; switching back to an ordinary mise invocation can
+load that config again. The wrapper does not modify the shell or global settings.
+
+For any recipe using `mise`, the isolated equivalent is
+`python3 scripts/mise_project.py` followed by the same arguments. Use that route
+consistently for setup, initialization, freshness and validation on a machine
+with unrelated global config; switching back to an ordinary mise invocation can
+load that config again. The wrapper does not modify the shell or global settings.

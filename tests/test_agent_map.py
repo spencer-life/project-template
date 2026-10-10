@@ -145,6 +145,11 @@ class AgentMapTests(unittest.TestCase):
                 self.assertIn("(docs/agent-map.json)", changes["AGENTS.md"])
                 self.assertIn("docs/environments.md", changes["AGENTS.md"])
                 self.assertIn("docs/skills.md", changes["AGENTS.md"])
+                self.assertIn("Use direct tools when sufficient.", changes["AGENTS.md"])
+                self.assertIn("executor-owned validation", changes["AGENTS.md"])
+                self.assertIn(
+                    "Muse covers execution or coverage gaps", changes["AGENTS.md"]
+                )
                 self.assertIn("specific user", changes["AGENTS.md"])
                 self.assertIn("merge approval", changes["AGENTS.md"])
                 self.assertNotIn("docs/new-project.md", changes["AGENTS.md"])

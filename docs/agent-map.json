@@ -19,12 +19,17 @@
         {
           "doc": "docs/dependency-freshness.md#required-new-project-freshness-gate",
           "when": "Bootstrapping a new project: review newest supported stable inputs and newer release lines, or record justified holds"
+        },
+        {
+          "doc": "docs/dependency-freshness-check.md#execute-the-full-bootstrap-review",
+          "when": "Bootstrapping a new project or resolving unsupported freshness coverage"
         }
       ],
       "tasks": [
         "setup",
         "project:init",
-        "project:adapt"
+        "project:adapt",
+        "deps:bootstrap"
       ]
     },
     {
@@ -132,7 +137,8 @@
         }
       ],
       "tasks": [
-        "deps:freshness"
+        "deps:freshness",
+        "deps:bootstrap"
       ]
     },
     {

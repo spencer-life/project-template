@@ -76,3 +76,11 @@ References: [Proton CLI login](https://protonpass.github.io/pass-cli/commands/lo
 [token scope and expiration](https://proton.me/support/pass-access-tokens),
 [official installer Action](https://github.com/protonpass/install-cli-action),
 and [masked command execution](https://protonpass.github.io/pass-cli/commands/contents/run/).
+
+The trusted-job example requires the actual consuming task, approved CI access
+and scoped credentials already configured through the supported secure route.
+Expect the consumer's exit status and masked output; nonzero authentication,
+reference or task errors block the operation. Inspect the consumer and access
+without printing values or automatically retrying side effects. This template
+does not execute or attest a credential-dependent integration; verify it in the
+adopted project and record unavailable coverage explicitly.

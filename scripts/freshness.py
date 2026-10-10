@@ -492,11 +492,108 @@ def inventory(root: Path, now: dt.datetime | None = None) -> dict:
     return report
 
 
+def bootstrap_review(root: Path, report: dict) -> dict:
+    """Add bootstrap evidence; manual compatibility/authority never becomes PASS."""
+    try:
+        config = tomllib.loads((root / "mise.toml").read_text())
+        release = query(["gh", "api", "repos/jdx/mise/releases/latest"], root)
+        latest = release["tag_name"].removeprefix("v")
+        version(latest)
+        if release.get("draft") is not False or release.get("prerelease") is not False:
+            raise CheckError("mise latest release is not stable")
+        runtime = {
+            "minimum": config.get("min_version"),
+            "latest_stable": latest,
+            "source": release["html_url"],
+            "published_at": release["published_at"],
+        }
+    except (CheckError, OSError, ValueError, KeyError, TypeError) as exc:
+        report["errors"].append(f"bootstrap mise runtime: {exc}")
+        runtime = {"status": "incomplete"}
+    files = sorted((root / ".github/workflows").glob("*"))
+    public = root / ".template/ci.public.yml"
+    if public.exists():
+        files.append(public)
+    workflow_pins = []
+    mise_pins = []
+    for path in files:
+        if not path.is_file() or path.suffix not in {".yml", ".yaml"}:
+            continue
+        in_mise = False
+        for number, line in enumerate(path.read_text().splitlines(), 1):
+            match = re.match(r"^\s*(?:-\s*)?uses:\s*(.+)$", line)
+            if match:
+                reference = match[1].split(" #", 1)[0].strip().strip("\"'")
+                workflow_pins.append(
+                    {
+                        "file": str(path.relative_to(root)),
+                        "line": number,
+                        "reference": reference,
+                        "active": path.is_relative_to(root / ".github/workflows"),
+                    }
+                )
+                in_mise = reference.startswith("jdx/mise-action@")
+            elif re.match(r"^\s*- ", line):
+                in_mise = False
+            elif in_mise and (match := re.match(r"^\s*version:\s*(.+)$", line)):
+                mise_pins.append(
+                    {
+                        "file": str(path.relative_to(root)),
+                        "line": number,
+                        "selected": match[1].strip().strip("\"'"),
+                        "active": path.is_relative_to(root / ".github/workflows"),
+                    }
+                )
+    skill_paths = sorted((root / ".agents/skills").glob("*/SKILL.md"))
+    for path in skill_paths:
+        if not path.resolve().is_relative_to(root.resolve()):
+            report["errors"].append("bootstrap skill path escapes the project")
+    report["bootstrap"] = {
+        "status": "manual-review-required",
+        "latest_release_lines": [
+            {
+                "id": row["id"],
+                "selected": row.get("selected"),
+                "current_eligible": row.get("current_eligible"),
+                "latest": row.get("latest"),
+                "newer_release_line": row.get("latest") != row.get("current_eligible"),
+            }
+            for row in report["dependencies"]
+        ],
+        "mise_runtime": runtime,
+        "ci_mise_versions": mise_pins,
+        "workflow_references": workflow_pins,
+        "copied_skill_paths": [str(p.relative_to(root)) for p in skill_paths],
+        "skills_lock_present": (root / "skills-lock.json").is_file(),
+        "completion_evidence_required": [
+            "Supported runtime/tool lines, engine/peer constraints and advisory review",
+            "Latest Action/reusable workflow revisions and compatibility decisions",
+            "Application lock owner, transitive audit and coverage gaps",
+            "Skill refs, local diffs, invocation metadata and host discovery",
+            "Guidance, hook strategy, validation revision and owned expiring holds",
+        ],
+    }
+    report["exit_code"] = 2 if report["errors"] or report["exit_code"] == 2 else 1
+    report["result"] = (
+        "bootstrap incomplete: resolve failed queries or unsupported coverage"
+        if report["exit_code"] == 2
+        else "bootstrap inspection recorded; manual completion review required"
+    )
+    return report
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, help="save timestamped JSON evidence")
+    parser.add_argument(
+        "--bootstrap",
+        action="store_true",
+        help="include bootstrap inputs; require manual completion review",
+    )
     args = parser.parse_args()
     report = inventory(Path.cwd())
+    if args.bootstrap:
+        report = bootstrap_review(Path.cwd(), report)
     content = json.dumps(report, indent=2) + "\n"
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

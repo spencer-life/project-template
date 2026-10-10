@@ -111,3 +111,7 @@ run = "python scripts/workflow_pilot.py"
 [tasks."project:adapt"]
 description = "Preview navigation pruning after initialization; select whole-project scope"
 run = "python scripts/project_adapt.py"
+
+[tasks."deps:bootstrap"]
+description = "Inspect bootstrap release lines and pinned inputs; completion needs manual review"
+run = "python scripts/freshness.py --bootstrap"

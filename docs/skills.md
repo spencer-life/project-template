@@ -79,3 +79,60 @@ References: [skills CLI](https://github.com/vercel-labs/skills),
 [ChatGPT skills](https://learn.chatgpt.com/docs/build-skills).
 
 For skill format questions, use the official [Agent Skills documentation index](https://agentskills.io/llms.txt).
+
+## Inspect copied guidance and invocation
+
+Prerequisites: identify the selected skill/source from durable project guidance
+and its project-local `SKILL.md`; use existing access and a compatible installed
+runtime. The canonical installation commands are above and in design setup;
+inspect source before an authorized update, never run an unfiltered updater.
+For GitHub sources, set `SKILL_UPSTREAM`, `UPSTREAM_BRANCH` and `REVIEWED_REF`
+from the actual recorded source/default branch/ref, then perform these reads:
+
+```sh
+gh api "repos/$SKILL_UPSTREAM" --jq '{default_branch: .default_branch, url: .html_url}'
+gh api "repos/$SKILL_UPSTREAM/commits/$UPSTREAM_BRANCH" --jq .sha
+# Set CANDIDATE_REF to the full SHA returned by the inspected upstream.
+gh api "repos/$SKILL_UPSTREAM/compare/$REVIEWED_REF...$CANDIDATE_REF" --jq '{status: .status, files: [.files[].filename]}'
+```
+
+Expect exit `0` with the real branch, full SHA and changed-file list. Nonzero
+means failed/incomplete source verification; preserve working copies and resolve
+access or use reviewed upstream files through an available connector/browser.
+No-release repositories still need commit/source review; a skills-lock content
+hash is not a reviewed immutable upstream ref. Read the selected changed skill,
+references and license at the candidate ref; compare against local customizations.
+These commands do not install anything or establish compatible instructions.
+
+Set `SKILL_DIR` to the actual selected project-local directory. Inspect paths
+before reads/writes; do not follow project symlinks into a global provider:
+
+```sh
+set -eu
+mise exec -- python - "$SKILL_DIR" <<'PY'
+from pathlib import Path
+import sys
+root = Path.cwd().resolve()
+skill = Path(sys.argv[1])
+for path in (skill, skill / "SKILL.md", skill / "agents/openai.yaml"):
+    if not path.resolve().is_relative_to(root):
+        raise SystemExit("skill path escapes project")
+print("project-local path:", skill.resolve())
+if not (skill / "SKILL.md").is_file():
+    raise SystemExit("missing SKILL.md; installation not verified")
+PY
+rg -n 'allow_implicit_invocation|disable-model-invocation' "$SKILL_DIR/agents/openai.yaml" "$SKILL_DIR/SKILL.md"
+git diff -- "$SKILL_DIR" skills-lock.json
+```
+
+Path inspection exits `0` for an existing local skill body or nonzero for a
+missing/escaping path. `rg` exits `1` for no matching metadata and `2` for unreadable
+files; neither establishes readiness. Inspect the full YAML/front matter with the
+file tools: Fluid and selected Emil copies require the boolean `true` under
+`policy.allow_implicit_invocation`; the selected Emil review exception also needs
+its documented project-local front-matter change. Preserve global state and
+unrelated explicit-only restrictions. A text match does not validate YAML semantics
+or host activation. Verify discovery in the actual host, explicitly select a
+matching authorized task when supported, and record what it loaded. For every
+motion task, read and apply relevant Emil guidance even if automatic selection
+misses it. If native invocation is absent, record the manual-guidance fallback.
