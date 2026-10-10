@@ -7,12 +7,18 @@ for missing applicable skills instead of installing whole catalogues.
 
 ## UI icons
 
-Use Hugeicons as the only UI icon library. Choose official free assets, or assets
-already covered by the project's valid Hugeicons license and permitted for its
-use; do not acquire paid assets for template work. Do not use another icon
-library, emoji as UI icons, or hand-drawn, generated, or custom SVG UI icons. If
-a needed symbol is missing, choose the closest Hugeicons alternative or ask
-before using another source. This rule covers interface icons only; artwork,
+For new projects without an established icon system, use Hugeicons as the only
+UI icon library. Preserve an existing project's approved icon system unless a
+migration is requested; record that project-specific choice. Choose official
+free assets, or assets already covered by the project's valid Hugeicons license
+and permitted for its use; do not acquire paid assets for template work.
+In a Hugeicons project, do not use another icon library, emoji as UI icons, or
+hand-drawn, generated, or custom SVG UI icons. If a needed symbol is missing,
+choose a semantically accurate Hugeicons alternative, use clear text when
+appropriate, or ask before using another source. Never use a misleading icon
+just to satisfy the library rule. Give interactive icons accessible names and
+preserve meaningful text/context; decorative icons must not add redundant
+screen-reader output. This rule covers interface icons only; artwork,
 logos, charts and diagrams, and ordinary chat-status emojis are outside its
 scope. See the official [Hugeicons library](https://hugeicons.com/icons) and
 [license](https://hugeicons.com/faq/general/license).
