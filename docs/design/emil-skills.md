@@ -77,15 +77,33 @@ Do not add a blanket `policy.allow_implicit_invocation: false` restriction to
 these project installations. Normal project-local discovery and automatic
 selection are appropriate in the opted-in design project. Preserve upstream
 front matter, metadata and enabled/disabled state rather than overriding each
-skill's invocation semantics. In particular, `review-animations` currently sets
-`disable-model-invocation: true`; retain that skill-specific restriction and
-select it explicitly when the host supports it. Other skills' existing policies,
-including Fluid's, are unchanged by this recipe.
+skill's invocation semantics. In particular, the pinned `review-animations`
+skill sets `disable-model-invocation: true`; preserve that upstream front matter.
+For Codex, also merge the following into the selected project's
+`.agents/skills/review-animations/agents/openai.yaml`, creating the file if absent:
+
+```yaml
+policy:
+  allow_implicit_invocation: false
+```
+
+Use the YAML boolean `false`, not a quoted string. Preserve existing `interface`,
+`dependencies` and other policy fields; do not overwrite the whole metadata file.
+The upstream front-matter flag alone is not Codex's documented invocation control;
+[Codex's metadata policy](https://learn.chatgpt.com/docs/build-skills#optional-metadata)
+prevents implicit invocation while permitting explicit `$review-animations` use.
+Apply this exception only to that opted-in project installation and verify the
+effective metadata after installation or updates. If the provider is read-only
+or the host cannot enforce the policy, report the limitation rather than claiming
+the explicit-only setup is complete. Do not apply this restriction to the other
+Emil skills or change global settings; other skills' existing policies, including
+Fluid's, remain unchanged.
 
 This foundation embeds no Emil skill corpus and installs nothing automatically.
 
 Reload the host if needed, confirm the selected skill is discoverable, and allow
-normal automatic selection for matching design tasks. An explicit selector also
+normal automatic selection for matching design tasks except for the restricted
+`review-animations` skill. An explicit selector also
 works for a concrete task, for example:
 
 > $find-animation-opportunities Inspect the settings screen for useful motion;
