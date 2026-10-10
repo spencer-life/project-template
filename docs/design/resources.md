@@ -68,7 +68,7 @@ Use version-matched official docs for the chosen framework and dependencies.
 | Resource | Route |
 | --- | --- |
 | [shadcn CLI](https://ui.shadcn.com/docs/cli) and skill/MCP | Inspect registry items and transitive changes before installing. A checklist suggests checks; actual project lint/type/test commands execute them. |
-| [Emil's skills](emil-skills.md) | Opt-in project-scoped guidance for a specific craft/animation gap or non-Fluid/native work. Use the reviewed names, project-local selection and role boundaries in the recipe; do not retime adopted Fluid components with a second system. |
+| [Emil's skills](emil-skills.md) | Required relevant guidance for every animation or motion task, including Fluid and native work. Enable project-local automatic invocation, preserve task authority, and reconcile guidance with adopted Fluid tokens rather than adding a competing system. |
 | [Motion](https://motion.dev/docs) | Existing UI gesture, spring, layout, or exit-transition needs; see [performance](https://motion.dev/docs/performance) and [accessibility](https://motion.dev/docs/react-accessibility). Avoid duplicate packages/providers. |
 | [GSAP](https://gsap.com/docs/v3/) | Complex timeline, scroll, or SVG work justified by the design; preserve an existing choice. |
 | [Storybook](https://storybook.js.org/docs) | Existing Storybook or a component-heavy system needing isolated states; complements integrated app checks. |
