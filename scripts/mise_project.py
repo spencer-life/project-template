@@ -31,9 +31,19 @@ def environment(root: Path, inherited: dict[str, str]) -> dict[str, str]:
         + "]\n"
     )
     env = dict(inherited)
+    for name in (
+        "MISE_CONFIG_FILE",
+        "MISE_ENV",
+        "MISE_GLOBAL_CONFIG_ROOT",
+        "MISE_OVERRIDE_CONFIG_FILENAMES",
+        "MISE_OVERRIDE_TOOL_VERSIONS_FILENAMES",
+    ):
+        env.pop(name, None)
     for name, path in {
         "MISE_CONFIG_DIR": config,
         "MISE_GLOBAL_CONFIG_FILE": temporary,
+        "MISE_SYSTEM_CONFIG_FILE": temporary,
+        "MISE_CEILING_PATHS": root.parent,
         "MISE_DATA_DIR": state / "data",
         "MISE_CACHE_DIR": state / "cache",
         "MISE_STATE_DIR": state / "state",

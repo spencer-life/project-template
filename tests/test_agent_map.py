@@ -149,6 +149,9 @@ class AgentMapTests(unittest.TestCase):
                 self.assertIn("merge approval", changes["AGENTS.md"])
                 self.assertNotIn("docs/new-project.md", changes["AGENTS.md"])
                 self.assertEqual(plan(self.root, scope), changes)
+        shutil.rmtree(self.root / "docs/design")
+        (self.root / "docs/design.md").unlink()
+        self.assertEqual(validate(self.root), [])
         for path in (self.root / "docs/work").glob("000*.md"):
             self.assertIn("Template history:", path.read_text())
             self.assertNotIn("Status: open", path.read_text())

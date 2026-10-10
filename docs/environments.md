@@ -249,7 +249,12 @@ and `python3 scripts/mise_project.py tasks ls` to inspect the isolated graph.
 Run `python3 scripts/mise_project.py run setup`, `run ci`, or `run security` through
 the same wrapper. It sets process-scoped config/trust and ignored `.repo-state`
 data/cache/state paths, excludes machine-global tools and file tasks, and preserves
-inherited proxy and credential handling. It never rewrites global config. CI
+inherited proxy and credential handling. It drops inherited `MISE_CONFIG_FILE`,
+`MISE_ENV`, and filename overrides, substitutes empty global/system config, and
+limits parent discovery to the project root. Explicit CLI environment selection
+and project-local config remain available; inspect the loaded graph before
+installation. This is config isolation, not a sandbox for arbitrary task code or
+all possible host environment overrides. It never rewrites global config. CI
 runners have clean global state and use ordinary repository mise tasks.
 
 The generated lock has no macOS x64 artifacts for optional hk and gh-issue-sync:
