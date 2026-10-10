@@ -48,6 +48,44 @@ When adapting the project, update scope classification for new validation inputs
 keep unknown paths conservative. CI uses `security:workflows` to avoid repeating
 the secret scan; local `mise run security` retains the complete audit.
 
+## Right-size CI for the generated project
+
+Keep check logic in repository scripts/mise tasks so local Codex, Codex Cloud,
+and hosted runners execute the same contract. Split workflows when triggers,
+permissions or lifecycle differ, such as deployment versus PR validation; do not
+create a separate runner merely for every lint or formatting command.
+
+Use only the runtime/OS matrix the product supports. Add coverage for meaningful
+compatibility risk and measure job duration before expanding parallelism.
+Run inexpensive blocking checks before expensive dependent work when practical.
+Keep explicit timeouts and cancel superseded PR validation; do not apply that
+cancellation policy blindly to production deployments.
+
+Cache verified tool installations or the package manager's download/store data
+with appropriate OS, architecture, version and lock/config keys. Do not cache
+`node_modules` for a clean install that replaces it. Never cache credentials or
+trust PR-produced caches in privileged deployment contexts without isolation.
+
+Keep required workflows present for every applicable PR. Route lighter work
+inside the workflow rather than filtering away a required status for docs-only
+changes. Keep unknown changed paths conservative. Schedule costly supplemental
+checks only when that does not remove a necessary pre-merge acceptance gate.
+Use `$GITHUB_OUTPUT` for step outputs and concise job summaries/artifacts for
+results; PR comments and third-party coverage uploads are optional integrations
+with their own permissions, not mandatory starter dependencies.
+
+For actual deployment projects, consider protected environments and short-lived
+OIDC authentication where the provider supports them. Configure trust, token
+permissions and approvals only within explicit authority; the neutral template
+must not create cloud credentials, deployment access or production workflows.
+
+Review current official releases and compatibility when selecting Actions; use
+reviewed immutable SHAs, not version tags copied from an old example.
+See [workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax),
+[outputs and summaries](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands),
+[dependency caching](https://github.com/actions/setup-node#caching-global-packages-data),
+and [OIDC](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-with-reusable-workflows).
+
 ## Settings
 
 Apply these defaults using GitHub settings or approved `gh`/API operations.

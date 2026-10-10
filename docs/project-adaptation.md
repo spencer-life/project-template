@@ -53,6 +53,15 @@ checks to `mise run ci` only when the project has checks that apply. Before
 removing template files or docs, check their references and the checks/tasks
 that use them, then update affected docs and validation together.
 
+Before setup is complete, perform the [new-project freshness gate](dependency-freshness.md#required-new-project-freshness-gate)
+and record the project's hook strategy. Inspect existing Git hook ownership and
+host support; choose either reviewed project-local hooks or explicit manual
+checks, and explain that choice. Do not silently install hooks, alter global
+Git configuration, bypass host trust, or imply hooks replace CI. Keep applicable
+lint/format checks required either way; follow [tooling guidance](tooling-pilot.md)
+and the [design hook workflow](design/workflow.md#enable-applicable-automatic-checks)
+when relevant.
+
 Run the checks supported by the actual project after adaptation. An explicitly
 requested bare foundation can be complete with the stack and deployment
 undecided. Report missing required project facts or unavailable required checks

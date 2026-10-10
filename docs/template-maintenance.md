@@ -26,6 +26,9 @@ For a template update:
 Remove template-specific material from generated projects only when its checks,
 tasks, and documentation are updated together.
 
+Keep the UI icon rule in [design resource routing](design/resources.md#ui-icons)
+and retain its link from the [design router](design.md).
+
 Audit changed guidance for conflicts, duplicate policy, unnecessary process or
 tool assumptions, and routing gaps. Retain guidance that changes decisions and
 operational invariants; use focused conditional references for details that apply

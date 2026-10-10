@@ -8,6 +8,14 @@ updating; keep concise evidence in the setup issue or PR. This task never instal
 rewrites requests, or upgrades dependencies. Do not add it to frozen CI installs:
 normal CI validates reproducibility; live registry checks require network access.
 
+The adapter is one input to the [required freshness gate](dependency-freshness.md#required-new-project-freshness-gate),
+not a complete inventory of every tool or ecosystem. Separately inspect inputs
+outside its scope, including GitHub Action/reusable-workflow pins, container
+images, and copied component/skill revisions. Its compatible-major result does
+not discharge the new-project requirement to review newer stable major releases.
+Use native inventories and official upstream checks for uncovered inputs, and
+record unresolved coverage before declaring setup complete.
+
 The initial adapter inventories root `mise.toml` tools, including task/template
 pins, root npm v2/v3 lockfiles, and root pnpm/aube lockfiles through the
 project-pinned `aube list --json --depth 0 --lockfile-only` inventory. Exactly one lockfile owner
