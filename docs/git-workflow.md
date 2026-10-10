@@ -141,6 +141,11 @@ and [workflow triggers](https://docs.github.com/en/actions/how-tos/write-workflo
 
 ## KETA merge approval
 
+For a PR's recommended next action, use the concise
+[PR disposition rubric](pr-disposition.md). It covers merge, close, a contributor
+branch fix and an attributed takeover; recommendations do not execute those
+actions or create another writer.
+
 KETA reviews evidence for the current full PR head SHA, the intended diff/base,
 required core/security/specialist coverage, unresolved findings, conversations,
 reviews and effective protection. KETA reports remaining blockers and asks the

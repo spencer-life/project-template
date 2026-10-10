@@ -37,6 +37,8 @@ Read supporting guidance when the task needs it, before the relevant operation:
 | Creating a local-only project | [Local setup](docs/local-projects.md) |
 | Updating this reusable foundation | [Template maintenance](docs/template-maintenance.md) |
 | Preparing a PR | [Contributing](CONTRIBUTING.md) |
+| Reviewing a PR's next action | [PR disposition](docs/pr-disposition.md): recommend merge, close, contributor fix or attributed takeover; preserve specific action approval |
+| Optional hk/jactionlint or Rust cache trial | [Tooling pilots](docs/tooling-pilot.md): manual check-only opt-in; no automatic hooks or cache changes |
 
 ## Local-first checks and merge review
 
