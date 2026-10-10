@@ -22,7 +22,9 @@ not choose or describe the product. Before staging, follow [project adaptation](
 to tailor its guidance and any supported application checks. If the request is
 only for a foundation or product choices remain open, record that boundary and
 leave those choices undecided. Run `mise run ci` and other affected checks that
-exist before the first commit; do not add assumed tools or tests.
+exist before the first commit; do not add assumed tools or tests. After adding
+a chosen official scaffold, run the [bootstrap freshness check](dependency-freshness-check.md)
+before the first development commit and resolve or explicitly record its findings.
 
 ```sh
 git add .

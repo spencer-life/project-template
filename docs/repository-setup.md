@@ -20,9 +20,11 @@ Private repositories belonging to another owner should use the public Renovate
 variant if catalog access is unavailable; copy it intentionally and record
 the choice in the project docs. Never change catalog visibility as a workaround.
 
-Both CI variants retain the reviewed action pins from catalog commit
+Both CI variants originate from reviewed catalog commit
 `d57e457e327c7bae7d36adda3ecaa27fe9e6cab2`, with change routing owned by this
-template. Review newer source before updating pins. Actions are SHA-pinned,
+template. Their mise-action pin is reviewed `v5.1.1`, commit
+`2d8d4cafcbd33be2ea37d2b6f5ad595363d1f1ca` (Node 24 action runtime).
+Review newer source before updating pins. Actions are SHA-pinned,
 checkout does not persist credentials, and checks use `pull_request`, not
 `pull_request_target`. No release or deployment workflow is included.
 
@@ -105,3 +107,18 @@ References: [GitHub templates](https://docs.github.com/en/repositories/creating-
 [workflow reuse access](https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations),
 [secure Actions](https://docs.github.com/en/actions/reference/security/secure-use),
 and [required checks](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks).
+
+## Local evidence and hosted safeguards
+
+Executor-owned validation and Muse fallback follow the environment guidance.
+Local evidence does not replace a required GitHub check or its expected app
+source. Preserve existing check names, workflows and protection; proposing a
+status-publishing bridge or reduced hosted execution is a separate phase requiring
+review of exact-SHA attestation, trust boundaries and failure behavior.
+Do not disable required workflows based on local PASS or an arbitrary PR comment.
+
+Inspect the effective Renovate configuration as well as app access: the shared
+catalog preset enables some automerge rules, while the template overrides them
+off. Flag inherited/effective automerge discrepancies for user review; do not
+change bot configuration or settings as part of a guidance refresh. Bot authority
+must be reconciled with the KETA approval policy before relying on it.

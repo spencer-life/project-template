@@ -8,12 +8,14 @@ Repository instructions apply even when personal skills are absent.
 ## Standing delivery policy
 
 For requested repository work, automatically track issues, commit coherent
-validated progress, push useful checkpoints, create/update PRs, merge routine
-changes after applicable safeguards pass, and clean up completed task branches.
+validated progress, push useful checkpoints, and create/update PRs within scope.
+Merge only after KETA review and specific user approval; then clean up completed
+task branches.
 For local-only projects, deliver to local `main` without adding a remote.
 Scoped repository rules and explicit user directions take precedence.
 
-Ask only for an unresolved material decision: significant live-service effects,
+Apart from specific merge approval, ask only for an unresolved material decision:
+significant live-service effects,
 destructive operations risking undelivered work, irreversible changes, new
 release/deployment scope, or changes
 to access or safeguards. Known authorized deployment effects need no repeat
@@ -107,6 +109,10 @@ same cleanup checks. Preserve a recovery path before destructive Git operations.
 
 ## Keep repositories healthy
 
+Use the [dependency freshness policy](dependency-freshness.md) for bootstrap and
+maintenance: reproducibility, compatible updates, expiring holds, and prompt
+security review.
+
 Review open issues, PRs, active stacks, branches/worktrees, and dependency status
 periodically and when returning to a project. Resolve obsolete work deliberately;
 record blocked or deferred work rather than leaving its purpose unexplained.
@@ -124,10 +130,26 @@ tools. Group compatible updates into focused changes, review migration notes,
 update lockfiles with their package manager, and run affected checks before
 committing. Tool versions are pinned for reproducibility, so upgrades are
 intentional; a template cannot keep abandoned repositories updated by itself.
-Routine delivery authority covers the requested work; unrelated branch sweeps,
-releases, and background automation need their own scope.
+Delivery authority covers preparation of the requested work; merging requires
+specific user approval. Unrelated branch sweeps, releases and background
+automation need their own scope.
 
 References: [native stack extension](https://github.com/github/gh-stack),
 [GitHub stacked PRs](https://docs.github.com/en/pull-requests/get-started/about-stacked-prs),
 [stacked PR behavior](https://docs.github.com/en/pull-requests/reference/stacked-pull-requests),
 and [workflow triggers](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow).
+
+## KETA merge approval
+
+For a PR's recommended next action, use the concise
+[PR disposition rubric](pr-disposition.md). It covers merge, close, a contributor
+branch fix and an attributed takeover; recommendations do not execute those
+actions or create another writer.
+
+KETA reviews evidence for the current full PR head SHA, the intended diff/base,
+required core/security/specialist coverage, unresolved findings, conversations,
+reviews and effective protection. KETA reports remaining blockers and asks the
+user for specific merge approval identifying the repository, PR, head SHA and
+any stack layers. Routine automatic merging is not authorized by a green check,
+a Muse report or this guidance. Recheck the head and blockers before executing
+an approved merge; a changed head needs renewed review and approval.
