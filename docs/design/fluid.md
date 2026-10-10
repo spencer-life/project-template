@@ -5,29 +5,34 @@ teaches composition and interaction rules; the existing `@fluid` shadcn registry
 supplies source code copied into your application. Neither requires a new registry
 repository, a clone of Fluid's demo app, or the entire component catalogue.
 
-## Explicit-only invocation
+## Project-local automatic invocation
 
-Keep Fluid explicit-only. After installing, updating, or choosing to reuse its
-installation, merge the [policy fragment](../../.template/skills/fluid-functionalism/agents/openai.yaml)
-into that skill's `agents/openai.yaml`. Set `policy.allow_implicit_invocation` to
-the YAML boolean `false`, not a quoted string. Create the file if absent; otherwise
-preserve all other metadata, including `interface`, `dependencies`, and other
-policy keys. Keep the upstream `SKILL.md`, references, and scripts unchanged.
+Fluid is foundational for new compatible React projects and required guidance
+for UI work within an adopted Fluid system. Install or reuse a project-local
+copy at `.agents/skills/fluid-functionalism`; do not change global installations
+or global Codex settings. Resolve its real path and check that the directory and
+its parents are not symlinks escaping the project checkout.
 
-Resolve the actual selected installation path and review the resulting diff.
-The fragment stored in `.template/` is not active skill metadata until applied
-beside a real installed `SKILL.md`; this template does not install Fluid itself.
-Apply only within the authorized installation scope; do not change unrelated
-skills or global Codex settings. If the selected provider is read-only or does
-not support this policy, report the limitation rather than claiming setup is complete.
+After installation, updates, or reuse, merge the
+[policy fragment](../../.template/skills/fluid-functionalism/agents/openai.yaml)
+into that project's skill `agents/openai.yaml`. Set
+`policy.allow_implicit_invocation` to the YAML boolean `true`, not a quoted
+string. Create the file if absent and preserve `interface`, `dependencies`,
+and unrelated metadata. Keep the upstream skill body, references, and scripts
+unchanged. A disabled or read-only global provider is not a reason to modify it;
+use the reviewed project-local copy and report any discovery conflict.
 
-Select `$fluid-functionalism` explicitly in the Codex task or authorized delegation
-input; other hosts use their supported selector. A generic UI request or a route
-in `AGENTS.md` is not explicit selection. Manual guidance is a fallback only after
-explicit selection when native invocation is unavailable; follow [skill discovery](../skills.md).
-Verify the effective metadata after updates and test explicit selection in the
-actual host, reloading when needed. Do not enable implicit invocation to work
-around a discovery problem. See [OpenAI's metadata reference](https://learn.chatgpt.com/docs/build-skills#optional-metadata).
+The fragment in this neutral template is inactive until applied beside an
+installed `SKILL.md`. Verify the effective metadata and project scope, reload
+the host if necessary, and verify discovery. Automatic invocation permits Codex
+to select matching guidance; it does not guarantee selection or grant authority
+to run commands or make unrelated changes. The project instructions require
+loading and applying relevant Fluid guidance even if automatic selection misses
+it. Explicit `$fluid-functionalism` selection remains available. If native
+invocation is unavailable, apply reviewed manual guidance and report the limit;
+follow [skill discovery](../skills.md).
+
+See [OpenAI's metadata reference](https://learn.chatgpt.com/docs/build-skills#optional-metadata).
 
 ## Inspect before changing the app
 
