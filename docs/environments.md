@@ -1,15 +1,61 @@
 # Development environments
 
-Use the same checkout, instructions, and mise tasks everywhere. For a new hosted
-repository, follow the [new project recipe](new-project.md). Determine what this
-session can actually do before choosing a workflow.
+Use the same repository instructions, revision, and check contract in ChatGPT,
+local Codex, and Codex Cloud. The available tools differ; the requirements do not.
 
-| Available capability | How to work |
-| --- | --- |
-| Checkout and shell | Inspect repository instructions and relevant files; run available mise tasks |
-| GitHub access but no shell | Prepare reviewable changes or a handoff; report checks as unavailable |
-| No checkout or repository access | Ask for the relevant source or a repository connection; do not invent repository facts |
-| Shell without GitHub authentication | Implement and validate locally; leave remote operations pending with a precise handoff |
+## Start here in every environment
+
+1. Confirm the target repository, branch/current full SHA, and requested scope.
+   Read root `AGENTS.md`, applicable nested instructions, and relevant README
+   sections through the available file or repository tools.
+2. Follow only the task-relevant documentation routes. New repositories use
+   [new project setup](new-project.md), then [project adaptation](project-adaptation.md).
+   UI work uses [design guidance](design.md); every animation or motion task uses
+   the relevant [Emil guidance](design/emil-skills.md).
+3. Inspect actual capabilities before choosing tools. Reading access, writing
+   access, a full checkout, execution, network access, and authentication are
+   separate capabilities. Never infer them from the product name.
+4. Complete supported work directly. Start or hand off to an execution environment
+   only for an unmet need such as running checks, installing project dependencies,
+   or inspecting machine-local state, and follow the user's task/model approvals.
+   Do not create another task merely to read repository files or use an available
+   GitHub operation.
+5. Report the resulting branch/commit or patch, exact-revision validation,
+   unavailable required coverage, and the next action. Another environment must
+   be able to resume without access to private chat history or personal files.
+
+## Choose tools by capability
+
+| Environment/capability | Preferred route | Boundary |
+| --- | --- | --- |
+| Local Codex with a checkout and shell | Git for checkout, diff, branch and commit work; authenticated `gh` or `gh api` for supported GitHub operations; repository mise tasks for execution | Verify installed tools and existing authentication. Do not expose credentials or rewrite working authentication. |
+| Codex Cloud with a prepared checkout | Its available shell, Git and repository tasks; authenticated GitHub CLI/API or exposed integration when actually available | Check network, credentials, writable paths and tool availability. Local PC tools, credentials and global skills do not automatically exist here. |
+| ChatGPT with GitHub connector/MCP | Exposed repository/file/issue/PR tools for supported reads and authorized writes | Inspect tool schemas. A read-only fetch tool cannot perform arbitrary API writes. Do not invent endpoints or assume connector credentials are available to a shell. |
+| Any environment with an authorized API client | Supported GitHub API operations through the existing authenticated client | API access is conditional on real tool support, permissions and network access; never extract connector tokens or create credentials as a workaround. |
+| GitHub access without execution | Inspect source, review diffs, and prepare or commit authorized reviewable changes through supported tools | A reconstructed text snapshot is not a complete Git checkout or evidence that tests ran. Hand off only the missing execution. |
+| Shell without GitHub access | Implement and validate in the available checkout, preserving unrelated work | Leave remote operations pending and provide the exact patch/commit and blocker. |
+| No repository access | Use user-provided source, or request the missing repository connection/files | Do not invent repository facts. |
+
+Prefer an available CLI/API/MCP operation over browser UI. Use an authorized
+browser fallback only when the supported direct tools cannot perform the needed
+step. Missing tools do not authorize installs, new credentials, permission changes,
+or extra tasks outside the user's scope. Existing trusted evidence can be reused
+under [executor-owned validation](#executor-owned-validation).
+
+## Portable skill guidance
+
+Keep the generated project's `AGENTS.md` routes short and explicit. Commit
+selected project-local skill bodies, needed references, licenses, and metadata
+when the setup calls for installation; do not depend on personal absolute paths,
+global installs, or symlinks outside the repository. Follow [skill discovery](skills.md).
+
+Local Codex and Codex Cloud should verify project skill discovery and effective
+invocation metadata. ChatGPT should use an exposed skill when available or read
+and apply the same reviewed repository skill and references through its connector.
+Repository YAML does not install a ChatGPT plugin or guarantee native activation.
+Report unavailable scripts or runtime capabilities separately from applying
+written guidance. Never silently omit required guidance because a native selector
+is unavailable.
 
 ## Local Codex
 
@@ -53,7 +99,8 @@ Cloud environment for a particular account.
 
 Paste this with a connected repository or provide the files it requests:
 
-> Work in OWNER/REPO. Inspect README.md and files relevant to my task. Detect
+> Work in OWNER/REPO. Read AGENTS.md, applicable nested instructions, and relevant
+> README.md sections. Follow docs/environments.md and the task-specific routes. Detect
 > whether you have a checkout, shell, network access,
 > and GitHub authentication. Use repository mise tasks where execution is
 > available. Follow docs/skills.md to select relevant available skills when they
