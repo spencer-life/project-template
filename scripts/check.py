@@ -168,6 +168,13 @@ def check(root: Path) -> list[str]:
     errors.extend(_check_metadata(root))
 
     try:
+        from scripts.agent_map import validate
+    except ModuleNotFoundError:
+        from agent_map import validate
+
+    errors.extend(validate(root))
+
+    try:
         result = subprocess.run(
             [
                 "git",

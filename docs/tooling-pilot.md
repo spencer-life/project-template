@@ -36,27 +36,27 @@ jactionlint runs offline with the correctness profile and no baseline. It adds
 checks to those of actionlint; parity on a small corpus does not justify removing
 actionlint. Keep actionlint, zizmor, Gitleaks and full repository checks until
 matched-version comparisons cover real workflows, reusable callers, expression
-errors and inline shell/Python. The workflow security and pilot tasks explicitly
-provide Pyflakes 4.0.3 and its installer uv 0.12.23 through Mise's
+errors and inline shell/Python. Base setup explicitly provides the existing Pyflakes and uv pins through Mise's
 `pipx:pyflakes` compatibility backend (an isolated PyPI install). This setup
 is qualified with both minimum Mise 2026.9.17 and Mise 2026.10.7. Both
 runners require its executable and pass the resolved path to their linter;
 missing Pyflakes blocks active workflow checks instead of silently dropping
 inline Python coverage. The hk workflow step uses the same guarded pilot runner.
-These task-scoped tools do not alter the global tool declarations or OS Python.
+These project tools do not alter global tool declarations or OS Python.
 External ShellCheck remains a separately installed integration; record its
 version or missing coverage. Online audit rules and automatic fixes need a
 separate scoped review.
 
-For incremental checks, use the pinned environment, for example:
-
-```sh
-mise exec hk@2.5.0 github:jdx/jactionlint@2.0.2 uv@0.12.23 pipx:pyflakes@4.0.3 -- hk check --unstaged --check --no-stage --stash none --safe
-```
-
-This is feedback on selected files, not evidence that the full `ci`/`security`
-contract passed. Record the revision and passed, failed, skipped, unavailable or
-intentionally inapplicable coverage following [executor-owned validation](environments.md#executor-owned-validation).
+Both pilot commands above require reviewed config and installed prerequisites,
+network access only for missing tools, and relevant workflow files. Exit `0`
+means the selected checks passed; the workflow runner explicitly reports
+intentionally inapplicable when no active workflow exists. Nonzero requires
+inspecting the linter/tool/platform error, not dropping coverage. The ordinary
+`ci` and `security` contract must still pass separately. For changed-file feedback,
+use an established project task with its declared tool environment; do not repeat
+version pins in `mise exec` arguments or bypass the lock's Python identity.
+Record exact revision and passed/failed/skipped/unavailable coverage using
+[executor-owned validation](environments.md#executor-owned-validation).
 
 ## Optional Rust cache experiment
 
@@ -83,3 +83,7 @@ in an active Rust project provide a useful baseline.
    Cargo configuration if the experiment changed it; retain cache data until
    deletion is separately requested. No speculative cache cleanup is part of
    adopting this template.
+
+For upstream details, consult the official [hk index](https://hk.jdx.dev/llms.txt)
+and [jactionlint index](https://jactionlint.jdx.dev/llms.txt) only for relevant pilot
+questions.

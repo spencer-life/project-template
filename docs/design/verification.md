@@ -90,3 +90,31 @@ Verify real discovery/invocation, failures, permission boundaries, and UI state
 in a supported host. Unit or source checks cannot establish native discovery.
 This is website tooling, separate from annotation feedback and a server-side MCP
 service; add adapters or evaluation frameworks only for an actual product need.
+
+## Concrete browser inspection
+
+Prerequisites: an already selected/available Agent Browser installation with its
+reviewed skill, a running authorized app URL, suitable synthetic test data, and
+its required browser assets. Inspect `agent-browser --help` first; if it is absent
+or this version lacks a command, use the available native browser/connector schema
+or the incumbent Playwright test task rather than installing another test owner.
+For the supported CLI operations:
+
+```sh
+mkdir -p .repo-state
+agent-browser open "$APP_URL"
+agent-browser snapshot -i
+agent-browser screenshot .repo-state/ui-review.png
+agent-browser close
+```
+
+Exit `0` must show the requested page, interactive element references and a saved
+image; inspect those artifacts, console/network evidence and real controls. On
+failure inspect the target/server/browser availability and retry only after fixing
+the cause. Use a separately owned session when other browser work is active,
+following this version's session options. These reads/owned browser-session actions
+are not application changes or permission to submit forms. A screenshot/snapshot
+does not prove keyboard access, accessibility, performance or reduced-motion
+behavior; the manual review above and actual app regression checks remain required.
+The neutral template has no app server or browser test task, so those integrations
+remain unavailable until a generated project adopts and verifies them.

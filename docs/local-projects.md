@@ -7,14 +7,14 @@ machine state. Review the configuration before trusting or executing it.
 From the template checkout:
 
 ```sh
+TEMPLATE_SOURCE_SHA=$(git rev-parse main)
 mkdir ../my-project
-git archive main | tar -x -C ../my-project
+git archive "$TEMPLATE_SOURCE_SHA" | tar -x -C ../my-project
 cd ../my-project
 git init -b main
-mise trust
-mise run setup
-mise run project:init -- --name my-project --visibility local
-mise run project:init -- --name my-project --visibility local --apply
+python3 scripts/mise_project.py run setup
+python3 scripts/mise_project.py run project:init -- --name my-project --visibility local
+python3 scripts/mise_project.py run project:init -- --name my-project --visibility local --apply
 ```
 
 These shell commands create and mechanically initialize the checkout; they do
@@ -81,3 +81,14 @@ Before adding a GitHub remote, intentionally convert the project to hosted mode:
 
 Hosting conversion is explicit; the initializer refuses a different identity
 or mode rather than silently changing an initialized project.
+
+Initializer preview/apply must exit `0` with the exact target identity and
+allowlisted plan; a nonzero result blocks setup and requires reconciling the
+reported origin, metadata, file edits or access. Repeated initialization must
+report no changes. Complete the [full bootstrap review](dependency-freshness-check.md#execute-the-full-bootstrap-review)
+and guidance/hook checks before calling setup complete; successful installation
+or constrained-line freshness alone does not establish readiness.
+
+Record `TEMPLATE_SOURCE_SHA`, source repository, template version and check time
+in bootstrap evidence before leaving the source checkout. The archive above uses
+that exact SHA, preserving provenance even if the source branch later moves.

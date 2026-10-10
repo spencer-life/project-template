@@ -51,3 +51,35 @@ workflow by path or branch filters. Use the focused [Actions hardening
 guidance](https://github.com/github/awesome-copilot/blob/main/skills/github-actions-hardening/SKILL.md)
 and [Actions efficiency guidance](https://github.com/github/awesome-copilot/blob/main/skills/github-actions-efficiency/SKILL.md)
 when reviewing changes.
+
+## Concrete maintenance checks
+
+Use the [bootstrap inspection and completion record](dependency-freshness-check.md#execute-the-full-bootstrap-review)
+when reviewing freshness rather than assuming template pins remain current.
+After authorized edits, run the repository `ci` and `security` tasks using the
+[validated execution recipe](environments.md#execute-and-interpret-the-repository-checks).
+For managed-file changes, refresh checksums from actual file bytes, not examples:
+
+```sh
+mise exec -- python - <<'PY'
+import hashlib
+import json
+from pathlib import Path
+path = Path(".template/metadata.json")
+metadata = json.loads(path.read_text())
+if metadata.get("initialized") is not False:
+    raise SystemExit("refresh packaged checksums only in the template source")
+for name in metadata["managed_files"]:
+    metadata["managed_files"][name] = hashlib.sha256(Path(name).read_bytes()).hexdigest()
+path.write_text(json.dumps(metadata, indent=2) + "\n")
+PY
+```
+
+This is a mutating template-maintenance operation; run only for reviewed managed
+file edits in the template source. Expect exit `0`, inspect the metadata diff,
+and rerun integrity validation. Missing files, invalid metadata or initialized
+project status must fail; do not refresh checksums to hide unreconciled edits.
+Repeat initialization/adaptation checks in an isolated generated fixture as the
+[test task](../mise.toml) does; run affected app checks separately. Deliver through
+the [ordinary PR commands](git-workflow.md#ordinary-pr-commands-and-current-head-evidence),
+with exact-head checks and specific user merge approval still required.

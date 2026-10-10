@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -352,6 +353,57 @@ def security(root: Path, has_npm: bool, native_aube: bool = False) -> dict:
     }
 
 
+def mise_sidecar_manifests(root: Path, config: dict) -> set[Path]:
+    """Recognize verified mise tool metadata, never ignore a whole directory."""
+    lock_path = root / "mise.lock"
+    if not lock_path.exists():
+        return set()
+    lock = tomllib.loads(lock_path.read_text())
+    declarations = dict(config.get("tools", {}))
+    for section in ("tasks", "task_templates"):
+        for task in config.get(section, {}).values():
+            declarations.update(task.get("tools", {}))
+    manifests: set[Path] = set()
+    for name, entries in lock.get("tools", {}).items():
+        for entry in entries:
+            graph = entry.get("uv")
+            if graph is None:
+                continue
+            relative = Path(graph["path"])
+            if (
+                relative.is_absolute()
+                or ".." in relative.parts
+                or relative.parts[:2] != (".mise", "locks")
+                or not (root / relative).resolve().is_relative_to(root.resolve())
+            ):
+                raise CheckError("unsafe mise sidecar path")
+            backend = entry.get("backend", "")
+            if not backend.startswith(("pipx:", "pypi:")) or declarations.get(
+                name
+            ) != entry.get("version"):
+                raise CheckError("mise sidecar is not a declared pinned Python tool")
+            manifest = tomllib.loads((root / relative / "pyproject.toml").read_text())
+            project = manifest.get("project", {})
+            expected = backend.split(":", 1)[1] + "==" + entry["version"]
+            if (
+                set(manifest) != {"project"}
+                or set(project)
+                != {"name", "version", "requires-python", "dependencies"}
+                or project.get("name") != "mise-pypi-tool-environment"
+                or project.get("version") != "0.0.0"
+                or project.get("dependencies") != [expected]
+            ):
+                raise CheckError(
+                    "mise sidecar manifest differs from pinned tool metadata"
+                )
+            content = (root / relative / "uv.lock").read_text().replace("\r\n", "\n")
+            digest = "sha256:" + hashlib.sha256(content.encode()).hexdigest()
+            if graph.get("digest") != digest:
+                raise CheckError("mise sidecar digest differs from mise.lock")
+            manifests.add(relative / "pyproject.toml")
+    return manifests
+
+
 def inventory(root: Path, now: dt.datetime | None = None) -> dict:
     now = now or dt.datetime.now(dt.UTC)
     report = {
@@ -362,6 +414,8 @@ def inventory(root: Path, now: dt.datetime | None = None) -> dict:
     }
     try:
         rules = policy(root)
+        config = tomllib.loads((root / "mise.toml").read_text())
+        sidecars = mise_sidecar_manifests(root, config)
         for directory, children, files in os.walk(root):
             children[:] = [
                 name
@@ -379,6 +433,8 @@ def inventory(root: Path, now: dt.datetime | None = None) -> dict:
             ]
             for name in files:
                 relative = (Path(directory) / name).relative_to(root)
+                if relative in sidecars:
+                    continue
                 if name in {
                     "package.json",
                     "mise.toml",
@@ -389,7 +445,6 @@ def inventory(root: Path, now: dt.datetime | None = None) -> dict:
                         f"{relative}: nested/alternate configuration "
                         "requires a native adapter"
                     )
-        config = tomllib.loads((root / "mise.toml").read_text())
         report["dependencies"] = tool_inventory(root, config, rules, now.date())
         has_npm = (root / "package.json").is_file()
         native_aube = False
@@ -420,7 +475,7 @@ def inventory(root: Path, now: dt.datetime | None = None) -> dict:
             except CheckError as exc:
                 report["errors"].append(str(exc))
         report["security"] = security(root, has_npm, native_aube)
-    except (CheckError, OSError, ValueError, TypeError) as exc:
+    except (CheckError, OSError, ValueError, TypeError, KeyError) as exc:
         report["errors"].append(str(exc))
     incomplete = report["errors"] or any(
         r["status"] == "incomplete" for r in report["dependencies"]
@@ -437,11 +492,108 @@ def inventory(root: Path, now: dt.datetime | None = None) -> dict:
     return report
 
 
+def bootstrap_review(root: Path, report: dict) -> dict:
+    """Add bootstrap evidence; manual compatibility/authority never becomes PASS."""
+    try:
+        config = tomllib.loads((root / "mise.toml").read_text())
+        release = query(["gh", "api", "repos/jdx/mise/releases/latest"], root)
+        latest = release["tag_name"].removeprefix("v")
+        version(latest)
+        if release.get("draft") is not False or release.get("prerelease") is not False:
+            raise CheckError("mise latest release is not stable")
+        runtime = {
+            "minimum": config.get("min_version"),
+            "latest_stable": latest,
+            "source": release["html_url"],
+            "published_at": release["published_at"],
+        }
+    except (CheckError, OSError, ValueError, KeyError, TypeError) as exc:
+        report["errors"].append(f"bootstrap mise runtime: {exc}")
+        runtime = {"status": "incomplete"}
+    files = sorted((root / ".github/workflows").glob("*"))
+    public = root / ".template/ci.public.yml"
+    if public.exists():
+        files.append(public)
+    workflow_pins = []
+    mise_pins = []
+    for path in files:
+        if not path.is_file() or path.suffix not in {".yml", ".yaml"}:
+            continue
+        in_mise = False
+        for number, line in enumerate(path.read_text().splitlines(), 1):
+            match = re.match(r"^\s*(?:-\s*)?uses:\s*(.+)$", line)
+            if match:
+                reference = match[1].split(" #", 1)[0].strip().strip("\"'")
+                workflow_pins.append(
+                    {
+                        "file": str(path.relative_to(root)),
+                        "line": number,
+                        "reference": reference,
+                        "active": path.is_relative_to(root / ".github/workflows"),
+                    }
+                )
+                in_mise = reference.startswith("jdx/mise-action@")
+            elif re.match(r"^\s*- ", line):
+                in_mise = False
+            elif in_mise and (match := re.match(r"^\s*version:\s*(.+)$", line)):
+                mise_pins.append(
+                    {
+                        "file": str(path.relative_to(root)),
+                        "line": number,
+                        "selected": match[1].strip().strip("\"'"),
+                        "active": path.is_relative_to(root / ".github/workflows"),
+                    }
+                )
+    skill_paths = sorted((root / ".agents/skills").glob("*/SKILL.md"))
+    for path in skill_paths:
+        if not path.resolve().is_relative_to(root.resolve()):
+            report["errors"].append("bootstrap skill path escapes the project")
+    report["bootstrap"] = {
+        "status": "manual-review-required",
+        "latest_release_lines": [
+            {
+                "id": row["id"],
+                "selected": row.get("selected"),
+                "current_eligible": row.get("current_eligible"),
+                "latest": row.get("latest"),
+                "newer_release_line": row.get("latest") != row.get("current_eligible"),
+            }
+            for row in report["dependencies"]
+        ],
+        "mise_runtime": runtime,
+        "ci_mise_versions": mise_pins,
+        "workflow_references": workflow_pins,
+        "copied_skill_paths": [str(p.relative_to(root)) for p in skill_paths],
+        "skills_lock_present": (root / "skills-lock.json").is_file(),
+        "completion_evidence_required": [
+            "Supported runtime/tool lines, engine/peer constraints and advisory review",
+            "Latest Action/reusable workflow revisions and compatibility decisions",
+            "Application lock owner, transitive audit and coverage gaps",
+            "Skill refs, local diffs, invocation metadata and host discovery",
+            "Guidance, hook strategy, validation revision and owned expiring holds",
+        ],
+    }
+    report["exit_code"] = 2 if report["errors"] or report["exit_code"] == 2 else 1
+    report["result"] = (
+        "bootstrap incomplete: resolve failed queries or unsupported coverage"
+        if report["exit_code"] == 2
+        else "bootstrap inspection recorded; manual completion review required"
+    )
+    return report
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, help="save timestamped JSON evidence")
+    parser.add_argument(
+        "--bootstrap",
+        action="store_true",
+        help="include bootstrap inputs; require manual completion review",
+    )
     args = parser.parse_args()
     report = inventory(Path.cwd())
+    if args.bootstrap:
+        report = bootstrap_review(Path.cwd(), report)
     content = json.dumps(report, indent=2) + "\n"
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

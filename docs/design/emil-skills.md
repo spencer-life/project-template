@@ -126,3 +126,13 @@ Source review: [Emil skills at e8a175d](https://github.com/emilkowalski/skills/t
 2026-10-10; [skills CLI 1.7.0](https://github.com/vercel-labs/skills/tree/7407f3893ad4dceab546ac002c3ef806e4000c73).
 Paths, flags and overwrite behavior were inspected in source; installers and native
 host discovery were not executed as part of this template documentation change.
+
+For a motion task, use the concrete [copied-source and invocation checks](../skills.md#inspect-copied-guidance-and-invocation)
+before setup/update claims and the [browser recipe](verification.md#concrete-browser-inspection)
+for observed behavior. The installation recipe above stops on failed path/ref or
+installer checks. Successful copying verifies local files only; record source ref,
+metadata, host discovery and reduced-motion/interaction evidence separately.
+Use the relevant selector from the job table in the authorized Codex task (for
+example `$animate` plus the specific requested animation), or read the selected
+`SKILL.md` and needed references through actual file tools as the documented
+fallback. Native selection is not a shell command or additional action authority.

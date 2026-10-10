@@ -160,3 +160,28 @@ catalog preset enables some automerge rules, while the template overrides them
 off. Flag inherited/effective automerge discrepancies for user review; do not
 change bot configuration or settings as part of a guidance refresh. Bot authority
 must be reconciled with the KETA approval policy before relying on it.
+
+For GitHub behavior not covered here, select relevant documentation from the
+[official GitHub index](https://docs.github.com/llms.txt).
+
+## Inspect CI events and hosted state
+
+Prerequisites: verified `PROJECT_REPO`, existing read access and actual workflow
+files. Inspect configured triggers and a real PR using these reads:
+
+```sh
+rg -n 'on:|pull_request:|workflow_dispatch:|push:|merge_group:' .github/workflows
+gh api "repos/$PROJECT_REPO" --jq '{name: .full_name, default_branch: .default_branch, private: .private, issues: .has_issues}'
+gh api "repos/$PROJECT_REPO/actions/permissions/workflow" --jq '{permissions: .default_workflow_permissions, can_approve: .can_approve_pull_request_reviews}'
+```
+
+Expect matching source lines and repository/permission fields on exit `0`;
+inspect YAML itself because textual matches do not evaluate event semantics.
+The template adopts PR/manual triggers. Record the generated project's chosen
+trigger set and rationale in bootstrap evidence; adding main-push CI is a conscious
+workflow change, not an implied setup step. Preserve required checks and least
+privilege. GitHub permission lookup may require repository administration read
+access; a 403/404 is unavailable evidence, not authority to create credentials or
+change settings. Use the actual supported API/connector/browser read when CLI
+access is missing. For real current-head PR/check evidence, use the canonical
+[PR commands](git-workflow.md#ordinary-pr-commands-and-current-head-evidence).

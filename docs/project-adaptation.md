@@ -66,3 +66,38 @@ Run the checks supported by the actual project after adaptation. An explicitly
 requested bare foundation can be complete with the stack and deployment
 undecided. Report missing required project facts or unavailable required checks
 instead of claiming completion.
+
+Prune the [machine-readable map](agent-map.md) with `project:adapt` after
+initialization, using the established whole-project scope. Preserve its link from
+root AGENTS.md. That mechanical step does not personalize the stack or guidance.
+The inherited numbered work records are marked template history; do not treat
+them as open project work or publish them as new project issues.
+
+## Check adaptation and hook ownership
+
+Prerequisites: initialized generated checkout, reviewed configuration and the
+established whole-project scope. Use the canonical preview/apply recipe in
+[map adaptation](agent-map.md), then inspect the changes:
+
+```sh
+git diff -- AGENTS.md docs/agent-map.json docs/skills.md docs/stacks.md
+mise run lint
+# Read-only hook ownership inspection; run at the generated repository root.
+git config --show-origin --get core.hooksPath
+git rev-parse --git-path hooks
+```
+
+`lint` must exit `0`, including offline map/integrity and task validation. Nonzero
+requires fixing the reported paths/anchors/tasks or project checks; do not delete
+validation to silence it. The diff must retain environment/skill/delivery routes
+and specific current-head merge approval, remove template routes, and retain
+UI/motion for backend work within a UI app. After permitted design-doc removal,
+rerun lint. Commands cannot prove the rewritten guidance fits the real product;
+inspect its stack, boundaries, source facts and remaining callers manually.
+
+`core.hooksPath` inspection exits `1` when unset; that is normal, not evidence of
+no hooks. Inspect the directory reported by `rev-parse` and any configured path
+with the available filesystem tool before choosing manual checks or owned hooks.
+Record owner, enabled executable hooks and the chosen strategy in bootstrap
+completion evidence. Installing hooks is a separate reviewed project-local change;
+never run a hook installer solely to inspect readiness.

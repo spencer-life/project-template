@@ -50,6 +50,21 @@ PROJECT_DIR="$HOME/dev/github/$PROJECT_OWNER/$PROJECT_NAME"
 In Codex Cloud, set `PROJECT_DIR` to an unused child directory inside its
 provided workspace. Leave the platform checkout and all its remotes in place.
 
+Before generation, read the template's actual default branch and full head:
+
+```sh
+TEMPLATE_BRANCH=$(gh api repos/spencer-life/project-template --jq .default_branch)
+TEMPLATE_SOURCE_SHA=$(gh api "repos/spencer-life/project-template/commits/$TEMPLATE_BRANCH" --jq .sha)
+```
+
+Record these successful read results, template version, check time and reviewed
+source files in setup evidence. After generation, repeat the head query; if it
+moved, inspect the generated snapshot and reconcile its source before claiming
+exact provenance. Template generation uses the current default branch, not an
+arbitrary pinned ref, and a new repository's initial commit is not the source SHA.
+For a repository already generated elsewhere, recover actual creation/source
+evidence or record provenance unavailable; do not infer it from today's head.
+
 For a genuinely new repository, run `gh repo view "$PROJECT_REPO"` before
 creation. If it exists, stop. If lookup fails, verify authentication and access;
 a generic error or 404 does not prove the name is free. After confirming absence,
@@ -96,7 +111,7 @@ Create or reuse a setup issue using [the issue
 workflow](issues.md). Check local and remote refs for
 `chore/initialize-project`; resume it if present, otherwise run
 `git switch -c chore/initialize-project`. Review `mise.toml` and the initializer,
-then run `mise trust` and `mise run setup`.
+then use the [isolated setup recipe](environments.md#execute-and-interpret-the-repository-checks).
 
 Complete that shared preparation for either metadata state. If the metadata
 already records this target as initialized, skip only the preview and apply
@@ -105,13 +120,13 @@ commands below, then continue with the checks that follow.
 Preview with the exact target name and visibility:
 
 ```sh
-mise run project:init -- --name "$PROJECT_NAME" --visibility private
+python3 scripts/mise_project.py run project:init -- --name "$PROJECT_NAME" --visibility private
 ```
 
 Review the allowlisted plan and apply it with the same values plus `--apply`:
 
 ```sh
-mise run project:init -- --name "$PROJECT_NAME" --visibility private --apply
+python3 scripts/mise_project.py run project:init -- --name "$PROJECT_NAME" --visibility private --apply
 ```
 
 Routine plan review needs no second approval when setup is authorized. Do not
@@ -145,3 +160,10 @@ settings, and app access. For local-only work, follow
 References: [GitHub CLI](https://cli.github.com/manual/gh_repo_create),
 [template-generation API](https://docs.github.com/en/rest/repos/repos#create-a-repository-using-a-template),
 and [reviewing installed apps](https://docs.github.com/en/apps/using-github-apps/reviewing-and-modifying-installed-github-apps).
+
+Initializer preview/apply must exit `0` with the exact target identity and
+allowlisted plan; a nonzero result blocks setup and requires reconciling the
+reported origin, metadata, file edits or access. Repeated initialization must
+report no changes. Complete the [full bootstrap review](dependency-freshness-check.md#execute-the-full-bootstrap-review)
+and guidance/hook checks before calling setup complete; successful installation
+or constrained-line freshness alone does not establish readiness.
