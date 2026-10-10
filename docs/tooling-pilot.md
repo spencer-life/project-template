@@ -17,6 +17,8 @@ The tasks pin hk 2.5.0 and jactionlint 2.0.2. The latter is the first complete
 floating global requirement. hk's matching 2.5.0 Pkl schema is bundled with that
 binary. Its published package does not contain the jactionlint builtin shown by
 newer documentation, so `hk.pkl` uses a custom structured command.
+Use `github:jdx/jactionlint` explicitly: the bare registry name was added after
+the repository's minimum Mise 2026.9.17 and fails on that supported version.
 
 Only the `check` hook is declared: checks do not fix, stage or stash files.
 `--safe` checks declared command effects; it is not a sandbox or proof that a
@@ -37,7 +39,7 @@ matched-version comparisons cover real workflows, reusable callers, expression
 errors and inline shell/Python. The workflow security and pilot tasks explicitly
 provide Pyflakes 4.0.3 and its installer uv 0.12.23 through Mise's
 `pipx:pyflakes` compatibility backend (an isolated PyPI install). This setup
-was validated with Mise 2026.10.7; the exact minimum version was not rerun. Both
+is qualified with both minimum Mise 2026.9.17 and Mise 2026.10.7. Both
 runners require its executable and pass the resolved path to their linter;
 missing Pyflakes blocks active workflow checks instead of silently dropping
 inline Python coverage. The hk workflow step uses the same guarded pilot runner.
@@ -49,7 +51,7 @@ separate scoped review.
 For incremental checks, use the pinned environment, for example:
 
 ```sh
-mise exec hk@2.5.0 jactionlint@2.0.2 uv@0.12.23 pipx:pyflakes@4.0.3 -- hk check --unstaged --check --no-stage --stash none --safe
+mise exec hk@2.5.0 github:jdx/jactionlint@2.0.2 uv@0.12.23 pipx:pyflakes@4.0.3 -- hk check --unstaged --check --no-stage --stash none --safe
 ```
 
 This is feedback on selected files, not evidence that the full `ci`/`security`
