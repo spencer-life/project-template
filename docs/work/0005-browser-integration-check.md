@@ -22,4 +22,4 @@ implementation, while keeping ordinary UI independent of optional host support.
 
 ## Delivery
 
-Branch `docs/browser-integration-capability-check`; draft PR pending.
+Branch `docs/browser-integration-capability-check`; draft [PR #70](https://github.com/spencer-life/project-template/pull/70).
