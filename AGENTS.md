@@ -15,6 +15,10 @@ read files or perform supported GitHub operations.
   skill solely to satisfy a process step. Preserve explicit-selection rules.
   During setup or for a concrete capability gap, follow
   [Skill discovery](docs/skills.md) and record durable routes.
+- For local website inspection, screenshots, and visual iteration, prefer the
+  project-local [Agent Browser skill](.agents/skills/agent-browser/SKILL.md).
+  For WebMCP, load `agent-browser skills get webmcp-gen` and follow
+  [website verification](docs/design/verification.md).
 - For new projects, follow [New project recipe](docs/new-project.md) or
   [Local setup](docs/local-projects.md) through mechanical initialization, then
   [Project adaptation](docs/project-adaptation.md): tailor UI design guidance or
