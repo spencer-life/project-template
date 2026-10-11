@@ -1,7 +1,8 @@
 # Work item: Add reusable motion examples
 
-Status: open
+Status: complete
 GitHub issue: not created; tracked here
+Template history: Added for the reusable motion example guidance in PR #69.
 
 ## Problem
 
