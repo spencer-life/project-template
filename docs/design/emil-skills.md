@@ -22,7 +22,9 @@ instruction to install all of them.
 | Native Codex selector | Task and boundary |
 | --- | --- |
 | `$emil-design-eng` | Focused interface craft/polish; give a concrete task rather than a bare invocation. |
+| `$prototype` | Explore a few genuinely different UI variants when direction is unsettled; keep exploration isolated and promote only the selected variant. |
 | `$animate` | Implement a requested animation; preserve existing libraries, tokens and reduced-motion behavior. |
+| `$mobile-native` | Address web-on-phone interaction polish when the actual mobile surface needs it. |
 | `$find-animation-opportunities` | Read-only search for useful motion and deliberate stillness; proposes, never implements. |
 | `$review-animations` | Review motion changes; project-local automatic invocation is enabled, but findings do not authorize unsolicited fixes. |
 | `$improve-animations` | Audit and write plans; does not change app source in audit mode. Execution is a separate explicitly requested mode. |

@@ -49,28 +49,37 @@ incompatible stack, preserve existing components and apply fitting principles;
 do not silently upgrade frameworks or install half a dependency tree. Follow
 [stack authority and dependency ownership](../stacks.md) for material changes.
 
-Reuse the installed primitive flavor. Radix uses names such as `@fluid/button`;
-Base UI uses `@fluid/base/button`. Inspect the skill's verdict and actual imports;
-a shared component importing Base UI is not alone proof that the app uses the
-Base flavor. Do not mix flavors or guess `button-base` registry paths.
+Reuse the installed primitive flavor. For a new compatible React project with
+no established primitive, this template prefers Base UI; select items such as
+`@fluid/base/button`. Existing Radix projects keep items such as
+`@fluid/button`, and an explicit project choice wins. Fluid's [registry
+README](https://github.com/mickadesign/fluid-functionalism/blob/bf9ece46728035afef54feef6ac67e1f413cc0b0/README.md#pick-a-flavor)
+confirms both flavors share an API for primitive-backed components; the
+[stack audit](https://github.com/mickadesign/fluid-functionalism/blob/bf9ece46728035afef54feef6ac67e1f413cc0b0/skills/fluid-functionalism/scripts/stack.mjs)
+recognizes `@base-ui/react` imports. The upstream no-primitives verdict is
+otherwise open to a choice; this template settles it in favor of Base UI. Do not
+mix flavors or guess `button-base` registry paths. See the official
+[Base UI documentation index](https://base-ui.com/llms.txt) for direct use of
+`@base-ui/react`.
 
 ## Register, preview, and install selectively
 
 After the approved app is initialized for shadcn, register the upstream registry
 in that app. Check the installed [shadcn CLI help](https://ui.shadcn.com/docs/cli)
-before using version-dependent preview commands. These examples use the Radix
-flavor; use `@fluid/base/button` throughout for a Base UI app.
+before using version-dependent preview commands. The examples use this template's
+Base UI default; preserve an existing project's established primitive flavor.
 
 ```sh
 npx shadcn@latest registry add @fluid
-npx shadcn@latest view @fluid/button
-npx shadcn@latest add @fluid/button --dry-run
-npx shadcn@latest add @fluid/button
+npx shadcn@latest view @fluid/base/button
+npx shadcn@latest add @fluid/base/button --dry-run
+npx shadcn@latest add @fluid/base/button
 ```
 
-The registry entry is merged into `components.json`; it does not install every
-component. The equivalent [namespace configuration](https://ui.shadcn.com/docs/registry/namespace)
-is the following fragment, not a replacement for existing configuration:
+The registry entry is merged into `components.json`; it does not install
+every component. The equivalent
+[namespace configuration](https://ui.shadcn.com/docs/registry/namespace) is the
+following fragment, not a replacement for existing configuration:
 
 ```json
 {

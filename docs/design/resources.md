@@ -73,13 +73,18 @@ For stack choice and authority, follow [Stacks](../stacks.md#add-the-stack-the-p
 | --- | --- |
 | App framework | Plain HTML/CSS/JS for small static work; Astro for content-led sites; React with Vite for client-side React; Next.js or TanStack Start when React server/full-stack needs justify them; Vue/Nuxt or Svelte/SvelteKit when ecosystem and deployment fit. |
 | Build tool | Vite is a build tool for Vite ecosystems, not a Next.js builder replacement. Vite Plus is a broader toolchain: check its [guide](https://viteplus.dev/guide/), [local CLI](https://viteplus.dev/guide/local-cli), and [upgrade](https://viteplus.dev/guide/upgrade-project) against the current environment. |
-| Styling and components | CSS/modules, Tailwind, Radix/Base UI primitives, shadcn/ui, or the existing approved system. Fluid adds components to a compatible app; a registry is not another app framework. |
+| Styling and components | CSS/modules, Tailwind, Base UI or Radix primitives, shadcn/ui, or the existing approved system. For compatible new React projects without an established primitive, prefer Fluid's Base UI flavor. |
 | Feature dependencies | Add only for a concrete need after checking compatibility and existing ownership; avoid overlapping state, routing, motion, and form systems. |
 
-React + Vite + Tailwind + Radix is a preference, not a mandatory combination.
+For compatible new React projects without an established component system, prefer
+React + Vite + Tailwind with Fluid's Base UI flavor. Base UI's direct React
+package is [`@base-ui/react`](https://base-ui.com/llms.txt); when using Fluid,
+select registry items under `@fluid/base/...`. Preserve existing Radix projects
+and other established systems; this preference does not trigger migrations. It
+is guidance only: the neutral template does not install application UI packages.
 Vite Plus can manage Node/package tooling and overlap with mise, aube, and pnpm.
-Preserve established runtime/package ownership; do not migrate automatically.
-Use version-matched official docs for the chosen framework and dependencies.
+Preserve established runtime/package ownership and use version-matched official
+documentation for the chosen framework and dependencies.
 
 ## Components, motion, and verification tools
 
