@@ -1,7 +1,8 @@
 # Work item: Check browser integration capabilities early
 
-Status: open
+Status: complete
 GitHub issue: not created; tracked here
+Template history: Added for the focused browser integration guidance change in PR #70.
 
 ## Problem
 
