@@ -59,13 +59,17 @@ delegation inputs, or ChatGPT's `@` skill selector when available. An `AGENTS.md
 mention alone is not native activation. When task or project instructions authorize
 selected-skill guidance but native invocation is unavailable, read and apply the
 full skill and needed references as manual guidance. Project-local Fluid and selected Emil copies have the user-authorized
-implicit-invocation policy described in [Fluid](design/fluid.md) and
-[Emil](design/emil-skills.md); follow those scoped instructions, including relevant
-Emil guidance for every motion task. Preserve global settings and unrelated
-explicit-only skills. Outside those scoped policies, do not bypass explicit
-selection requirements or change flags. Never claim native activation from an
-index or infer tools or authority. Otherwise use official documentation or hand off missing
-access or tools. The CLI's Codex global target (`~/.codex/skills`) may differ from
+implicit-invocation policy described in [Fluid](design/fluid.md),
+[Emil](design/emil-skills.md), and the project-local
+[Agent Browser skill](../.agents/skills/agent-browser/SKILL.md). For Agent Browser,
+implicit use is limited to local website inspection, screenshots, visual
+iteration, and WebMCP work; actions with external or lasting effects still need
+the user's authorization. Follow the scoped Fluid and Emil instructions,
+including relevant Emil guidance for every motion task. Preserve global settings
+and unrelated explicit-only skills. Outside those scoped policies, do not bypass
+explicit selection requirements or change flags. Never claim native activation
+from an index or infer tools or authority. Otherwise use official documentation
+or hand off missing access or tools. The CLI's Codex global target (`~/.codex/skills`) may differ from
 `~/.agents/skills`; its listing alone is incomplete.
 A selector such as `owner/repo@skill-name` names a skill, not a pinned version.
 

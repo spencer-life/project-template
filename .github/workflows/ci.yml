@@ -32,8 +32,6 @@ jobs:
           version: 2026.9.17
           cache: true
       - name: Scan committed secrets
-        env:
-          MISE_GITHUB_TOKEN: ${{ github.token }}
         run: mise run security:secrets
       - name: Validate documentation and template integrity
         if: steps.scope.outputs.full_ci == 'false'
@@ -65,6 +63,4 @@ jobs:
           version: 2026.9.17
           cache: false
       - name: Audit workflow correctness and security
-        env:
-          MISE_GITHUB_TOKEN: ${{ github.token }}
         run: mise run security:workflows

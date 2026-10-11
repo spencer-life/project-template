@@ -231,10 +231,11 @@ before workflow tasks run. Other backends may lock only the
 top-level version. Installed tool caches are trusted without byte revalidation;
 a clean install provides stronger download verification evidence.
 
-The mise action supplies its token during setup only. Security steps that install
-scoped tools receive `MISE_GITHUB_TOKEN` only in those steps, using the existing
-read-only job token for GitHub release API rate-limit reliability. Never print it
-or give it to application tasks unnecessarily.
+Security tool installation uses locked versions, public unauthenticated release
+endpoints and the existing mise cache. The active and portable workflows do not
+pass a GitHub token to `mise run security:*`. If a public release request is
+rate-limited, let setup fail and report it; do not add `MISE_GITHUB_TOKEN` or
+`github.token` to a repository-defined task environment as a retry mechanism.
 
 Consult official [mise CI guidance](https://mise.jdx.dev/continuous-integration.html),
 [lock documentation](https://mise.jdx.dev/dev-tools/mise-lock.html), and
