@@ -16,6 +16,10 @@ try:
 except ModuleNotFoundError:
     from agent_map import adapt, validate
 
+BROWSER_GUIDANCE_PATTERN = (
+    r"(?m)^- For local website inspection,[^\n]*(?:\n  [^\n]*)*\n"
+)
+
 
 def plan(root: Path, scope: str) -> dict[str, str]:
     if scope not in {"ui", "undecided", "established-non-ui"}:
@@ -28,10 +32,7 @@ def plan(root: Path, scope: str) -> dict[str, str]:
         raise ValueError("; ".join(errors))
     data = adapt(json.loads((root / "docs/agent-map.json").read_text()), scope)
     agents = (root / "AGENTS.md").read_text()
-    browser_guidance = re.search(
-        r"(?m)^- For local website inspection,[^\n]*(?:\n  [^\n]*)*\n",
-        agents,
-    )
+    browser_guidance = re.search(BROWSER_GUIDANCE_PATTERN, agents)
     browser_guidance = browser_guidance.group() if browser_guidance else ""
     start = agents.find("- For new projects, follow")
     end = agents.find("- Use or reuse an issue", start)
@@ -49,6 +50,7 @@ def plan(root: Path, scope: str) -> dict[str, str]:
             "Select all relevant routes, including `motion`\nfor every motion task.",
             "Select all relevant project routes.",
         )
+        agents = re.sub(BROWSER_GUIDANCE_PATTERN, "", agents)
     elif browser_guidance and browser_guidance not in agents:
         anchor = "  [Project adaptation](docs/project-adaptation.md).\n"
         if anchor in agents:
