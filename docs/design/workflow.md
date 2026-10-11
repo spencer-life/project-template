@@ -64,6 +64,20 @@ can use existing context and go straight to a scoped edit and verification.
 Preserve earlier variants unless their removal is requested. Record useful
 references and decisions so the next session does not restart exploration.
 
+When a new UI or substantial redesign has an unsettled direction, explicitly
+invoke `$prototype` when that skill is available to compare a few meaningfully
+different versions of one representative piece or screen. Keep exploration
+isolated, then select and refine the strongest direction before integrating it.
+For motion, use `$animate` for details such as easing and timing while preserving
+project tokens and Fluid behavior. Before shipping, check performance,
+accessibility, mobile/responsive behavior, and reduced motion with the project's
+actual checks and the [verification guide](verification.md). The reviewed
+[Emil catalogue](https://github.com/emilkowalski/skills/tree/e8a175de22ae1e49370fc144c1f3bb9aeedf988d)
+includes `prototype`, `animate`, and `mobile-native`, but no `prep-for-prod`;
+production readiness is a project verification step, not an invented skill
+command. Small refinements can skip exploration and go straight to a scoped edit
+and affected checks.
+
 For new UI or a substantial redesign, establish the product goals, users,
 constraints, key flows, and a small semantic-token foundation before expanding
 the design. These outcomes are required; reuse verified existing answers instead
