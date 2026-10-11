@@ -1,0 +1,25 @@
+# Work item: Check browser integration capabilities early
+
+Status: open
+GitHub issue: not created; tracked here
+
+## Problem
+
+Web UI work should discover useful annotation and WebMCP capabilities before
+implementation, while keeping ordinary UI independent of optional host support.
+
+## Acceptance criteria
+
+- Route applicable web UI work to capability checks early.
+- Keep Annotations Extensibility for feedback separate from WebMCP actions.
+- Preserve fallbacks, user authorization, privacy, and host-specific verification.
+
+## Validation
+
+- Markdown lint for changed docs.
+- Agent map route validation.
+- JSON parsing and diff whitespace checks.
+
+## Delivery
+
+Branch `docs/browser-integration-capability-check`; draft PR pending.

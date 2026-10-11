@@ -13,6 +13,15 @@ For any animation or motion work, always load and apply the relevant
 [Emil guidance](design/emil-skills.md), including work within Fluid. Preserve
 Fluid's adopted tokens and components; resolve conflicts explicitly.
 
+At the start of applicable web-facing UI work, check whether the Annotations
+Extensibility skill/plugin is available to the agent and inspect the intended
+browser's host capabilities alongside WebMCP. Load the skill when available, then
+choose only concrete feedback hooks (targets, context, or reversible previews)
+and useful structured actions before implementation. Feature-detect APIs and
+verify their behavior in the actual host later. If a capability is unavailable,
+continue with ordinary UI and record the fallback and host-evidence gap. See the
+[early capability check](design/verification.md#early-capability-check).
+
 During new web-project setup, follow [Design setup](design/setup.md). This base
 remains stack-neutral: it does not install application components, host a registry,
 or configure a user's global tools. New compatible React apps without an existing

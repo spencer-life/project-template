@@ -52,21 +52,37 @@ expensive work to affected behavior, and retain required-check completion. Follo
 [Actions efficiency and safeguard guidance](../template-maintenance.md#review-actions-changes)
 before changing triggers, caching, or job topology.
 
+## Early capability check
+
+Before implementation on a web-facing surface, check whether the agent can load
+the Annotations Extensibility skill/plugin; use it when available, or read the
+[official guidance](https://learn.chatgpt.com/docs/annotations-extensibility).
+Separately inspect the intended host and browser for relevant annotation and
+WebMCP support. The skill guides implementation but does not install or
+instrument a site. Choose only hooks that solve a concrete feedback or workflow
+need; do not add advanced hooks to every page. If the agent skill or host API is
+unavailable, continue with ordinary UI, follow the documented fallback, and
+record the host-verification gap. Source inspection and ordinary rendering do
+not prove host support.
+
 ## Annotations: feedback context
 
-For applicable websites, incorporate useful [Annotations Extensibility](https://learn.chatgpt.com/docs/annotations-extensibility)
-support early enough to aid iteration. The installed guidance plugin does not
-instrument the website. Default browser annotations may already suffice; add
-logical selection targets and small relevant identity/context metadata when they
-improve feedback. Do not include secrets or behavioral instructions in metadata.
+Use Annotations Extensibility when selection, context, or a reversible preview
+would improve feedback; default browser annotations may already be enough. Add
+only useful selection targets and small context that is not already visible or
+inferable. Never put secrets or behavioral instructions in metadata. Annotation
+feedback does not automate application actions or grant permission to perform
+them.
 
-Feature-detect supported `document.oai.annotation` methods in the actual secure
-host context. Keep previews reversible and separate from persistent application
-actions. Requests that require user activation remain user initiated; the browser
-and user control annotation editing and submission. Clean up owned resources.
-Verify target selection, supplied context, preview reset, and ordinary interaction
-in the supporting browser. If unavailable, test the fallback and report native
-verification as outstanding; screenshots or source inspection do not prove it.
+Feature-detect the needed `document.oai.annotation` methods in the actual secure,
+top-level host. Keep `request()` and `toggle()` within direct user activation;
+the browser and user control annotation editing and submission. Keep previews
+reversible and separate from persistent app state, preserve ordinary drafts and
+Save behavior, and ensure cleanup restores ordinary rendering and releases owned
+resources. Verify target selection, supplied context, preview reset, and normal
+interaction in the supporting browser. If unavailable, test the fallback and
+report native verification as outstanding; screenshots or source inspection do
+not prove it.
 
 ## WebMCP: application actions
 
@@ -80,7 +96,10 @@ and [WebMCP](https://agent-browser.dev/webmcp) guides.
 Feature-detect `document.modelContext.registerTool`. For websites we build, expose
 useful first-party tools that reuse actual UI actions, validation, authorization,
 confirmations, and state; keep inputs/outputs narrow and synchronize results with
-visible UI. Do not add dummy tools or bypass existing security boundaries. Tool
+visible UI. Keep this structured action surface separate from annotation
+feedback. Expose only narrow, task-relevant, non-sensitive inputs and results;
+never expose secrets. Preserve existing authorization, validation, and confirmation
+requirements. Do not add dummy tools or bypass security boundaries. Tool
 annotations describe behavior and do not grant authority. WebMCP is experimental:
 preserve ordinary operation in unsupported browsers and clean up registrations
 when needed. Follow the [current specification](https://webmachinelearning.github.io/webmcp/)

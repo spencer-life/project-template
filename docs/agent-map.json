@@ -95,6 +95,10 @@
           "doc": "docs/design.md"
         },
         {
+          "doc": "docs/design/verification.md",
+          "when": "Web-facing UI work where useful feedback annotations or structured agent actions should be evaluated"
+        },
+        {
           "doc": "docs/design/setup.md",
           "when": "Setting up a new UI project or missing design tools"
         }
@@ -103,7 +107,7 @@
     },
     {
       "id": "browser",
-      "trigger": "Inspect local websites, capture screenshots, iterate visually, or build WebMCP tools",
+      "trigger": "Inspect websites, capture screenshots, iterate visually, or verify Annotations Extensibility/WebMCP host integrations",
       "scope": "design",
       "reads": [
         {
