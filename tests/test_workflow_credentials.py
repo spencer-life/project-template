@@ -19,3 +19,10 @@ class WorkflowCredentialTests(unittest.TestCase):
                 self.assertIn("run: mise run security:workflows", content)
                 self.assertNotIn("MISE_GITHUB_TOKEN", content)
                 self.assertNotIn("github.token", content)
+
+    def test_environment_guidance_describes_tokenless_tool_installation(self):
+        guidance = " ".join((ROOT / "docs/environments.md").read_text().split())
+        self.assertIn("public unauthenticated release", guidance)
+        self.assertIn("do not pass a GitHub token to `mise run security:*`", guidance)
+        self.assertIn("If a public release request is rate-limited", guidance)
+        self.assertNotIn("security steps that install scoped tools receive", guidance)
