@@ -200,6 +200,39 @@ class AgentMapTests(unittest.TestCase):
         self.assertEqual(list(self.root.glob(".AGENTS.md.*")), [])
         self.assertEqual(list((self.root / "docs").glob(".agent-map.json.*")), [])
 
+    def test_adaptation_staging_failure_cleans_temporary_files(self):
+        changes = {
+            "docs/agent-map.json": "new map\n",
+            "AGENTS.md": "new instructions\n",
+        }
+        paths = [self.root / path for path in changes]
+        before = {path: path.read_bytes() for path in paths}
+
+        with patch(
+            "scripts.project_adapt.os.fsync",
+            side_effect=OSError("simulated staging failure"),
+        ):
+            with self.assertRaisesRegex(OSError, "simulated staging failure"):
+                project_adapt.apply_changes(self.root, changes)
+
+        self.assertEqual({path: path.read_bytes() for path in paths}, before)
+        self.assertEqual(list(self.root.glob(".AGENTS.md.*")), [])
+        self.assertEqual(list((self.root / "docs").glob(".agent-map.json.*")), [])
+
+    def test_adaptation_preserves_file_permissions(self):
+        agents = self.root / "AGENTS.md"
+        agent_map = self.root / "docs/agent-map.json"
+        agents.chmod(0o640)
+        agent_map.chmod(0o600)
+
+        project_adapt.apply_changes(
+            self.root,
+            {"docs/agent-map.json": "new map\n", "AGENTS.md": "new instructions\n"},
+        )
+
+        self.assertEqual(agents.stat().st_mode & 0o777, 0o640)
+        self.assertEqual(agent_map.stat().st_mode & 0o777, 0o600)
+
     def test_source_cannot_be_adapted(self):
         with self.assertRaisesRegex(ValueError, "initialize"):
             plan(self.root, "ui")

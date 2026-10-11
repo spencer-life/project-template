@@ -95,11 +95,12 @@ def apply_changes(root: Path, changes: dict[str, str]) -> None:
                 prefix=f".{destination.name}.",
                 delete=False,
             ) as stream:
+                temporary = Path(stream.name)
+                staged[destination] = temporary
                 stream.write(content.encode("utf-8"))
                 stream.flush()
                 os.fsync(stream.fileno())
                 os.fchmod(stream.fileno(), originals[destination][1])
-                staged[destination] = Path(stream.name)
 
         try:
             for destination, temporary in staged.items():
