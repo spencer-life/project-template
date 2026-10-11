@@ -54,16 +54,18 @@ before changing triggers, caching, or job topology.
 
 ## Early capability check
 
-Before implementation on a web-facing surface, check whether the agent can load
-the Annotations Extensibility skill/plugin; use it when available, or read the
-[official guidance](https://learn.chatgpt.com/docs/annotations-extensibility).
-Separately inspect the intended host and browser for relevant annotation and
-WebMCP support. The skill guides implementation but does not install or
-instrument a site. Choose only hooks that solve a concrete feedback or workflow
-need; do not add advanced hooks to every page. If the agent skill or host API is
-unavailable, continue with ordinary UI, follow the documented fallback, and
-record the host-verification gap. Source inspection and ordinary rendering do
-not prove host support.
+Before implementation on a web-facing surface, check whether the agent can use
+Annotations Extensibility guidance and inspect the intended host's support
+alongside WebMCP. Invoke the skill only when explicitly selected or allowed by
+its native invocation policy. Otherwise, consult the
+[official guidance](https://learn.chatgpt.com/docs/annotations-extensibility)
+and, when project/task instructions authorize it, read the available skill
+source as manual guidance; see [Skill discovery](../skills.md). The skill guides
+implementation but does not install or instrument a site. Choose only hooks that
+solve a concrete feedback or workflow need; do not add advanced hooks to every
+page. If guidance or host capability is unavailable, continue with ordinary UI,
+follow the documented fallback, and record the host-verification gap. Source
+inspection and ordinary rendering do not prove host support.
 
 ## Annotations: feedback context
 
