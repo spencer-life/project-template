@@ -92,6 +92,7 @@ documentation for the chosen framework and dependencies.
 | --- | --- |
 | [shadcn CLI](https://ui.shadcn.com/docs/cli) and skill/MCP | Inspect registry items and transitive changes before installing. A checklist suggests checks; actual project lint/type/test commands execute them. |
 | [Emil's skills](emil-skills.md) | Required relevant guidance for every animation or motion task, including Fluid and native work. Enable project-local automatic invocation, preserve task authority, and reconcile guidance with adopted Fluid tokens rather than adding a competing system. |
+| [Animation Playground](https://animation-playground-murex.vercel.app/) | Reusable motion recipes to adapt alongside Emil's principles; inspect the full recipe, use/avoid guidance, reduced-motion behavior, dependencies, and sources first. See [motion examples](emil-skills.md#reusable-motion-examples). |
 | [Motion](https://motion.dev/docs) | Existing UI gesture, spring, layout, or exit-transition needs; see [performance](https://motion.dev/docs/performance) and [accessibility](https://motion.dev/docs/react-accessibility). Avoid duplicate packages/providers. |
 | [GSAP](https://gsap.com/docs/v3/) | Complex timeline, scroll, or SVG work justified by the design; preserve an existing choice. |
 | [Storybook](https://storybook.js.org/docs) | Existing Storybook or a component-heavy system needing isolated states; complements integrated app checks. |
