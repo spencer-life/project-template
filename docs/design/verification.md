@@ -13,7 +13,7 @@ a configured MCP or plugin does not establish authentication or working access.
 
 | Tool | Responsibility and limits |
 | --- | --- |
-| [Agent Browser](https://github.com/vercel-labs/agent-browser) | Headless interaction, screenshots/recordings, debugging, independent sessions, and supported audits or WebMCP commands. Load the installed skill and check help for version-specific operations. |
+| [Agent Browser](https://github.com/vercel-labs/agent-browser) | Preferred for local website inspection, screenshots, and visual iteration; also supports headless interaction, debugging, and supported WebMCP commands. Load the project skill for version-matched instructions. |
 | [Playwright CLI](https://github.com/microsoft/playwright-cli) | Interactive browser exploration and reproducible flows using its actual CLI skill/help. Use [Playwright best practices](https://playwright.dev/docs/best-practices) for maintained tests; a CLI exploration is not a committed regression test. |
 | [Goal-driven e2e](e2e.md) | Optional maintained behavioral tests for meaningful web or mobile journeys; complements visual and accessibility review. Preserve the incumbent test framework for ordinary deterministic coverage. |
 | [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Console/network inspection, responsive emulation, supported audits, and performance traces. Inspect the tool's categories: the reviewed Lighthouse tool excludes performance, which uses tracing separately. |
@@ -72,17 +72,18 @@ verification as outstanding; screenshots or source inspection do not prove it.
 
 For websites with useful agent actions, consult [current WebMCP guidance](https://learn.chatgpt.com/docs/webmcp)
 and the [imperative API](https://developer.chrome.com/docs/ai/webmcp/imperative-api)
-early in implementation. Available Agent Browser versions may provide
-`agent-browser skills get webmcp-gen`; inspect the returned skill and needed
-references before following it. Use an available WebMCP integration skill when
-its instructions match the current API and host.
+early in implementation. Load the version-matched Agent Browser workflows with
+`agent-browser skills get core --full` and WebMCP guidance with
+`agent-browser skills get webmcp-gen`. See the official [Agent Browser skills](https://agent-browser.dev/skills)
+and [WebMCP](https://agent-browser.dev/webmcp) guides.
 
-Feature-detect `document.modelContext.registerTool`. Add a few goal-oriented
-tools that reuse actual application actions, validation, permissions, and state;
-keep inputs/outputs narrow and synchronize results with visible UI. Tool
-annotations describe behavior and do not grant authority. Preserve ordinary
-operation in unsupported browsers and clean up registrations when their lifetime
-requires it. The API is evolving: follow the [current specification](https://webmachinelearning.github.io/webmcp/)
+Feature-detect `document.modelContext.registerTool`. For websites we build, expose
+useful first-party tools that reuse actual UI actions, validation, authorization,
+confirmations, and state; keep inputs/outputs narrow and synchronize results with
+visible UI. Do not add dummy tools or bypass existing security boundaries. Tool
+annotations describe behavior and do not grant authority. WebMCP is experimental:
+preserve ordinary operation in unsupported browsers and clean up registrations
+when needed. Follow the [current specification](https://webmachinelearning.github.io/webmcp/)
 and actual host support; ChatGPT currently supports top-level imperative tools,
 not declarative form registrations or iframe tools.
 

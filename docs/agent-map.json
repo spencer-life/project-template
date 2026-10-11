@@ -102,6 +102,20 @@
       "tasks": []
     },
     {
+      "id": "browser",
+      "trigger": "Inspect local websites, capture screenshots, iterate visually, or build WebMCP tools",
+      "scope": "design",
+      "reads": [
+        {
+          "doc": "docs/design/verification.md"
+        },
+        {
+          "doc": "docs/skills.md"
+        }
+      ],
+      "tasks": []
+    },
+    {
       "id": "motion",
       "trigger": "Any motion task: plan, implement, refine, debug, or review animation",
       "scope": "design",
