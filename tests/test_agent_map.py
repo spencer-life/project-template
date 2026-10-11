@@ -6,7 +6,9 @@ import shutil
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
+from scripts import project_adapt
 from scripts.agent_map import adapt, validate
 from scripts.project_adapt import plan
 from scripts.project_init import apply_changes, build_plan
@@ -130,9 +132,11 @@ class AgentMapTests(unittest.TestCase):
             self.root, "example", "private", "https://github.com/example/example.git"
         )
         apply_changes(self.root, changes)
+        original_agents = (self.root / "AGENTS.md").read_text()
         for scope in ("undecided", "ui", "established-non-ui"):
             with self.subTest(scope=scope):
                 self.write(self.data)
+                (self.root / "AGENTS.md").write_text(original_agents)
                 changes = plan(self.root, scope)
                 for relative, content in changes.items():
                     (self.root / relative).write_text(content)
@@ -141,6 +145,7 @@ class AgentMapTests(unittest.TestCase):
                 self.assertFalse({"create", "maintenance"} & ids)
                 self.assertTrue({"environments", "skills", "work", "delivery"} <= ids)
                 self.assertEqual("motion" in ids, scope != "established-non-ui")
+                self.assertEqual("browser" in ids, scope != "established-non-ui")
                 self.assertEqual(validate(self.root), [])
                 self.assertIn("(docs/agent-map.json)", changes["AGENTS.md"])
                 self.assertIn("docs/environments.md", changes["AGENTS.md"])
@@ -153,6 +158,14 @@ class AgentMapTests(unittest.TestCase):
                 self.assertIn("specific user", changes["AGENTS.md"])
                 self.assertIn("merge approval", changes["AGENTS.md"])
                 self.assertNotIn("docs/new-project.md", changes["AGENTS.md"])
+                self.assertEqual(
+                    "Agent Browser" in changes["AGENTS.md"],
+                    scope != "established-non-ui",
+                )
+                if scope == "established-non-ui":
+                    self.assertNotIn(
+                        "docs/design/verification.md", changes["AGENTS.md"]
+                    )
                 self.assertEqual(plan(self.root, scope), changes)
         shutil.rmtree(self.root / "docs/design")
         (self.root / "docs/design.md").unlink()
@@ -160,6 +173,32 @@ class AgentMapTests(unittest.TestCase):
         for path in (self.root / "docs/work").glob("000*.md"):
             self.assertIn("Template history:", path.read_text())
             self.assertNotIn("Status: open", path.read_text())
+
+    def test_adaptation_write_failure_restores_both_navigation_files(self):
+        changes = {
+            "docs/agent-map.json": "new map\n",
+            "AGENTS.md": "new instructions\n",
+        }
+        paths = [self.root / path for path in changes]
+        before = {path: path.read_bytes() for path in paths}
+        replace = project_adapt.os.replace
+        calls = 0
+
+        def fail_second_replace(source, destination):
+            nonlocal calls
+            calls += 1
+            if calls == 2:
+                raise OSError("simulated second-file write failure")
+            replace(source, destination)
+
+        with patch("scripts.project_adapt.os.replace", side_effect=fail_second_replace):
+            with self.assertRaisesRegex(OSError, "simulated second-file"):
+                project_adapt.apply_changes(self.root, changes)
+
+        self.assertEqual({path: path.read_bytes() for path in paths}, before)
+        self.assertEqual(calls, 3)  # first write, failed second write, first rollback
+        self.assertEqual(list(self.root.glob(".AGENTS.md.*")), [])
+        self.assertEqual(list((self.root / "docs").glob(".agent-map.json.*")), [])
 
     def test_source_cannot_be_adapted(self):
         with self.assertRaisesRegex(ValueError, "initialize"):
