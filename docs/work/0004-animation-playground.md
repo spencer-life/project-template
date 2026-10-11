@@ -1,7 +1,7 @@
 # Work item: Add reusable motion examples
 
 Status: complete
-GitHub issue: not created; tracked here
+GitHub issue: none for original work; tracked here; follow-up [#72](https://github.com/spencer-life/project-template/issues/72).
 Template history: Added for the reusable motion example guidance in PR #69.
 
 ## Problem
