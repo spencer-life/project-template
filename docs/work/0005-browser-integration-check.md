@@ -23,4 +23,4 @@ implementation, while keeping ordinary UI independent of optional host support.
 
 ## Delivery
 
-Branch `docs/browser-integration-capability-check`; draft [PR #70](https://github.com/spencer-life/project-template/pull/70).
+Branch `docs/browser-integration-capability-check`; merged [PR #70](https://github.com/spencer-life/project-template/pull/70), merge commit `77ba7b0610a46405b6f31dd83f11bf0a5c7fda2e`.
