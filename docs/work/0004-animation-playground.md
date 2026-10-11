@@ -22,4 +22,4 @@ Motion guidance needs a reusable example source alongside Emil's principles.
 
 ## Delivery
 
-Branch `docs/animation-playground-examples`; draft PR pending.
+Branch `docs/animation-playground-examples`; draft [PR #69](https://github.com/spencer-life/project-template/pull/69).
