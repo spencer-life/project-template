@@ -33,6 +33,21 @@ instruction to install all of them.
 Native/mobile/library/prototype skills are conditional on the actual app and
 request; inspect upstream rather than installing its entire catalogue.
 
+## Reusable motion examples
+
+Use the [Animation Playground](https://animation-playground-murex.vercel.app/)
+as an example library alongside Emil's decision principles. Search its
+[catalog](https://animation-playground-murex.vercel.app/catalog.json) by stable
+recipe ID, then read the full recipe, including its use/avoid guidance, timing,
+reduced-motion behavior, dependencies, and source links. Adapt only the needed
+behavior to the project's stack, tokens, and interaction system; preserve
+semantics, keyboard and touch use, and interrupted or repeated flows. Keep
+applicable license notices, add no dependency without a concrete need, and
+record the recipe ID and source link with the change. A palette query is a
+preview choice, not a required theme. Verify the integrated behavior with the
+applicable accessibility/axe checks and, when in scope, break-ui; report only
+checks actually completed.
+
 ## Review and install in the project
 
 Run setup only from the intended app repository root when installation is within
