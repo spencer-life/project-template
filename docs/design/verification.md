@@ -1,9 +1,25 @@
-# Verify the experience and website integrations
+# Verify the experience and platform integrations
 
-Use this reference for browser review, accessibility, performance, or applicable
-website integrations. Choose checks for the affected surface and risk; follow
+Use this reference for visual/behavioral review, accessibility, performance, or
+applicable platform integrations. Choose checks for the affected surface and risk; follow
 [the design workflow](workflow.md) for context and [resource routing](resources.md)
 for supporting guidance.
+
+## Match the actual platform
+
+Record whether the target is a website/PWA, a web prototype of an iPhone app,
+React Native/Expo, or a native app. An iPhone-shaped browser frame does not prove
+native behavior. Use the actual browser for web UI and the available simulator,
+emulator, or device tooling for native UI. Label those evidence types separately;
+browser emulation is not a device test, and simulator evidence is not a physical
+device test. Use the selected skill's native references when provided.
+
+For phone interfaces, check safe areas, scrolling and fixed controls, reachable
+actions, suitable hit areas, text scaling, keyboard appearance/dismissal, focus,
+and repeated or interrupted gestures in the applicable runtime. Prefer platform
+text and accessibility behavior over copying web pixel values into native code.
+Record any untested device, assistive-technology, or host behavior explicitly.
+Website-only tools below are conditional; they do not apply to a Swift screen.
 
 ## Choose available browser capabilities
 
@@ -25,13 +41,40 @@ assistive-technology interactions too. See [Playwright accessibility testing](ht
 
 ## Evidence before completion
 
-Review the representative flow and affected states against the intended design:
+Use the [early representative checkpoint](workflow.md#choose-the-smallest-useful-design-surface)
+before propagating substantial changes. Capture matched normal and ordinary
+expanded states at the intended size and inspect the whole composition. Then
+exercise the primary task. Source review or a passing build alone cannot close
+that checkpoint. If rendering is blocked, continue useful permitted work but
+identify the unverified decision rather than declaring the visual direction proven.
+
+Before completion, review the affected flow and states against the intended design:
 real controls and completion, loading/empty/error/success states, relevant widths,
 keyboard navigation and focus, semantics, contrast, reduced motion, console errors,
 and failed requests. Include an explicit accessibility review. Record motion when
 timing matters; measure performance when the change introduces a plausible risk.
-Fix observed issues and recheck affected behavior rather than repeating every
-unchanged audit. Report exactly what ran, its target, findings, and limitations.
+For an audit-only request, report findings and stop within the selected diagnostic
+contract. When implementation is authorized, fix the material in-scope findings
+in a separate correction phase and confirm the states that exposed them. Batch
+related fixes; do not repeat every unchanged audit or restart a full review for
+each skill. Respect the invoked skill's bounded review contract. Broaden a check
+only for a concrete remaining risk or a required gate.
+
+Keep a compact evidence record in the current issue/PR or existing work item:
+
+| Field | Required detail |
+| --- | --- |
+| Target | Actual artifact URL/path and revision or current working-tree state |
+| Capture | Screen/route, normal or expanded state, content, theme, viewport or device/runtime |
+| Observation | What was rendered or exercised; link the screenshot, recording, trace, or check output |
+| Finding | User consequence, likely cause, affected component family, proposed correction, and priority |
+| Closure | Applied fix and matching confirmation, or a concrete unresolved limitation |
+
+Separate observed defects from hypotheses and preferences. A screenshot can
+support layout findings; it cannot prove animation timing or real task completion.
+Mark inaccessible screens/states as unreviewed, and distinguish a scoped spot
+check from completion of a full named skill command. Preserve useful evidence
+and decisions through the [handoff](workflow.md#preserve-a-resumable-handoff).
 
 For shadcn projects, load the matching skill and inspect the available
 [CLI help](https://ui.shadcn.com/docs/cli) early. Use the established project runner
@@ -117,7 +160,9 @@ service; add adapters or evaluation frameworks only for an actual product need.
 
 Prerequisites: an already selected/available Agent Browser installation with its
 reviewed skill, a running authorized app URL, suitable synthetic test data, and
-its required browser assets. Inspect `agent-browser --help` first; if it is absent
+its required browser assets. The vendored discovery stub requires loading
+`agent-browser skills get core` (or `core --full`) before browser commands.
+Inspect `agent-browser --help`; if it is absent
 or this version lacks a command, use the available native browser/connector schema
 or the incumbent Playwright test task rather than installing another test owner.
 For the supported CLI operations:

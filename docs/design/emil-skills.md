@@ -16,22 +16,46 @@ do not silently skip either source. Follow [resource routing](resources.md).
 ## Select one job
 
 Use the current upstream names, not older aliases. Read the selected `SKILL.md`
-and only its needed references before use; the following is a shortlist, not an
-instruction to install all of them.
+and only its needed references before use. The following catalogue routes jobs;
+it is not an instruction to install or invoke all of them. Give each selector a
+concrete target and requested outcome; several bare invocations only announce
+readiness.
 
 | Native Codex selector | Task and boundary |
 | --- | --- |
 | `$emil-design-eng` | Focused interface craft/polish; give a concrete task rather than a bare invocation. |
 | `$prototype` | Explore a few genuinely different UI variants when direction is unsettled; keep exploration isolated and promote only the selected variant. |
-| `$animate` | Implement a requested animation; preserve existing libraries, tokens and reduced-motion behavior. |
+| `$animate` | Plan/implement a particular web animation after deciding whether motion is useful; preserve libraries, tokens and reduced motion. |
+| `$animate-expo` | React Native/Expo animation and gesture implementation; use the actual native dependencies and thread model. |
 | `$mobile-native` | Address web-on-phone interaction polish when the actual mobile surface needs it. |
+| `$apple-design` | Apple's physical interaction principles translated for the web; useful for gestures/sheets, not proof of native implementation. |
 | `$find-animation-opportunities` | Read-only search for useful motion and deliberate stillness; proposes, never implements. |
 | `$review-animations` | Review motion changes; project-local automatic invocation is enabled, but findings do not authorize unsolicited fixes. |
-| `$improve-animations` | Audit and write plans; does not change app source in audit mode. Execution is a separate explicitly requested mode. |
+| `$improve-animations quick <target>`, `$improve-animations deep <target>`, or a category such as `$improve-animations performance <target>` | Audit application source; may write plans, but no app edits, installs, builds, formatters, or commits in audit mode. |
+| `$improve-animations plan <description>` or `$improve-animations reconcile` | Create or reconcile plans against current source; plan files may change. |
+| `$improve-animations execute <plan>` | Explicit execution mode: isolated worktree executor, then motion diff review. Requires applicable task authority and supported executor/Git capabilities. |
 | `$break-ui` | Requested adversarial fixture testing: dev-only data/toggle or prototype route, synthetic data, report and stop before fixes unless requested. Never ship the test toggle. |
+| `$animation-performance` | Diagnose web frame-budget causes and report evidence; apply corrections when authorized. Measure rather than infer smoothness from a fast laptop. |
+| `$animation-vocabulary` | Identify the exact motion term from an informal description; a lookup, not an implementation phase. |
+| `$ask-sonner` | Sonner-specific toast behavior and API guidance when the app already uses or deliberately selects it. |
+| `$write-swift` | Swift language/concurrency/implementation guidance for a real Swift target; not a generic visual audit. |
+| `$pick-ui-library` | Resolve a genuinely open library choice; do not reopen the required new-compatible-React Fluid choice or migrate an established system. |
 
-Native/mobile/library/prototype skills are conditional on the actual app and
-request; inspect upstream rather than installing its entire catalogue.
+For web/PWA motion, use `$animate`; add `$mobile-native` for actual web-on-phone
+issues. For React Native/Expo, use `$animate-expo`. For Swift, use `$write-swift`
+for engineering and the project's native platform guidance for UI/motion; apply
+fitting Emil purpose/restraint/review principles without importing web libraries
+or CSS recipes. `$apple-design` is a web translation, not a Swift implementation
+skill. Label browser, simulator, and device evidence separately in
+[verification](verification.md#match-the-actual-platform).
+
+Do not confuse `$animate` with `$impeccable animate <target>`. They are distinct
+owners and contracts. In Fluid, preserve its interaction system while applying
+the relevant Emil guidance. Merge duplicate findings before any corrections.
+Audit-only requests stop at their report; authorized implementation continues in
+a separate correction phase. If the user prohibits all file writes, a skill that
+creates plans or fixtures needs a scoped observational alternative, accurately
+labelled rather than reported as a completed full command.
 
 ## Reusable motion examples
 
@@ -65,7 +89,7 @@ do not add Node to the neutral template or run these commands each session.
 ```sh
 set -eu
 emil_source_dir="$(mktemp -d)"
-emil_ref=e8a175de22ae1e49370fc144c1f3bb9aeedf988d
+emil_ref=2d228630ba1446365f614a108cb8252f1feda202
 git clone https://github.com/emilkowalski/skills.git "$emil_source_dir/source"
 git -C "$emil_source_dir/source" checkout --detach "$emil_ref"
 test "$(git -C "$emil_source_dir/source" rev-parse HEAD)" = "$emil_ref"
@@ -139,8 +163,11 @@ an application or executing skill commands. Generated projects track the selecte
 skill files and metadata so cloud clones receive the same guidance.
 [Codex metadata reference](https://learn.chatgpt.com/docs/build-skills#optional-metadata).
 
-Source review: [Emil skills at e8a175d](https://github.com/emilkowalski/skills/tree/e8a175de22ae1e49370fc144c1f3bb9aeedf988d),
-2026-10-10; [skills CLI 1.7.0](https://github.com/vercel-labs/skills/tree/7407f3893ad4dceab546ac002c3ef806e4000c73).
+Source review: [Emil skills at 2d22863](https://github.com/emilkowalski/skills/tree/2d228630ba1446365f614a108cb8252f1feda202),
+2026-10-13. The [diff from the prior e8a175d review](https://github.com/emilkowalski/skills/compare/e8a175de22ae1e49370fc144c1f3bb9aeedf988d...2d228630ba1446365f614a108cb8252f1feda202)
+adds the performance skill and its README entry; it does not change the selected
+`animate`/`review-animations` installation example. Installer reference:
+[skills CLI 1.7.0](https://github.com/vercel-labs/skills/tree/7407f3893ad4dceab546ac002c3ef806e4000c73).
 Paths, flags and overwrite behavior were inspected in source; installers and native
 host discovery were not executed as part of this template documentation change.
 

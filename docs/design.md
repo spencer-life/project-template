@@ -5,6 +5,13 @@ established design unless a redesign is requested. For new UI without a chosen
 font, start with **Inter**; it is an intentional preference, not a defect to
 replace for novelty. Project-specific typography and explicit user choices win.
 
+Follow the [design workflow](design/workflow.md) for every UI task. Review the
+requested screen/flow inventory first, prove a representative normal and ordinary
+expanded state before propagating substantial changes, then verify the affected
+scope. Small refinements use the short path. An audit-only request produces
+findings; a request to implement improvements continues through scoped fixes and
+confirmation without a new routine approval round.
+
 Use distinct guidance for distinct decisions: Impeccable for visual/UX judgment,
 Fluid Functionalism for the adopted interaction system, Modern Web Guidance for
 browser implementation, and React Best Practices for React performance. Load
