@@ -51,58 +51,65 @@ and token checks, not the rendered application. Avoid competing token definition
 
 ## Choose the smallest useful design surface
 
-Use a runnable representative screen when interaction, layout responsiveness,
-or actual component behavior is the question. Use Figma or MagicPath when editable
-visual exploration or a requested design artifact is the goal and the tools have
-working access. A screenshot or generated reference can guide direction but is
-not an editable interface or tested implementation. Do not require a round trip
-through every design tool before writing code.
+Start by inspecting the requested scope. For an all-screen review, inventory and
+review every reachable screen before edits: purpose, primary action, shared
+components, ordinary states, and observed problems. Mark inaccessible screens as
+unreviewed. Do not infer the whole app from one polished screenshot. A narrow
+component fix needs only its relevant uses and states.
 
-Start with realistic content and the important states. Resolve the direction on
-one screen or flow before expanding across the application. Small refinements
-can use existing context and go straight to a scoped edit and verification.
-Preserve earlier variants unless their removal is requested. Record useful
-references and decisions so the next session does not restart exploration.
+For new UI or substantial redesign, reuse verified product goals, key flows,
+constraints, and a small semantic-token foundation. Resolve missing decisions
+before multiplying layouts. Classify each surface by its user's purpose: operate
+a tool, read information, make a purchase/decision, or experience the work.
+A product can contain several surface purposes; its dashboard and marketing page
+need not use the same composition. Record the selected direction in the existing
+design truth, without requiring a new document format for an established project.
 
-When a new UI or substantial redesign has an unsettled direction, explicitly
-invoke `$prototype` when that skill is available to compare a few meaningfully
-different versions of one representative piece or screen. Keep exploration
-isolated, then select and refine the strongest direction before integrating it.
-For motion, use `$animate` for details such as easing and timing while preserving
-project tokens and Fluid behavior. Before shipping, check performance,
-accessibility, mobile/responsive behavior, and reduced motion with the project's
-actual checks and the [verification guide](verification.md). The reviewed
-[Emil catalogue](https://github.com/emilkowalski/skills/tree/e8a175de22ae1e49370fc144c1f3bb9aeedf988d)
-includes `prototype`, `animate`, and `mobile-native`, but no `prep-for-prod`;
-production readiness is a project verification step, not an invented skill
-command. Small refinements can skip exploration and go straight to a scoped edit
-and affected checks.
+Choose the medium that answers the question. Use a runnable representative screen
+for layout, responsiveness, and behavior; use Figma or MagicPath for requested
+editable design or useful visual exploration with working access. A screenshot
+or generated reference can guide direction but is not tested implementation.
+Wireframes and high-fidelity mockups are conditional tools, not mandatory stages.
 
-For new UI or a substantial redesign, establish the product goals, users,
-constraints, key flows, and a small semantic-token foundation before expanding
-the design. These outcomes are required; reuse verified existing answers instead
-of repeating research. Resolve one representative screen or flow first. When
-implementation is in scope, validate it with real content, important states,
-responsive behavior, accessibility, and relevant motion checks before expanding.
+When direction is unsettled, `$prototype <concrete target and comparison>` can
+explore a few meaningfully different versions in isolation. Select and refine
+one before integrating it; preserve earlier variants unless removal is requested.
+Do not invoke a planning skill merely to repeat settled context or introduce an
+unnecessary confirmation gate. The reviewed Emil catalogue has no `prep-for-prod`;
+production readiness is the project's verification work, not an invented selector.
 
-Wireframes and separate high-fidelity mockups are conditional tools: use them
-when they resolve uncertainty or improve review, not as mandatory deliverables.
-If an outcome is inapplicable or blocked, record the concrete scope reason or
-missing evidence rather than silently skipping it. Revise the foundation from
-what the representative screen proves and promote only recurring validated
-patterns to shared components. For motion work, always apply the relevant
-[Emil guidance](emil-skills.md) and preserve adopted Fluid behavior.
-Stop at the agreed scope. Small refinements use existing context and a scoped
-edit with affected validation, without repeating the full setup sequence.
+Before propagating a substantial pattern, complete one early checkpoint:
 
-ChatGPT can clarify goals and trade-offs; Codex can inspect and implement in the
-existing stack; MagicPath and Impeccable can support scoped exploration and
-critique; Figma can support editable design when useful and available. These
-are options, not prerequisites. This sequence is informed by a user-provided
-screenshot of Lisa Demchenko's design process; its exact post permalink was not
-provided. [Lisa's portfolio](https://www.demchenko.design/). For the same
-task-specific approach to instructions, see OpenAI's
-[guidance on lean, progressively disclosed instructions](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra).
+1. Render a representative screen or short primary flow with realistic content
+   at the intended size. Capture both its normal state and an ordinary expanded
+   state: an open row, populated editor, keyboard, sheet, or other likely condition.
+   Compare the same theme, data, and viewport/device conditions; include relevant
+   small and large targets without manufacturing states the interface does not have.
+2. Judge the whole composition: task order, primary action, grouping, typography,
+   density, spacing, navigation, and use of the screen. Then inspect controls,
+   icons, feedback, and transitions. A technically valid component can still make
+   the complete screen confusing or visually weak.
+3. Exercise the main task and inspect ordinary content collisions, scrolling,
+   focus/touch behavior, and applicable accessibility or motion. A sheet that
+   looks good closed has not proved its expanded layout.
+4. Resolve material in-scope failures and confirm the affected states before
+   applying the pattern to the remaining requested screens. Revise the token or
+   component foundation only where the evidence supports it. If evidence is
+   unavailable, name the gap; do not report the checkpoint as passed.
+
+This checkpoint reviews the composition before repetition makes a mistake
+expensive. Promote recurring validated patterns to shared components, expand
+through the requested screen/state inventory, then perform one focused final
+review of the affected scope. Use [verification](verification.md) for evidence
+and bounded correction; do not run every skill's full audit at each checkpoint.
+Small refinements reuse existing context, make the scoped edit, and verify its
+actual affected states without repeating setup or exploration.
+
+ChatGPT, Codex, MagicPath, and Figma are available roles and surfaces when useful,
+not a fixed handoff chain. This task-specific sequence was informed by a
+user-provided screenshot of Lisa Demchenko's design process; its exact post
+permalink was not provided. [Lisa's portfolio](https://www.demchenko.design/).
+See also OpenAI's [guidance on lean, progressively disclosed instructions](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra).
 
 When using Figma, reuse the existing file/library and conventions. Use native
 frames, components, variants, variables, and meaningful responsive/interaction
@@ -140,29 +147,50 @@ Correctness and accessibility issues still need evidence-based resolution.
 
 ## Choose the relevant Impeccable work
 
-These are agent requests using a supported Codex skill selector, not shell
-commands. Use the actual exposed selector if the provider is namespaced.
+These are agent requests using a supported Codex selector, not shell commands.
+Resolve the actual exposed selector and loaded provider first; a namespaced
+provider can differ. Supply a concrete target and outcome. `$impeccable` alone
+opens that version's routing/menu behavior and does not request implementation.
 
-| Request | When it fits |
+| Request | Output and boundary |
 | --- | --- |
-| `$impeccable init` | Capture missing or materially changed product context |
-| `$impeccable shape` or new-work playbook | Establish a new surface or redesign direction |
-| `$impeccable document` | Capture the design system already present in code |
-| `$impeccable extract` | Consolidate proven reusable tokens/components when needed |
-| `$impeccable live` / supported variant commands | Iterate alternatives with verified runtime/browser support |
-| `$impeccable critique` / `$impeccable audit` | Visual/UX review or technical quality review |
-| Targeted refinement, then `$impeccable polish` | Resolve actual findings and finish within scope |
-| `$impeccable doctor` | Requested setup/drift diagnosis with its documented repair boundaries |
+| `$impeccable init` | Capture missing or materially changed product context; reuse confirmed answers. |
+| `$impeccable shape <target>` | Discover and present a UX/UI brief; its planning contract confirms and stops, without app code. Use only when that planning output is needed. |
+| `$impeccable <concrete new-surface or redesign request>` | Follow the loaded provider's new-work playbook to establish and implement direction when authorized. `shape` is not a synonym for this. |
+| `$impeccable document` | Document the design system already present; does not establish missing product truth. |
+| `$impeccable extract <target>` | Consolidate proven reusable tokens/components; use after patterns are demonstrated. |
+| `$impeccable critique <target>` | Diagnose visual/UX problems and report; do not turn the diagnostic into silent app edits. |
+| `$impeccable audit <target>` | Diagnose technical quality such as accessibility and responsive behavior; use native references on native platforms. |
+| `$impeccable layout <target>`, `$impeccable typeset <target>`, `$impeccable clarify <target>`, `$impeccable adapt <target>`, or `$impeccable harden <target>` | Implement the matching layout, typography, copy, platform, or state/edge-case findings already in scope. |
+| `$impeccable polish <target>` | Finish a coherent direction and close relevant findings; does not substitute for product or composition decisions. |
+| `$impeccable live` | Supported browser variant workflow only after actual runtime/overlay capability is verified. |
+| `$impeccable doctor` | Requested setup/drift diagnosis and its documented repair boundaries. |
 
-These are alternatives for a task, not a checklist to execute in full. For Fluid
-motion, use its measured review; for composition, hierarchy, content, and broader
-UX use Impeccable. Combine duplicate findings and recheck changed behavior. Add
-independent technical or visual review when it provides different evidence.
-[Current playbooks](https://github.com/pbakaus/impeccable), [browser verification](verification.md).
+These are alternatives, not a checklist. Inspect the loaded command reference
+before use: planning, review, documentation, and application edits have different
+contracts. Diagnostics may write reports or plans; do not label them universally
+file-read-only. If the user prohibits all writes, use a scoped observational
+review where necessary and label it accurately instead of claiming the full
+named command ran.
 
-Impeccable Live needs its documented runtime/browser support; a runnable page
-alone does not establish an active overlay. Ordinary browser inspection is the
-fallback. Report exactly which checks ran and what remains unverified.
+When the user asked for improvements to be implemented, finish the diagnostic
+phase, merge duplicate findings, and continue into a separate correction phase
+under that existing authority. Do not ask again for ordinary authorized fixes.
+An audit-only task stops at findings. Explicit approval, trust, external action,
+and merge requirements still apply where the task and host require them.
+
+For motion, use the [platform-specific Emil route](emil-skills.md#select-one-job)
+and preserve adopted Fluid behavior. `$animate` is Emil's skill selector;
+`$impeccable animate <target>` is a different command. Assign one implementation
+owner rather than running both to retime the same control. Fluid measures its
+interaction system; Impeccable judges broader composition and UX. Add independent
+review only for distinct evidence and consolidate findings before editing.
+
+Impeccable Live needs its documented web runtime and browser support; a runnable
+page does not establish an active overlay. The HTML detector and Live do not
+verify native app code. Ordinary browser inspection or the applicable native
+runtime is the fallback. Report which checks ran and what remains unverified.
+[Current playbooks](https://github.com/pbakaus/impeccable), [platform verification](verification.md).
 
 ## Enable applicable automatic checks
 
@@ -185,9 +213,30 @@ exceptions, and retain required quality checks. Do not suppress accessibility
 or broad categories merely to produce a clean report. Add browser CI only for
 meaningful repeatable coverage, not every optional design tool.
 
+## Preserve a resumable handoff
+
+Keep durable product/design choices in the established records and working
+progress in the [current issue or tracked work item](../issues.md). Before a
+handoff, context compaction, or completion, record the smallest useful summary:
+
+- Requested outcome and scope; confirmed decisions, constraints, and exclusions.
+- Current branch/artifact, work item, and revision; screens/components completed.
+- Chosen skills/providers and modes, exact source/version when reviewed, and
+  which capabilities were observed versus unavailable.
+- Material findings, fixes, evidence links, unresolved decisions, and next action.
+
+Do not copy an entire transcript or cache facts the next agent can inspect live.
+The next session reads `AGENTS.md`, follows the matching ordered reads in
+`docs/agent-map.json`, checks current source and evidence, and resumes the open
+work. It should not repeat settled exploration or treat old captures as current.
+Use the user's current delegation preferences and available models; assign
+reviewers distinct questions and exact targets instead of conflicting redesigns.
+Repository delivery follows [the Git workflow](../git-workflow.md), including
+current-head review and its specific merge-approval requirement.
+
 ## Workflow overview
 
-![Read context, explore only when needed, implement one representative flow with task-specific guidance, verify the experience, and preserve the decisions.](flowchart.svg)
+![Inspect the requested scope, select task-specific guidance, prove normal and expanded representative states, roll out validated patterns, then confirm and preserve decisions.](flowchart.svg)
 
 [Open the accessible HTML view](flowchart.html). The SVG is the single editable
 diagram source; the HTML view does not maintain a second copy.

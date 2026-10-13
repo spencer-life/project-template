@@ -88,15 +88,18 @@
     },
     {
       "id": "ui",
-      "trigger": "Design or implement UI, components, accessibility, or visual polish",
+      "trigger": "Design, implement, review, or repair UI, components, accessibility, or visual polish",
       "scope": "design",
       "reads": [
         {
           "doc": "docs/design.md"
         },
         {
+          "doc": "docs/design/workflow.md"
+        },
+        {
           "doc": "docs/design/verification.md",
-          "when": "Web-facing UI work where useful feedback annotations or structured agent actions should be evaluated"
+          "when": "Implementing UI, reviewing existing or changed UI appearance/behavior on any platform, or evaluating web host integrations"
         },
         {
           "doc": "docs/design/setup.md",

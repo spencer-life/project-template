@@ -43,8 +43,12 @@ in a monorepo, target the relevant app, not automatically the repository root.
 The script reads the stack without writing an audit file. If execution is
 unavailable, use its documented manual checks and disclose that limitation.
 
-The reviewed registry expects React 19, Tailwind CSS 4, `framer-motion`, and
-working shadcn aliases/configuration. It is not restricted to Next.js. On an
+The current [skill source reviewed at 0a0377e](https://github.com/mickadesign/fluid-functionalism/blob/0a0377eaaf4ab248773642ea0f299acc3f7958d7/skills/fluid-functionalism/SKILL.md)
+expects React 19, Tailwind CSS 4, `motion` (imports from `motion/react`), and
+working shadcn aliases/configuration. The earlier `bf9ece4` source used
+`framer-motion`; inspect the actual installed source and dependency graph before
+choosing a package or provider. This is not an instruction to migrate existing
+apps or update all copied components. Fluid is not restricted to Next.js. On an
 incompatible stack, preserve existing components and apply fitting principles;
 do not silently upgrade frameworks or install half a dependency tree. Follow
 [stack authority and dependency ownership](../stacks.md) for material changes.
@@ -126,12 +130,16 @@ Wrap the app's relevant client tree in the existing motion provider or add the
 upstream reduced-motion configuration when missing:
 
 ```tsx
-import { MotionConfig } from "framer-motion";
+import { MotionConfig } from "motion/react";
 
 <MotionConfig reducedMotion="user">{/* existing providers and app */}</MotionConfig>
 ```
 
-Avoid duplicate `motion`/`framer-motion` installations. Test reduced motion,
+The example matches the reviewed current registry. Reuse the provider import
+that matches the actual adopted component source; two underlying Framer Motion
+copies can split provider context. Avoid duplicate packages/providers and inspect
+the resolved dependency graph instead of assuming similarly named imports share
+one instance. Test reduced motion,
 keyboard focus, touch operation, and meaningful state feedback. Fluid's compact
 control sizes are a density system, not a universal touch-target requirement;
 preserve suitable hit areas and do not label accessible larger controls defects.
@@ -145,8 +153,14 @@ it. Do not let a second craft skill independently retime the same components.
 Fluid supplies Lucide defaults. For a project following the [Hugeicons-only UI
 icon policy](resources.md#ui-icons), map every icon slot used by selected Fluid
 components to Hugeicons through the documented `IconProvider`/named-slot API.
-Do not leave slots omitted, because they fall back to Lucide, or use Lucide UI
-icons elsewhere. If a selected component needs a symbol with no suitable
+Do not leave used slots omitted, because they fall back to Lucide, or use Lucide UI
+icons elsewhere. The [reviewed Hugeicons adapter](https://github.com/mickadesign/fluid-functionalism/blob/0a0377eaaf4ab248773642ea0f299acc3f7958d7/registry/default/lib/icons-hugeicons.tsx)
+still maps `play` and `pause` to Lucide; installing `@fluid/icons-hugeicons` alone
+does not satisfy this project's rule. Inspect `IconProvider` or `FluidProvider`
+and every slot actually rendered by the selected components; supply suitable
+Hugeicons overrides or clear text for those used slots. If a component needs no
+play/pause control, do not add one just to fill a map. If a selected component
+needs a symbol with no suitable
 Hugeicons asset, choose a semantically accurate Hugeicons alternative, use clear
 text when appropriate, or ask; never substitute a misleading symbol. Verify actual
 imports and rendered output; a playground choice or shadcn setting is not proof.
@@ -159,7 +173,8 @@ only official free or appropriately licensed Hugeicons assets.
 
 For an interaction audit, read `references/stack-audit.md` and use the bundled
 `scripts/audit.mjs` against the safe development/preview route being changed.
-The current script accepts a URL and `--widths 1280,390`. Unlike the stack reader,
+The reviewed script accepts a URL and `--widths 1280,390`; optional
+`--json <path>` writes measurements. Unlike the stack reader,
 it requires `playwright-core` resolvable from the script plus a working Chromium.
 Reuse compatible browser assets; `CHROME_PATH` is supported. If necessary, prepare
 reviewed audit-tool dependencies separately from production runtime dependencies.
@@ -182,5 +197,10 @@ changes, review diffs against local customizations, update deliberately, and run
 affected checks. Dependency bots do not automatically maintain those source files.
 
 Source review: [Fluid skill and references at bf9ece4](https://github.com/mickadesign/fluid-functionalism/tree/bf9ece46728035afef54feef6ac67e1f413cc0b0/skills/fluid-functionalism),
-reviewed 2026-10-07. Recheck changed installers, registry output, and installed
-source; this reviewed reference does not pin the live registry endpoint.
+reviewed 2026-10-07. On 2026-10-13, additionally inspected the
+[current skill](https://github.com/mickadesign/fluid-functionalism/blob/0a0377eaaf4ab248773642ea0f299acc3f7958d7/skills/fluid-functionalism/SKILL.md),
+[stack/audit guidance](https://github.com/mickadesign/fluid-functionalism/blob/0a0377eaaf4ab248773642ea0f299acc3f7958d7/skills/fluid-functionalism/references/stack-audit.md),
+audit prerequisites, and provider/icon source for the compatibility notes above.
+This targeted review does not approve every changed registry component. Recheck
+installers, selected/transitive registry output, and installed source before any
+update; these references do not pin the live registry endpoint.

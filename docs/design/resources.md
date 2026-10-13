@@ -27,10 +27,16 @@ scope. See the official [Hugeicons library](https://hugeicons.com/icons) and
 
 | Resource | Trigger and responsibility |
 | --- | --- |
-| [Impeccable](https://impeccable.style/docs/) | Visual/UX direction, layout, hierarchy, content, critique, and focused finishing. Preserve deliberate project decisions and use one enabled provider. |
-| [Fluid Functionalism](https://github.com/mickadesign/fluid-functionalism) | Adopted React interaction system, registry composition, custom motion beside its components, and measured interaction review. Follow the [Fluid recipe](fluid.md). |
-| [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) | Search/retrieve relevant browser-native implementation guidance before applicable web-feature work. Respect the actual browser targets and component architecture. |
-| [Vercel React Best Practices](https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices) | React rendering, data flow, and performance. Server/Next.js rules apply only where that architecture exists. |
+| [Impeccable](https://impeccable.style/docs/) — `$impeccable <request>` | Visual/UX direction, layout, hierarchy, content, critique, and focused finishing. Preserve deliberate project decisions and use one enabled provider. See [command contracts](workflow.md#choose-the-relevant-impeccable-work). |
+| [Fluid Functionalism](https://github.com/mickadesign/fluid-functionalism) — `$fluid-functionalism` | Required for new compatible React UI without an established system, and for adopted Fluid work. Owns registry composition, custom motion and measured interaction review. Follow the [Fluid recipe](fluid.md). |
+| [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) — `$modern-web-guidance` | Search, then retrieve the selected browser-native pattern before applicable web-feature work. Use the loaded skill's version flag and respect browser targets/fallbacks. See [setup](setup.md). |
+| [Vercel React Best Practices](https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices) — `$vercel-react-best-practices` | React rendering, data flow, and performance. Read applicable rules; server/Next.js rules apply only where that architecture exists. |
+
+Selectors above and below are Codex agent requests, not executables. Verify the
+actual exposed provider and invocation metadata; a documented name is not proof
+of native activation. Reuse a selected installed skill or read its full source
+and needed references as the [authorized manual fallback](../skills.md).
+Shell tools have separate prerequisites, commands, and write boundaries.
 
 Overlap does not require duplicate full reviews. Use one owner for each decision:
 Fluid governs adopted interaction tokens/behavior; Impeccable critiques the
@@ -49,21 +55,29 @@ the actual tradeoff rather than averaging incompatible rules.
 
 | Resource | Use only when it fills this need |
 | --- | --- |
-| [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Optional exploration of unresolved style, palette, typography, or product patterns. Follow [upstream setup and exploration](ui-ux-pro-max.md); preserve explicit-only settings. |
-| Figma / MagicPath | Requested editable design, useful variants, or existing design context with working access. They are not implementation gates. Follow [workflow](workflow.md). |
-| [Vercel Composition Patterns](https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns) | Reusable React APIs, compound components, and provider boundaries; not a reason to abstract a one-off screen. |
-| [Building Components](https://github.com/vercel/components.build) | Deliberate reusable primitives, component libraries, or design-system distribution, not every application button. |
-| [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) | On-demand lightweight checklist or a specific gap; not an additional full audit when the same evidence is already covered. |
-| [Next.js skills](https://github.com/vercel/next.js/tree/canary/skills) | Next.js only, matched to installed version; canary does not establish production compatibility. |
-| Vercel hosting/optimization guidance | Projects actually using Vercel and a relevant hosting issue; separate from general UI design. |
-| [Tinte](https://github.com/Railly/tinte) | Optional semantic theme/token reference; preserve the existing brand. |
-| [UI Taste](https://github.com/uizze/uizze) | Optional second opinion, not a competing default design system. |
-| [Diagram Design](https://github.com/cathrynlavery/diagram-design) | Useful diagrams with readable prose and editable source, not mandatory artifacts. |
+| [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) — `$ui-ux-pro-max` | Optional unresolved style/palette/type/product exploration. Follow [setup and search](ui-ux-pro-max.md); preserve explicit-only settings. Search reports candidates; persistence writes design records. |
+| Figma / MagicPath | Requested editable design, useful variants, or existing context with working access. Load the actual installed integration skill and inspect its tool schemas/target revision. They are not implementation gates. Follow [workflow](workflow.md). |
+| [Vercel Composition Patterns](https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns) — `$vercel-composition-patterns` | Reusable React APIs, compound components, and provider boundaries; not a reason to abstract a one-off screen. Match React-version-specific rules. |
+| [Building Components](https://github.com/vercel/components.build) — `$building-components` | Deliberate reusable primitives, component libraries, accessibility/API design, and distribution. Read applicable references; the skill does not authorize package publication. |
+| [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) — `$web-design-guidelines <target>` | Vercel's skill fetches current guidelines and reports source findings. Use for a specific gap, not another full audit of the same evidence. The selector is not `$web-interface-guidelines`. |
+| [Next.js skills](https://github.com/vercel/next.js/tree/canary/skills) | Next.js only. Read the selected installed-version-compatible `SKILL.md` and its metadata; no universal `$nextjs` selector is implied. Canary discovery does not establish compatibility. |
+| Vercel hosting/optimization guidance | Relevant hosting work on Vercel. Use the exposed documentation/plugin tools; discovery is separate from deployment authority. |
+| [Tinte](https://github.com/Railly/tinte) — `$tinte` | Optional semantic theme/token reference. Theme reads, app-theme installation, screenshot upload, and plugin generation are different operations; select only the needed one and preserve the existing brand/tokens. |
+| [UI Taste / Uizze](https://github.com/uizze/uizze) — `$anti-ui-slop` | Current linked router for an optional second opinion. Audit/build/polish have different contracts; do not infer a `$ui-taste` selector or install sibling skills automatically. Preserve the chosen direction. |
+| [Diagram Design](https://github.com/cathrynlavery/diagram-design) — `$diagram-design` | Useful editable HTML/SVG diagrams. Load its export reference before an export; do not invent a generated file or make diagrams mandatory. |
 | [DESIGN.md](https://github.com/google-labs-code/design.md) / `PRODUCT.md` | Durable visual decisions and verified product context; retain established conventions and verify schema support. |
 
 Do not uninstall or change invocation policy for existing skills just because
 this route does not select them for a task. A smaller active set does not require
 rewriting the user's global configuration.
+
+Selector/source review on 2026-10-13: [Vercel skills](https://github.com/vercel-labs/agent-skills/tree/063bee94c3f4df8453406c830b0a7df0f2860278/skills),
+[Building Components](https://github.com/vercel/components.build/blob/ba727450437385af662810329fa19896215f76d5/skills/building-components/SKILL.md),
+[Tinte](https://github.com/Railly/tinte/blob/7905be3e62819faa4db312d2cbcd0e2991326d0a/skills/tinte/SKILL.md),
+[Uizze](https://github.com/uizze/uizze/blob/40b0ee439ba88aecb65d68bcb379da0e716b899e/skills/anti-ui-slop/SKILL.md),
+and [Diagram Design](https://github.com/cathrynlavery/diagram-design/blob/4335a99835f568bbc7eb45ff3a38abbf04eaab18/skills/diagram-design/SKILL.md).
+These references establish source names/contracts, not an installation or host
+capability. Recheck the selected version when using or updating it.
 
 ## Stack layers
 
@@ -90,7 +104,7 @@ documentation for the chosen framework and dependencies.
 
 | Resource | Route |
 | --- | --- |
-| [shadcn CLI](https://ui.shadcn.com/docs/cli) and skill/MCP | Inspect registry items and transitive changes before installing. A checklist suggests checks; actual project lint/type/test commands execute them. |
+| [shadcn CLI](https://ui.shadcn.com/docs/cli) and skill/MCP | Load matching host/manual guidance; inspect `info --json`, component docs and `view`, then supported dry-run/diff previews before changes. The [reviewed skill](https://github.com/shadcn-ui/ui/blob/main/skills/shadcn/SKILL.md) is named `shadcn` but sets `user-invocable: false`; do not promise a universally callable `$shadcn`. Registry/config/component installs write files and dependencies. A checklist does not run checks. |
 | [Emil's skills](emil-skills.md) | Required relevant guidance for every animation or motion task, including Fluid and native work. Enable project-local automatic invocation, preserve task authority, and reconcile guidance with adopted Fluid tokens rather than adding a competing system. |
 | [Animation Playground](https://animation-playground-murex.vercel.app/) | Reusable motion recipes to adapt alongside Emil's principles; inspect the full recipe, use/avoid guidance, reduced-motion behavior, dependencies, and sources first. See [motion examples](emil-skills.md#reusable-motion-examples). |
 | [Motion](https://motion.dev/docs) | Existing UI gesture, spring, layout, or exit-transition needs; see [performance](https://motion.dev/docs/performance) and [accessibility](https://motion.dev/docs/react-accessibility). Avoid duplicate packages/providers. |
@@ -99,7 +113,7 @@ documentation for the chosen framework and dependencies.
 | [JSON Render](https://json-render.dev/docs) | Schema/catalog-driven generated UI when the product requires it, not ordinary component work. |
 | [Agent Eval](https://github.com/vercel-labs/agent-eval) | Agent behavior/routing evaluation, not routine UI QA. |
 
-Outside an adopted motion system, use CSS for simple transitions, Web Animations
+For web UI outside an adopted motion system, use CSS for simple transitions, Web Animations
 API for small programmatic effects, Motion for UI gestures/layout, and GSAP for
 complex timelines or scroll/SVG when warranted. Prefer opacity/transforms when
 suitable, respect reduced motion, and measure the result. Library-specific rules
@@ -124,6 +138,10 @@ feedback must remain clear with reduced motion enabled.
 
 Use Find Skills for concrete gaps, Context7 for current APIs, and Exa for broader
 research when available. Prefer official docs/upstream source and publisher
-llms.txt indexes. [Verification](verification.md) owns browser selection, host
+llms.txt indexes. Use the actual discovery tool schemas: resolve a Context7
+library ID before querying its docs, and use Exa/search for unresolved research.
+Neither is a design-system owner. For substantive JS/TS dependency guidance,
+follow the existing [Intent route](../stacks.md); do not add a second instruction
+loader or hooks merely for UI work. [Verification](verification.md) owns browser selection, host
 limits, accessibility, and evidence. Fluid's [audit guidance](fluid.md#measure-without-inventing-findings)
 adds interaction measurements, not a replacement for those checks.

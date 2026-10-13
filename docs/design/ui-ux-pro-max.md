@@ -19,6 +19,15 @@ installer or skills CLI for supported project scope and complete resources.
 Follow [design setup](setup.md) and record what was actually installed. Do not
 copy only `SKILL.md` while omitting the scripts/data it references.
 
+Inspect the actual install footprint before running a new installer. The
+[source reviewed on 2026-10-13](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/7246805992a42b7bba37d4cac83b01416f0c6c44/cli/src/utils/template.ts)
+copies the main skill plus six sibling skills, even for one selected platform.
+Its CLI supports `uipro init --ai codex --dry-run`; use that only after verifying
+the selected distribution's help and executable. A request for this one optional
+skill does not imply a seven-skill install. Review selective project setup and
+complete resources through [skill discovery](../skills.md), or reuse an existing
+suitable provider instead of widening the install.
+
 The previously reviewed upstream **machine-wide** recipe remains available only
 when global setup is explicitly selected:
 
@@ -58,6 +67,17 @@ visual question. Compare a few relevant choices and recommend one based on the
 user's goals, not generic novelty. Use domain searches for focused questions and
 stack guidance only for the established implementation stack.
 
+For a verified project-local copy, its search entry point is:
+
+```sh
+python3 .agents/skills/ui-ux-pro-max/scripts/search.py "<focused question>" --design-system
+```
+
+Resolve the real installed path first. Use the loaded version's supported
+`--domain <domain>` or `--stack <actual-stack>` for narrower questions. Ordinary
+search returns candidates; `--persist` writes records and needs reconciliation
+with existing design truth. Do not rerun broad design-system search on every fix.
+
 Treat search results as candidates, not live evidence of an external site's
 current appearance. Verify fit and record selected decisions in existing project
 design records. If using upstream persistence, reconcile its output with
@@ -70,3 +90,9 @@ Installer reference previously reviewed on 2026-10-06: upstream
 [CLI documentation](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/477bcb28c9812b385cb51a4605ddf30d7b2266e2/cli/README.md),
 and [npm package](https://www.npmjs.com/package/ui-ux-pro-max-cli), version 2.15.0.
 Recheck upstream behavior when the installed version differs.
+
+The October 13 candidate's [source package metadata](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/7246805992a42b7bba37d4cac83b01416f0c6c44/cli/package.json)
+says `2.5.0`, while the prior review above records published `2.15.0`. The current
+published distribution was not verified in this review. Retain the historical
+record, resolve this source/distribution mismatch before an actual install, and
+record the version and output actually used; do not infer a downgrade or update.
