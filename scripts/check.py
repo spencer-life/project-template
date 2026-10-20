@@ -175,6 +175,13 @@ def check(root: Path) -> list[str]:
     errors.extend(validate(root))
 
     try:
+        from scripts.skill_packages import validate as validate_skills
+    except ModuleNotFoundError:
+        from skill_packages import validate as validate_skills
+
+    errors.extend(validate_skills(root))
+
+    try:
         result = subprocess.run(
             [
                 "git",

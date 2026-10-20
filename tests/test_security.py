@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import hashlib
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 from unittest.mock import call, patch
@@ -27,6 +29,18 @@ REGRESSIONS = [
     "tests",
     "-p",
     "secret_scope_regression.py",
+    "-v",
+]
+
+GITLEAKS_REGRESSION = [
+    sys.executable,
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "gitleaks_regression.py",
     "-v",
 ]
 
@@ -79,8 +93,48 @@ class SecurityRunnerTests(unittest.TestCase):
                     check=True,
                 ),
                 call(REGRESSIONS, cwd=self.root, check=True),
+                call(GITLEAKS_REGRESSION, cwd=self.root, check=True),
             ],
         )
+
+    def test_only_exact_upstream_algorithm_and_path_are_allowlisted(self) -> None:
+        source = Path(__file__).resolve().parents[1]
+        relative = (
+            ".agents/skills/modern-web-guidance/guides/security/"
+            "client-side-encryption.md"
+        )
+        config = tomllib.loads((source / ".gitleaks.toml").read_text())
+        self.assertEqual(set(config), {"extend", "allowlists"})
+        self.assertEqual(config["extend"], {"useDefault": True})
+        self.assertEqual(len(config["allowlists"]), 1)
+        allowlist = dict(config["allowlists"][0])
+        self.assertTrue(allowlist.pop("description"))
+        self.assertEqual(
+            allowlist,
+            {
+                "targetRules": ["generic-api-key"],
+                "condition": "AND",
+                "regexTarget": "secret",
+                "paths": [
+                    r"^\.agents/skills/modern-web-guidance/guides/security/"
+                    r"client-side-encryption\.md$"
+                ],
+                "regexes": ["^MLKEM768-X25519$"],
+            },
+        )
+        ignore = source / ".gitleaksignore"
+        entries = ignore.read_text().splitlines() if ignore.exists() else []
+        for line in (187, 201):
+            self.assertNotIn(
+                f"3b98584e8e441d25e3a3bfb38fd2147d13f3e585:"
+                f"{relative}:generic-api-key:{line}",
+                entries,
+            )
+        content = (source / relative).read_bytes()
+        digest = hashlib.sha1(f"blob {len(content)}\0".encode() + content).hexdigest()
+        self.assertEqual(digest, "3d359ae33fc1ff22fec9faf7156f1f882eab7721")
+        for line in (187, 201):
+            self.assertIn(b"'MLKEM768-X25519'", content.splitlines()[line - 1])
 
     def test_tool_failure_stops_and_propagates(self) -> None:
         failure = subprocess.CalledProcessError(9, ["zizmor"])
@@ -127,6 +181,31 @@ class SecurityRunnerTests(unittest.TestCase):
             [
                 call(FULL_SCAN, cwd=self.root, check=True),
                 call(REGRESSIONS, cwd=self.root, check=True),
+                call(GITLEAKS_REGRESSION, cwd=self.root, check=True),
+            ],
+        )
+
+    def test_exception_regression_failure_propagates(self) -> None:
+        failure = subprocess.CalledProcessError(1, GITLEAKS_REGRESSION)
+        with patch(
+            "scripts.security.subprocess.run", side_effect=[None, None, failure]
+        ):
+            with self.assertRaises(subprocess.CalledProcessError) as caught:
+                run_security(self.root, workflows=False, secrets=True)
+        self.assertIs(caught.exception, failure)
+
+    def test_pr_mode_delegates_scope_without_an_extra_full_history_scan(self) -> None:
+        with patch("scripts.security.scan_secrets") as scanner:
+            with patch("scripts.security.subprocess.run") as runner:
+                run_security(
+                    self.root, workflows=False, secrets=True, pull_request=True
+                )
+        scanner.assert_called_once_with(self.root, pull_request=True)
+        self.assertEqual(
+            runner.call_args_list,
+            [
+                call(REGRESSIONS, cwd=self.root, check=True),
+                call(GITLEAKS_REGRESSION, cwd=self.root, check=True),
             ],
         )
 

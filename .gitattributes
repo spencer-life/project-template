@@ -4,3 +4,20 @@
 *.jpeg binary
 *.gif binary
 *.pdf binary
+
+# Preserve the exact bytes of complete upstream skill packages and notices.
+/.agents/skills/agent-browser/** -text
+/.agents/skills/animate/** -text
+/.agents/skills/animation-performance/** -text
+/.agents/skills/apple-design/** -text
+/.agents/skills/break-ui/** -text
+/.agents/skills/emil-design-eng/** -text
+/.agents/skills/fluid-functionalism/** -text
+/.agents/skills/impeccable/** -text
+/.agents/skills/mobile-native/** -text
+/.agents/skills/modern-web-guidance/** -text
+/.agents/skills/prototype/** -text
+/.agents/skills/review-animations/** -text
+/.agents/skills/typeui-fundamentals/** -text
+/.agents/skills/vercel-react-best-practices/** -text
+/.agents/skill-notices/** -text

@@ -25,8 +25,11 @@ and availability fallbacks in the generated `AGENTS.md`. For compatible React
 apps adopting Fluid, configure its registry and selected components in the actual
 app; do not add an app scaffold or a custom registry to the neutral foundation.
 Preserve Inter as the starting preference unless project-specific choices differ.
-For Fluid and selected Emil skills, retain the project-local automatic-invocation
-policy and mandatory task triggers from design setup; never change global copies.
+Retain applicable skill triggers from design setup, but preserve full upstream
+packages and invocation metadata unchanged. Do not add automatic-invocation
+overrides or change global copies. The [skill index](skills.md) distinguishes
+bundled packages from optional external providers; [maintenance](skills-maintenance.md)
+owns reviewed whole-package updates and pruning.
 Preserve the environment routes for ChatGPT, local Codex, and Codex Cloud, using
 capabilities rather than machine-specific paths or assumed tools.
 Verify portable skill resources, runtime access, and actual checks separately;

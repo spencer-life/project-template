@@ -1,9 +1,10 @@
 # Design resource routing
 
-Use this selectively. Check session skill metadata, integrations, and dependencies;
-follow [skill discovery](../skills.md) for invocation and fallbacks. A reference
-does not mean a tool is installed, enabled, or callable. Use [design setup](setup.md)
-for missing applicable skills instead of installing whole catalogues.
+Use the [bundled skill index](../skills.md) for exact local selectors and files.
+This guide owns project choices and optional resources, not a second installation
+catalogue. Read only task-relevant guidance. Referenced integrations and optional
+skills are not automatically installed; inspect actual tools and dependencies.
+Use [design setup](setup.md) for application wiring and runtime readiness.
 
 ## UI icons
 
@@ -106,7 +107,7 @@ documentation for the chosen framework and dependencies.
 | Resource | Route |
 | --- | --- |
 | [shadcn CLI](https://ui.shadcn.com/docs/cli) and skill/MCP | Load matching host/manual guidance; inspect `info --json`, component docs and `view`, then supported dry-run/diff previews before changes. The [reviewed skill](https://github.com/shadcn-ui/ui/blob/main/skills/shadcn/SKILL.md) is named `shadcn` but sets `user-invocable: false`; do not promise a universally callable `$shadcn`. Registry/config/component installs write files and dependencies. A checklist does not run checks. |
-| [Emil's skills](emil-skills.md) | Required relevant guidance for every animation or motion task, including Fluid and native work. Enable project-local automatic invocation, preserve task authority, and reconcile guidance with adopted Fluid tokens rather than adding a competing system. |
+| [Emil's skills](emil-skills.md) | Required relevant guidance for every animation or motion task, including Fluid and native work. Preserve full upstream packages and invocation restrictions, task authority, and adopted Fluid tokens rather than adding a competing system. |
 | [Animation Playground](https://animation-playground-murex.vercel.app/) | Reusable motion recipes to adapt alongside Emil's principles; inspect the full recipe, use/avoid guidance, reduced-motion behavior, dependencies, and sources first. See [motion examples](emil-skills.md#reusable-motion-examples). |
 | [Motion](https://motion.dev/docs) | Existing UI gesture, spring, layout, or exit-transition needs; see [performance](https://motion.dev/docs/performance) and [accessibility](https://motion.dev/docs/react-accessibility). Avoid duplicate packages/providers. |
 | [GSAP](https://gsap.com/docs/v3/) | Complex timeline, scroll, or SVG work justified by the design; preserve an existing choice. |

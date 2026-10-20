@@ -56,21 +56,22 @@ def run_security(
             subprocess.run(command, cwd=root, check=True)
     if secrets:
         scan_secrets(root, pull_request=pull_request)
-        subprocess.run(
-            [
-                sys.executable,
-                "-m",
-                "unittest",
-                "discover",
-                "-s",
-                "tests",
-                "-p",
-                "secret_scope_regression.py",
-                "-v",
-            ],
-            cwd=root,
-            check=True,
-        )
+        for pattern in ("secret_scope_regression.py", "gitleaks_regression.py"):
+            subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "unittest",
+                    "discover",
+                    "-s",
+                    "tests",
+                    "-p",
+                    pattern,
+                    "-v",
+                ],
+                cwd=root,
+                check=True,
+            )
 
 
 def main() -> int:
