@@ -27,9 +27,7 @@ class ContextRoutingTests(unittest.TestCase):
             json.dumps({"version": 1, "routes": [self.route]})
         )
         (root / "mise.toml").write_text("[tasks]\n")
-        (root / ".template/metadata.json").write_text(
-            json.dumps({"initialized": True})
-        )
+        (root / ".template/metadata.json").write_text(json.dumps({"initialized": True}))
 
     def test_context_is_project_scoped_without_execution_tasks(self):
         self.assertEqual(self.route["scope"], "project")
