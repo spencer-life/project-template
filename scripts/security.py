@@ -9,6 +9,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+if __package__:
+    from .secret_scope import scan_secrets
+else:
+    from secret_scope import scan_secrets
+
 PUBLIC_WORKFLOW = ".template/ci.public.yml"
 
 
@@ -28,7 +33,13 @@ def workflow_files(root: Path) -> list[str]:
     return [*files, PUBLIC_WORKFLOW]
 
 
-def run_security(root: Path, *, workflows: bool = True, secrets: bool = True) -> None:
+def run_security(
+    root: Path,
+    *,
+    workflows: bool = True,
+    secrets: bool = True,
+    pull_request: bool = False,
+) -> None:
     if workflows:
         files = workflow_files(root)
         pyflakes = shutil.which("pyflakes")
@@ -44,26 +55,23 @@ def run_security(root: Path, *, workflows: bool = True, secrets: bool = True) ->
         for command in commands:
             subprocess.run(command, cwd=root, check=True)
     if secrets:
-        subprocess.run(
-            ["gitleaks", "git", "--redact", "--no-banner", "--verbose", "."],
-            cwd=root,
-            check=True,
-        )
-        subprocess.run(
-            [
-                sys.executable,
-                "-m",
-                "unittest",
-                "discover",
-                "-s",
-                "tests",
-                "-p",
-                "gitleaks_regression.py",
-                "-v",
-            ],
-            cwd=root,
-            check=True,
-        )
+        scan_secrets(root, pull_request=pull_request)
+        for pattern in ("secret_scope_regression.py", "gitleaks_regression.py"):
+            subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "unittest",
+                    "discover",
+                    "-s",
+                    "tests",
+                    "-p",
+                    pattern,
+                    "-v",
+                ],
+                cwd=root,
+                check=True,
+            )
 
 
 def main() -> int:
@@ -79,10 +87,20 @@ def main() -> int:
         action="store_true",
         help="scan Git history for secrets without running workflow audits",
     )
+    parser.add_argument(
+        "--pull-request",
+        action="store_true",
+        help="verify and scan every introduced PR commit and its integration result",
+    )
     args = parser.parse_args()
+    if args.pull_request and args.workflows_only:
+        parser.error("--pull-request requires secret scanning")
     try:
         run_security(
-            Path.cwd(), workflows=not args.secrets_only, secrets=not args.workflows_only
+            Path.cwd(),
+            workflows=not args.secrets_only,
+            secrets=not args.workflows_only,
+            pull_request=args.pull_request,
         )
     except subprocess.CalledProcessError as exc:
         print(
@@ -90,7 +108,7 @@ def main() -> int:
             file=sys.stderr,
         )
         return exc.returncode or 1
-    except (FileNotFoundError, OSError) as exc:
+    except (OSError, ValueError) as exc:
         print(f"security check failed: {exc}", file=sys.stderr)
         return 2
     return 0

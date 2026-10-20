@@ -11,6 +11,27 @@ from unittest.mock import call, patch
 
 from scripts.security import main, run_security
 
+FULL_SCAN = [
+    "gitleaks",
+    "git",
+    "--redact",
+    "--no-banner",
+    "--verbose",
+    "--log-opts=--full-history --all --diff-merges=first-parent",
+    ".",
+]
+REGRESSIONS = [
+    sys.executable,
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "secret_scope_regression.py",
+    "-v",
+]
+
 GITLEAKS_REGRESSION = [
     sys.executable,
     "-m",
@@ -67,10 +88,11 @@ class SecurityRunnerTests(unittest.TestCase):
                     check=True,
                 ),
                 call(
-                    ["gitleaks", "git", "--redact", "--no-banner", "--verbose", "."],
+                    FULL_SCAN,
                     cwd=self.root,
                     check=True,
                 ),
+                call(REGRESSIONS, cwd=self.root, check=True),
                 call(GITLEAKS_REGRESSION, cwd=self.root, check=True),
             ],
         )
@@ -157,21 +179,35 @@ class SecurityRunnerTests(unittest.TestCase):
         self.assertEqual(
             runner.call_args_list,
             [
-                call(
-                    ["gitleaks", "git", "--redact", "--no-banner", "--verbose", "."],
-                    cwd=self.root,
-                    check=True,
-                ),
+                call(FULL_SCAN, cwd=self.root, check=True),
+                call(REGRESSIONS, cwd=self.root, check=True),
                 call(GITLEAKS_REGRESSION, cwd=self.root, check=True),
             ],
         )
 
-    def test_scanner_regression_failure_propagates(self) -> None:
+    def test_exception_regression_failure_propagates(self) -> None:
         failure = subprocess.CalledProcessError(1, GITLEAKS_REGRESSION)
-        with patch("scripts.security.subprocess.run", side_effect=[None, failure]):
+        with patch(
+            "scripts.security.subprocess.run", side_effect=[None, None, failure]
+        ):
             with self.assertRaises(subprocess.CalledProcessError) as caught:
                 run_security(self.root, workflows=False, secrets=True)
         self.assertIs(caught.exception, failure)
+
+    def test_pr_mode_delegates_scope_without_an_extra_full_history_scan(self) -> None:
+        with patch("scripts.security.scan_secrets") as scanner:
+            with patch("scripts.security.subprocess.run") as runner:
+                run_security(
+                    self.root, workflows=False, secrets=True, pull_request=True
+                )
+        scanner.assert_called_once_with(self.root, pull_request=True)
+        self.assertEqual(
+            runner.call_args_list,
+            [
+                call(REGRESSIONS, cwd=self.root, check=True),
+                call(GITLEAKS_REGRESSION, cwd=self.root, check=True),
+            ],
+        )
 
     def test_secrets_only_failure_propagates(self) -> None:
         failure = subprocess.CalledProcessError(5, ["gitleaks"])
@@ -187,7 +223,26 @@ class SecurityRunnerTests(unittest.TestCase):
                 with patch("scripts.security.run_security") as run:
                     self.assertEqual(main(), 0)
 
-        run.assert_called_once_with(self.root, workflows=False, secrets=True)
+        run.assert_called_once_with(
+            self.root, workflows=False, secrets=True, pull_request=False
+        )
+
+    def test_pr_cli_selects_verified_pr_scan(self) -> None:
+        with patch.object(
+            sys, "argv", ["security.py", "--secrets-only", "--pull-request"]
+        ):
+            with patch("scripts.security.Path.cwd", return_value=self.root):
+                with patch("scripts.security.run_security") as run:
+                    self.assertEqual(main(), 0)
+        run.assert_called_once_with(
+            self.root, workflows=False, secrets=True, pull_request=True
+        )
+
+    def test_scanner_regression_failure_propagates(self) -> None:
+        failure = subprocess.CalledProcessError(1, REGRESSIONS)
+        with patch("scripts.security.subprocess.run", side_effect=[None, failure]):
+            with self.assertRaises(subprocess.CalledProcessError):
+                run_security(self.root, workflows=False, secrets=True)
 
     def test_single_purpose_cli_options_are_mutually_exclusive(self) -> None:
         with patch.object(
