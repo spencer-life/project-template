@@ -9,6 +9,26 @@ Choose the application stack when the project needs it.
 After mechanical initialization, adapt generated-project guidance, docs, and
 checks to the actual project; see [project adaptation](docs/project-adaptation.md).
 
+## Project map
+
+This repository is a stack-neutral foundation, not an application. Its Python
+scripts initialize and check template infrastructure; they do not select a
+product, application runtime, database, or deployment target.
+
+| Concern | Entry point |
+| --- | --- |
+| Agent instructions and task routes | [AGENTS.md](AGENTS.md), [agent map](docs/agent-map.json) |
+| Safe identity/config initialization | [project_init.py](scripts/project_init.py) |
+| Generated-project navigation pruning | [project_adapt.py](scripts/project_adapt.py) |
+| Configuration and route validation | [check.py](scripts/check.py), [agent_map.py](scripts/agent_map.py) |
+| Regression tests and check commands | [tests/](tests/), [mise.toml](mise.toml) |
+| Task status and resumable decisions | Owning GitHub issue/PR, or [local work items](docs/work/README.md) |
+
+For a new thread or handoff, follow only the relevant sections of
+[context recovery](docs/context.md). During project adaptation, replace this map
+and the overview with actual product facts; keep unresolved choices explicit.
+Do not copy current branch, CI status, or task progress into this stable overview.
+
 ## Start a project
 
 For agent-led hosted setup, follow the [new project recipe](docs/new-project.md).
