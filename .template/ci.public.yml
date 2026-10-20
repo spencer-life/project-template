@@ -32,7 +32,11 @@ jobs:
         with:
           version: 2026.9.17
           cache: true
-      - name: Scan committed secrets
+      - name: Scan PR commits and integration result
+        if: github.event_name == 'pull_request'
+        run: mise run security:pr
+      - name: Scan full Git history on manual runs
+        if: github.event_name != 'pull_request'
         run: mise run security:secrets
       - name: Validate documentation and template integrity
         if: steps.scope.outputs.full_ci == 'false'

@@ -165,6 +165,23 @@ GitHub checks, reviews, protection, unresolved findings and other safeguards
 remain independent gates. Preserve manual-only and intentionally retired Actions;
 propose workflow or settings changes separately rather than disabling gates.
 
+PR secret scanning uses `mise run security:pr`: every commit reachable from the
+event head but not its base is scanned, including merge-commit changes, then the
+synthetic integration commit is scanned against its first parent. Added-then-deleted
+secrets remain detectable. The event repository, immutable SHAs, fetched target,
+checkout, integration parents, and unique merge base must agree before and after
+scanning. Missing or shallow history, stale target refs, and mismatched checkouts
+fail closed. Fork heads are verified through the integration parents, without
+requiring a same-repository source branch or credentials. Use a fresh event and
+checkout after a target move.
+
+Full-depth checkout still provides ancestry for these checks; unrelated refs do
+not enter the PR scan. `mise run security` and `mise run security:secrets` retain
+explicit full-history/all-ref scanning. A manual `workflow_dispatch` run performs
+that full scan; there is no recurring schedule. The existing core checks and
+conditional workflow audits keep their context names and coverage. Security
+tasks also run real temporary-Git-history regressions with the pinned scanner.
+
 ## Recommended Muse fallback handoff
 
 The user reports updating Muse on October 9, 2026 to target exact full-tree
