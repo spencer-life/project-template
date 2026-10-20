@@ -50,8 +50,11 @@ catalogue links together after reviewing callers. Navigation-only `project:adapt
 does not silently delete skills. Preserve a package unchanged while its need is
 undecided; do not trim individual references to reduce discovery context.
 
-Project-owned skills may coexist in other directories under `.agents/skills/`;
-this manifest manages only the listed upstream copies. Add native discovery tests
-for newly authored skills separately. Global copies and plugin settings are not
-owned by template adaptation. Refresh the actual Cloud checkout/environment when
-needed; changing this template does not update existing application repositories.
+Project-owned skills may coexist in other directories under `.agents/skills/`.
+Enumerate their directory names in the manifest's separate `project_owned` list;
+keep upstream copies in `packages`. Every installed directory must appear in
+exactly one classification; unknown directories and stale project-owned entries
+fail validation. Add native discovery tests for newly authored skills separately.
+Global copies and plugin settings are not owned by template adaptation. Refresh
+the actual Cloud checkout/environment when needed; changing this template does
+not update existing application repositories.

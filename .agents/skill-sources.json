@@ -8,7 +8,7 @@
       "notices": {
         "LICENSE": {
           "upstream_path": "LICENSE",
-          "blob": "3cc13ecb9f2324767b218a54c45f73fe247fcac1"
+          "blob": "8226d363f88a734e52cc79ead7a5588cc55e76f7"
         }
       }
     },
@@ -73,6 +73,7 @@
       "license_declaration": "skills/react-best-practices/SKILL.md: license MIT; author vercel; no standalone upstream LICENSE"
     }
   },
+  "project_owned": [],
   "packages": {
     "agent-browser": {
       "source": "vercel-labs--agent-browser",

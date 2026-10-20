@@ -36,6 +36,7 @@ class SkillPackageTests(unittest.TestCase):
         self.data = {
             "version": 1,
             "reviewed_on": "2026-10-20",
+            "project_owned": [],
             "sources": {
                 "example--skills": {
                     "repository": "example/skills",
@@ -166,6 +167,12 @@ class SkillPackageTests(unittest.TestCase):
             lambda d: d.update(version=True),
             lambda d: d.update(reviewed_on="2026-99-99"),
             lambda d: d.update(packages=[]),
+            lambda d: d.pop("project_owned"),
+            lambda d: d.update(project_owned={}),
+            lambda d: d.update(project_owned=[[]]),
+            lambda d: d.update(project_owned=["../escape"]),
+            lambda d: d.update(project_owned=["local", "local"]),
+            lambda d: d.update(project_owned=["demo"]),
             lambda d: d["packages"]["demo"].update(files=True),
             lambda d: d["packages"]["demo"].update(tree="not-a-hash"),
             lambda d: d["packages"]["demo"].update(source="missing"),
@@ -191,8 +198,35 @@ class SkillPackageTests(unittest.TestCase):
     def test_project_owned_skills_can_coexist(self):
         local = self.root / ".agents/skills/my-project"
         local.mkdir()
-        (local / "SKILL.md").write_text("Project-owned; not in upstream manifest.")
+        (local / "SKILL.md").write_text(
+            "---\nname: my-project\ndescription: Project-owned workflow.\n---\n\n"
+            "# Project workflow\n\nRun the project's checks.\n"
+        )
+        self.assertEqual(
+            validate(self.root),
+            ["skill packages: unclassified skill directory: my-project"],
+        )
+        self.data["project_owned"].append("my-project")
+        self.write()
         self.assertEqual(validate(self.root), [])
+
+    def test_project_owned_list_rejects_missing_or_symlinked_directories(self):
+        self.data["project_owned"].append("my-project")
+        self.write()
+        self.assertEqual(
+            validate(self.root),
+            ["skill packages: missing project-owned skill directory: my-project"],
+        )
+        local = self.root / ".agents/skills/my-project"
+        local.symlink_to(self.package, target_is_directory=True)
+        self.assertTrue(any("symlink" in e for e in validate(self.root)))
+
+    def test_unclassified_empty_directory_is_rejected(self):
+        (self.root / ".agents/skills/orphan").mkdir()
+        self.assertEqual(
+            validate(self.root),
+            ["skill packages: unclassified skill directory: orphan"],
+        )
 
     def test_minimal_project_without_bundled_skills_is_valid(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -212,6 +246,8 @@ class SkillPackageTests(unittest.TestCase):
         local = self.root / ".agents/skills/local-only"
         local.mkdir()
         (local / "package.json").write_text("{}")
+        self.data["project_owned"].append("local-only")
+        self.write()
         with patch.object(freshness, "tool_inventory", return_value=[]):
             report = freshness.inventory(self.root)
         self.assertEqual(report["exit_code"], 2)
@@ -223,6 +259,20 @@ class SkillPackageTests(unittest.TestCase):
 
 
 class RepositorySkillIntegrationTests(unittest.TestCase):
+    def test_removing_agent_browser_entry_leaves_rejected_orphan(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            shutil.copytree(SOURCE / ".agents", root / ".agents")
+            manifest = root / MANIFEST
+            data = json.loads(manifest.read_text())
+            del data["packages"]["agent-browser"]
+            manifest.write_text(json.dumps(data))
+            self.assertTrue((root / ".agents/skills/agent-browser/SKILL.md").is_file())
+            self.assertEqual(
+                validate(root),
+                ["skill packages: unclassified skill directory: agent-browser"],
+            )
+
     def test_repository_packages_and_index_match(self):
         self.assertEqual(validate(SOURCE), [])
         data = json.loads((SOURCE / MANIFEST).read_text())

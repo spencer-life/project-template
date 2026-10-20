@@ -76,7 +76,7 @@ def directory_id(directory: Path) -> tuple[str, int]:
 
 
 def validate(root: Path) -> list[str]:
-    """Only listed upstream packages are managed; project-owned skills may coexist."""
+    """Classify every installed skill and verify all pinned upstream packages."""
     errors: list[str] = []
     try:
         manifest = local_path(root, MANIFEST)
@@ -88,16 +88,47 @@ def validate(root: Path) -> list[str]:
         data = json.loads(manifest.read_text(encoding="utf-8"))
         if (
             not isinstance(data, dict)
-            or set(data) != {"version", "reviewed_on", "sources", "packages"}
+            or set(data)
+            != {"version", "reviewed_on", "sources", "packages", "project_owned"}
             or type(data["version"]) is not int
             or data["version"] != 1
             or not isinstance(data["reviewed_on"], str)
             or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", data["reviewed_on"])
             or not isinstance(data["sources"], dict)
             or not isinstance(data["packages"], dict)
+            or not isinstance(data["project_owned"], list)
         ):
             raise ValueError("invalid version 1 source manifest")
         date.fromisoformat(data["reviewed_on"])
+        project_owned = data["project_owned"]
+        if (
+            any(
+                not isinstance(name, str) or not NAME.fullmatch(name)
+                for name in project_owned
+            )
+            or len(set(project_owned)) != len(project_owned)
+            or set(project_owned) & data["packages"].keys()
+        ):
+            raise ValueError("invalid or overlapping project-owned skill list")
+        skills = local_path(root, ".agents/skills")
+        classified = set(data["packages"]) | set(project_owned)
+        if skills.exists():
+            for directory in sorted(skills.iterdir()):
+                if directory.is_symlink() or not directory.is_dir():
+                    errors.append(
+                        f"skill packages: not a skill directory: {directory.name}"
+                    )
+                elif directory.name not in classified:
+                    errors.append(
+                        "skill packages: unclassified skill directory: "
+                        f"{directory.name}"
+                    )
+        for name in project_owned:
+            directory = local_path(root, f".agents/skills/{name}")
+            if not directory.is_dir():
+                errors.append(
+                    f"skill packages: missing project-owned skill directory: {name}"
+                )
         for key, source in data["sources"].items():
             if (
                 not NAME.fullmatch(key)
