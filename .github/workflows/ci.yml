@@ -27,9 +27,9 @@ jobs:
       - id: scope
         name: Select checks from the full PR diff
         run: python3 scripts/ci_scope.py
-      - uses: jdx/mise-action@08ae2a091c038e1e05ec6f5115dc5c69d5a2a6b8 # v5.1.2
+      - uses: jdx/mise-action@fc42bcc7ddbf51124c30f95a877a0c5168a3bfde # v5.2.1
         with:
-          version: 2026.10.8
+          version: 2026.10.15
           cache: true
       - name: Scan committed secrets
         run: mise run security:secrets
@@ -58,9 +58,9 @@ jobs:
         with:
           path: ~/.local/share/mise
           key: security-mise-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('mise.toml', 'mise.lock', '.github/workflows/ci.yml', '.template/ci.public.yml') }}
-      - uses: jdx/mise-action@08ae2a091c038e1e05ec6f5115dc5c69d5a2a6b8 # v5.1.2
+      - uses: jdx/mise-action@fc42bcc7ddbf51124c30f95a877a0c5168a3bfde # v5.2.1
         with:
-          version: 2026.10.8
+          version: 2026.10.15
           cache: false
       - name: Audit workflow correctness and security
         run: mise run security:workflows
