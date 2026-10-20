@@ -66,8 +66,11 @@ implicit use is limited to local website inspection, screenshots, visual
 iteration, and WebMCP work; actions with external or lasting effects still need
 the user's authorization. Follow the scoped Fluid and Emil instructions,
 including relevant Emil guidance for every motion task. Preserve global settings
-and unrelated explicit-only skills. Outside those scoped policies, do not bypass
-explicit selection requirements or change flags. Never claim native activation
+and unrelated explicit-only skills. The bundled [TypeUI Fundamentals](../.agents/skills/typeui-fundamentals/SKILL.md)
+adds a project-local implicit-invocation exception for concrete design-principle
+gaps, not a default review for every UI task; follow
+[resource routing](design/resources.md). Outside those scoped policies, do not
+bypass explicit selection requirements or change flags. Never claim native activation
 from an index or infer tools or authority. Otherwise use official documentation
 or hand off missing access or tools. The CLI's Codex global target (`~/.codex/skills`) may differ from
 `~/.agents/skills`; its listing alone is incomplete.
