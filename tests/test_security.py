@@ -4,11 +4,24 @@ import hashlib
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 from unittest.mock import call, patch
 
 from scripts.security import main, run_security
+
+GITLEAKS_REGRESSION = [
+    sys.executable,
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "gitleaks_regression.py",
+    "-v",
+]
 
 
 class SecurityRunnerTests(unittest.TestCase):
@@ -58,22 +71,43 @@ class SecurityRunnerTests(unittest.TestCase):
                     cwd=self.root,
                     check=True,
                 ),
+                call(GITLEAKS_REGRESSION, cwd=self.root, check=True),
             ],
         )
 
-    def test_only_reviewed_upstream_algorithm_fingerprints_are_ignored(self) -> None:
+    def test_only_exact_upstream_algorithm_and_path_are_allowlisted(self) -> None:
         source = Path(__file__).resolve().parents[1]
         relative = (
             ".agents/skills/modern-web-guidance/guides/security/"
             "client-side-encryption.md"
         )
-        prefix = f"3b98584e8e441d25e3a3bfb38fd2147d13f3e585:{relative}:generic-api-key:"
-        entries = {
-            line.strip()
-            for line in (source / ".gitleaksignore").read_text().splitlines()
-            if line.strip() and not line.lstrip().startswith("#")
-        }
-        self.assertEqual(entries, {prefix + "187", prefix + "201"})
+        config = tomllib.loads((source / ".gitleaks.toml").read_text())
+        self.assertEqual(set(config), {"extend", "allowlists"})
+        self.assertEqual(config["extend"], {"useDefault": True})
+        self.assertEqual(len(config["allowlists"]), 1)
+        allowlist = dict(config["allowlists"][0])
+        self.assertTrue(allowlist.pop("description"))
+        self.assertEqual(
+            allowlist,
+            {
+                "targetRules": ["generic-api-key"],
+                "condition": "AND",
+                "regexTarget": "secret",
+                "paths": [
+                    r"^\.agents/skills/modern-web-guidance/guides/security/"
+                    r"client-side-encryption\.md$"
+                ],
+                "regexes": ["^MLKEM768-X25519$"],
+            },
+        )
+        ignore = source / ".gitleaksignore"
+        entries = ignore.read_text().splitlines() if ignore.exists() else []
+        for line in (187, 201):
+            self.assertNotIn(
+                f"3b98584e8e441d25e3a3bfb38fd2147d13f3e585:"
+                f"{relative}:generic-api-key:{line}",
+                entries,
+            )
         content = (source / relative).read_bytes()
         digest = hashlib.sha1(f"blob {len(content)}\0".encode() + content).hexdigest()
         self.assertEqual(digest, "3d359ae33fc1ff22fec9faf7156f1f882eab7721")
@@ -120,11 +154,24 @@ class SecurityRunnerTests(unittest.TestCase):
                 run_security(self.root, workflows=False, secrets=True)
 
         workflow_files.assert_not_called()
-        runner.assert_called_once_with(
-            ["gitleaks", "git", "--redact", "--no-banner", "--verbose", "."],
-            cwd=self.root,
-            check=True,
+        self.assertEqual(
+            runner.call_args_list,
+            [
+                call(
+                    ["gitleaks", "git", "--redact", "--no-banner", "--verbose", "."],
+                    cwd=self.root,
+                    check=True,
+                ),
+                call(GITLEAKS_REGRESSION, cwd=self.root, check=True),
+            ],
         )
+
+    def test_scanner_regression_failure_propagates(self) -> None:
+        failure = subprocess.CalledProcessError(1, GITLEAKS_REGRESSION)
+        with patch("scripts.security.subprocess.run", side_effect=[None, failure]):
+            with self.assertRaises(subprocess.CalledProcessError) as caught:
+                run_security(self.root, workflows=False, secrets=True)
+        self.assertIs(caught.exception, failure)
 
     def test_secrets_only_failure_propagates(self) -> None:
         failure = subprocess.CalledProcessError(5, ["gitleaks"])

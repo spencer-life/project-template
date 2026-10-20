@@ -49,6 +49,21 @@ def run_security(root: Path, *, workflows: bool = True, secrets: bool = True) ->
             cwd=root,
             check=True,
         )
+        subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "unittest",
+                "discover",
+                "-s",
+                "tests",
+                "-p",
+                "gitleaks_regression.py",
+                "-v",
+            ],
+            cwd=root,
+            check=True,
+        )
 
 
 def main() -> int:
