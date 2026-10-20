@@ -2,11 +2,13 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
+from urllib.parse import urljoin, urlsplit
 
-from scripts.agent_map import adapt, validate
+from scripts.agent_map import adapt, anchors, validate
 from scripts.project_adapt import plan
 
 SOURCE = Path(__file__).resolve().parents[1]
@@ -102,12 +104,35 @@ class ContextRoutingTests(unittest.TestCase):
             (root / "docs/agent-map.json").write_text(json.dumps(data))
             self.assertEqual(validate(root), [])
 
-    def test_root_and_tracker_formats_link_the_same_context_guide(self):
+    def test_root_and_local_tracker_link_the_context_guide(self):
         expected = {
             "AGENTS.md": "(docs/context.md)",
-            ".github/pull_request_template.md": "(../docs/context.md#record-a-handoff)",
             "docs/work/README.md": "(../context.md#record-a-handoff)",
         }
         for name, link in expected.items():
             with self.subTest(path=name):
                 self.assertIn(link, (SOURCE / name).read_text())
+
+    def test_pr_template_handoff_link_resolves_from_pr_body(self):
+        template = (SOURCE / ".github/pull_request_template.md").read_text()
+        match = re.search(r"\[handoff guide\]\(([^)]+)\)", template)
+        self.assertIsNotNone(match)
+        link = match.group(1)
+        self.assertFalse(urlsplit(link).scheme)
+        self.assertFalse(urlsplit(link).netloc)
+        for repository in ("spencer-life/project-template", "example/renamed-project"):
+            with self.subTest(repository=repository):
+                # The template is consumed at /pull/N, not in .github/.
+                resolved = urlsplit(
+                    urljoin(f"https://github.com/{repository}/pull/80", link)
+                )
+                self.assertEqual(resolved.scheme, "https")
+                self.assertEqual(resolved.netloc, "github.com")
+                self.assertEqual(
+                    resolved.path, f"/{repository}/blob/main/docs/context.md"
+                )
+                self.assertEqual(resolved.query, "")
+                self.assertEqual(resolved.fragment, "record-a-handoff")
+                self.assertIn(
+                    resolved.fragment, anchors((SOURCE / "docs/context.md").read_text())
+                )
