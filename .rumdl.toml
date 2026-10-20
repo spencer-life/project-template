@@ -1,3 +1,23 @@
 [global]
 disable = ["MD013"]
-exclude = [".issues/**", ".repo-state/**", "node_modules/**", ".venv/**"]
+exclude = [
+  ".issues/**",
+  ".repo-state/**",
+  "node_modules/**",
+  ".venv/**",
+  ".agents/skill-notices/**",
+  ".agents/skills/agent-browser/**",
+  ".agents/skills/animate/**",
+  ".agents/skills/animation-performance/**",
+  ".agents/skills/apple-design/**",
+  ".agents/skills/break-ui/**",
+  ".agents/skills/emil-design-eng/**",
+  ".agents/skills/fluid-functionalism/**",
+  ".agents/skills/impeccable/**",
+  ".agents/skills/mobile-native/**",
+  ".agents/skills/modern-web-guidance/**",
+  ".agents/skills/prototype/**",
+  ".agents/skills/review-animations/**",
+  ".agents/skills/typeui-fundamentals/**",
+  ".agents/skills/vercel-react-best-practices/**",
+]

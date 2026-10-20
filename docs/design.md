@@ -16,6 +16,12 @@ Use distinct guidance for distinct decisions: Impeccable for visual/UX judgment,
 Fluid Functionalism for the adopted interaction system, Modern Web Guidance for
 browser implementation, and React Best Practices for React performance. Load
 only what the task needs, not every skill or every audit on every edit.
+For a concrete gap in UI hierarchy, spacing, typography, control affordances,
+feedback, or accessibility, optionally consult the project-local
+[TypeUI Fundamentals skill](../.agents/skills/typeui-fundamentals/SKILL.md).
+Load the existing design system first, then only the relevant TypeUI reference;
+it does not choose project tokens, replace primitives, or perform an additional
+whole-app audit. See [resource routing](design/resources.md).
 For any animation or motion work, always load and apply the relevant
 [Emil guidance](design/emil-skills.md), including work within Fluid. Preserve
 Fluid's adopted tokens and components; resolve conflicts explicitly.
@@ -44,8 +50,8 @@ UI/UX Pro Max are options, not prerequisites for implementation.
 
 | Task | Guidance |
 | --- | --- |
-| First UI setup, upstream skill installation, or Cloud portability | [Design setup](design/setup.md) |
-| Fluid components, registry setup, custom motion, or measured interaction review | [Fluid Functionalism](design/fluid.md): required for adopted Fluid UI work; project-local automatic selection under the [invocation policy](design/fluid.md#project-local-automatic-invocation) |
+| First UI setup, runtime readiness, or Cloud portability | [Design setup](design/setup.md) |
+| Fluid components, registry setup, custom motion, or measured interaction review | [Fluid Functionalism](design/fluid.md): required for adopted Fluid UI work; use the unchanged bundled skill under the [invocation policy](design/fluid.md#project-local-automatic-invocation) |
 | Product/design context, representative screens, critique, or hooks | [Workflow](design/workflow.md) |
 | Optional exploration of an unsettled direction | [UI/UX Pro Max](design/ui-ux-pro-max.md) |
 | Unsettled or material stack choices | [Stack selection and approval](stacks.md#add-the-stack-the-project-needs) |

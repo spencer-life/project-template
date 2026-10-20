@@ -1,9 +1,10 @@
 # Design resource routing
 
-Use this selectively. Check session skill metadata, integrations, and dependencies;
-follow [skill discovery](../skills.md) for invocation and fallbacks. A reference
-does not mean a tool is installed, enabled, or callable. Use [design setup](setup.md)
-for missing applicable skills instead of installing whole catalogues.
+Use the [bundled skill index](../skills.md) for exact local selectors and files.
+This guide owns project choices and optional resources, not a second installation
+catalogue. Read only task-relevant guidance. Referenced integrations and optional
+skills are not automatically installed; inspect actual tools and dependencies.
+Use [design setup](setup.md) for application wiring and runtime readiness.
 
 ## UI icons
 
@@ -56,6 +57,7 @@ the actual tradeoff rather than averaging incompatible rules.
 | Resource | Use only when it fills this need |
 | --- | --- |
 | [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) — `$ui-ux-pro-max` | Optional unresolved style/palette/type/product exploration. Follow [setup and search](ui-ux-pro-max.md); preserve explicit-only settings. Search reports candidates; persistence writes design records. |
+| [TypeUI Fundamentals](../../.agents/skills/typeui-fundamentals/SKILL.md) — `$typeui-fundamentals` | Optional MIT-licensed project-local reference when the chosen system is silent about a concrete hierarchy, spacing, typography, control-state, touch, feedback, or accessibility decision. Load its relevant module **after** existing design rules. Treat opinionated defaults as guidance, not mandates; preserve tokens, Fluid components, motion owners, and verified product behavior. Do not invoke for every UI task or as a duplicate full audit. No paid TypeUI MCP is installed. |
 | Figma / MagicPath | Requested editable design, useful variants, or existing context with working access. Load the actual installed integration skill and inspect its tool schemas/target revision. They are not implementation gates. Follow [workflow](workflow.md). |
 | [Vercel Composition Patterns](https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns) — `$vercel-composition-patterns` | Reusable React APIs, compound components, and provider boundaries; not a reason to abstract a one-off screen. Match React-version-specific rules. |
 | [Building Components](https://github.com/vercel/components.build) — `$building-components` | Deliberate reusable primitives, component libraries, accessibility/API design, and distribution. Read applicable references; the skill does not authorize package publication. |
@@ -105,7 +107,7 @@ documentation for the chosen framework and dependencies.
 | Resource | Route |
 | --- | --- |
 | [shadcn CLI](https://ui.shadcn.com/docs/cli) and skill/MCP | Load matching host/manual guidance; inspect `info --json`, component docs and `view`, then supported dry-run/diff previews before changes. The [reviewed skill](https://github.com/shadcn-ui/ui/blob/main/skills/shadcn/SKILL.md) is named `shadcn` but sets `user-invocable: false`; do not promise a universally callable `$shadcn`. Registry/config/component installs write files and dependencies. A checklist does not run checks. |
-| [Emil's skills](emil-skills.md) | Required relevant guidance for every animation or motion task, including Fluid and native work. Enable project-local automatic invocation, preserve task authority, and reconcile guidance with adopted Fluid tokens rather than adding a competing system. |
+| [Emil's skills](emil-skills.md) | Required relevant guidance for every animation or motion task, including Fluid and native work. Preserve full upstream packages and invocation restrictions, task authority, and adopted Fluid tokens rather than adding a competing system. |
 | [Animation Playground](https://animation-playground-murex.vercel.app/) | Reusable motion recipes to adapt alongside Emil's principles; inspect the full recipe, use/avoid guidance, reduced-motion behavior, dependencies, and sources first. See [motion examples](emil-skills.md#reusable-motion-examples). |
 | [Motion](https://motion.dev/docs) | Existing UI gesture, spring, layout, or exit-transition needs; see [performance](https://motion.dev/docs/performance) and [accessibility](https://motion.dev/docs/react-accessibility). Avoid duplicate packages/providers. |
 | [GSAP](https://gsap.com/docs/v3/) | Complex timeline, scroll, or SVG work justified by the design; preserve an existing choice. |

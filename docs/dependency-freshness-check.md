@@ -17,6 +17,15 @@ not discharge the new-project requirement to review newer stable major releases.
 Use native inventories and official upstream checks for uncovered inputs, and
 record unresolved coverage before declaring setup complete.
 
+Complete bundled skills can include manifests for optional external tools, such
+as Fluid's browser audit. The adapter recognizes them only after verifying the
+entire pinned upstream skill tree. It reports each under
+`bundled_skill_runtime_inputs` as `runtime-not-audited`, not as an installed
+application dependency. This does not establish freshness or security of any
+installed tool runtime: review that separately before use and in bootstrap
+completion evidence. Changed or unlisted nested manifests still fail closed.
+Never edit a bundled skill or install its dependencies just to clear this report.
+
 The initial adapter inventories root `mise.toml` tools, including task/template
 pins, root npm v2/v3 lockfiles, and root pnpm/aube lockfiles through the
 project-pinned `aube list --json --depth 0 --lockfile-only` inventory. Exactly one lockfile owner
