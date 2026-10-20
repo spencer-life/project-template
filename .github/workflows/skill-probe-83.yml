@@ -1,0 +1,33 @@
+# Task-only discovery evidence; removed before final review.
+name: Skill discovery 83
+on:
+  pull_request:
+    types: [synchronize]
+permissions: {}
+jobs:
+  discovery:
+    if: >-
+      github.repository == 'spencer-life/project-template' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'feature/83-packaged-skills'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: jdx/mise-action@08ae2a091c038e1e05ec6f5115dc5c69d5a2a6b8 # v5.1.2
+        with:
+          version: 2026.10.8
+          cache: true
+      - name: Inspect native discovery without credentials or inference
+        run: python3 .template/skill-probe-83.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: skill-probe-83
+          path: ${{ runner.temp }}/skill-probe-83
+          retention-days: 1
+          if-no-files-found: error
