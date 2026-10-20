@@ -10,6 +10,10 @@
           "doc": "docs/project-adaptation.md"
         },
         {
+          "doc": "docs/context.md#maintain-durable-project-facts",
+          "when": "Writing or adapting project instructions, architecture, or decision records"
+        },
+        {
           "route": "environments"
         },
         {
@@ -85,6 +89,25 @@
         "issues:new",
         "issues:plan"
       ]
+    },
+    {
+      "id": "context",
+      "trigger": "Orient in an unfamiliar project, resume earlier work, or prepare a cross-thread handoff",
+      "scope": "project",
+      "reads": [
+        {
+          "doc": "docs/context.md#start-small"
+        },
+        {
+          "doc": "docs/context.md#resume-existing-work",
+          "when": "Continuing an existing task or reconciling a supplied checkpoint"
+        },
+        {
+          "doc": "docs/context.md#record-a-handoff",
+          "when": "Pausing unfinished work or handing it to another thread or environment"
+        }
+      ],
+      "tasks": []
     },
     {
       "id": "ui",
@@ -183,7 +206,8 @@
         "ci",
         "security",
         "security:workflows",
-        "security:secrets"
+        "security:secrets",
+        "security:pr"
       ]
     },
     {

@@ -9,6 +9,27 @@ from unittest.mock import call, patch
 
 from scripts.security import main, run_security
 
+FULL_SCAN = [
+    "gitleaks",
+    "git",
+    "--redact",
+    "--no-banner",
+    "--verbose",
+    "--log-opts=--full-history --all --diff-merges=first-parent",
+    ".",
+]
+REGRESSIONS = [
+    sys.executable,
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "secret_scope_regression.py",
+    "-v",
+]
+
 
 class SecurityRunnerTests(unittest.TestCase):
     def setUp(self) -> None:
@@ -53,10 +74,11 @@ class SecurityRunnerTests(unittest.TestCase):
                     check=True,
                 ),
                 call(
-                    ["gitleaks", "git", "--redact", "--no-banner", "."],
+                    FULL_SCAN,
                     cwd=self.root,
                     check=True,
                 ),
+                call(REGRESSIONS, cwd=self.root, check=True),
             ],
         )
 
@@ -100,10 +122,12 @@ class SecurityRunnerTests(unittest.TestCase):
                 run_security(self.root, workflows=False, secrets=True)
 
         workflow_files.assert_not_called()
-        runner.assert_called_once_with(
-            ["gitleaks", "git", "--redact", "--no-banner", "."],
-            cwd=self.root,
-            check=True,
+        self.assertEqual(
+            runner.call_args_list,
+            [
+                call(FULL_SCAN, cwd=self.root, check=True),
+                call(REGRESSIONS, cwd=self.root, check=True),
+            ],
         )
 
     def test_secrets_only_failure_propagates(self) -> None:
@@ -120,7 +144,26 @@ class SecurityRunnerTests(unittest.TestCase):
                 with patch("scripts.security.run_security") as run:
                     self.assertEqual(main(), 0)
 
-        run.assert_called_once_with(self.root, workflows=False, secrets=True)
+        run.assert_called_once_with(
+            self.root, workflows=False, secrets=True, pull_request=False
+        )
+
+    def test_pr_cli_selects_verified_pr_scan(self) -> None:
+        with patch.object(
+            sys, "argv", ["security.py", "--secrets-only", "--pull-request"]
+        ):
+            with patch("scripts.security.Path.cwd", return_value=self.root):
+                with patch("scripts.security.run_security") as run:
+                    self.assertEqual(main(), 0)
+        run.assert_called_once_with(
+            self.root, workflows=False, secrets=True, pull_request=True
+        )
+
+    def test_scanner_regression_failure_propagates(self) -> None:
+        failure = subprocess.CalledProcessError(1, REGRESSIONS)
+        with patch("scripts.security.subprocess.run", side_effect=[None, failure]):
+            with self.assertRaises(subprocess.CalledProcessError):
+                run_security(self.root, workflows=False, secrets=True)
 
     def test_single_purpose_cli_options_are_mutually_exclusive(self) -> None:
         with patch.object(
