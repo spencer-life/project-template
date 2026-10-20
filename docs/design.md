@@ -16,6 +16,12 @@ Use distinct guidance for distinct decisions: Impeccable for visual/UX judgment,
 Fluid Functionalism for the adopted interaction system, Modern Web Guidance for
 browser implementation, and React Best Practices for React performance. Load
 only what the task needs, not every skill or every audit on every edit.
+For a concrete gap in UI hierarchy, spacing, typography, control affordances,
+feedback, or accessibility, optionally consult the project-local
+[TypeUI Fundamentals skill](../.agents/skills/typeui-fundamentals/SKILL.md).
+Load the existing design system first, then only the relevant TypeUI reference;
+it does not choose project tokens, replace primitives, or perform an additional
+whole-app audit. See [resource routing](design/resources.md).
 For any animation or motion work, always load and apply the relevant
 [Emil guidance](design/emil-skills.md), including work within Fluid. Preserve
 Fluid's adopted tokens and components; resolve conflicts explicitly.

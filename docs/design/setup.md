@@ -25,6 +25,13 @@ Composition Patterns, Next.js skills, Building Components, and additional design
 reviewers are conditional; [resource routing](resources.md) defines their jobs.
 UI/UX Pro Max is optional exploration, not a fifth required installation.
 
+The template already includes the free, MIT-licensed
+[TypeUI Fundamentals](../../.agents/skills/typeui-fundamentals/SKILL.md) with its
+five references and license. Its project-local metadata allows *selective*
+implicit invocation for concrete design-principle gaps; it is not another
+required setup step or review pass. Reuse it instead of installing a duplicate
+provider. It requires neither a TypeUI account nor a hosted MCP connection.
+
 For every animation or motion task, use the [Emil project-skill recipe](emil-skills.md).
 Install or reuse the relevant project-local skills, including implementation and
 review guidance when those operations apply. Enable project-local automatic
