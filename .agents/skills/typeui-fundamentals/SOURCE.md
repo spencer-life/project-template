@@ -8,4 +8,8 @@
 - Consult the existing `DESIGN.md` and chosen components first. The template's [design routing](../../../docs/design/resources.md) controls scope and resolves overlap with Impeccable, Fluid, Emil, and accessibility verification.
 - Paid TypeUI Creative rules, accounts, plugins, and hosted MCP are **not** included or required.
 
+The upstream Markdown modules are intentionally excluded from this template's `rumdl`
+style pass because they contain inherited formatting violations. The files remain
+byte-identical to upstream; our own design guidance and policies remain linted.
+
 For future updates, compare the recorded revision with upstream, review changed source/terms, preserve the local invocation metadata, then re-run affected checks. Do not run unreviewed automatic updates.
