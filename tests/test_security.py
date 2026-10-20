@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import subprocess
 import sys
 import tempfile
@@ -59,6 +60,25 @@ class SecurityRunnerTests(unittest.TestCase):
                 ),
             ],
         )
+
+    def test_only_reviewed_upstream_algorithm_fingerprints_are_ignored(self) -> None:
+        source = Path(__file__).resolve().parents[1]
+        relative = (
+            ".agents/skills/modern-web-guidance/guides/security/"
+            "client-side-encryption.md"
+        )
+        prefix = f"3b98584e8e441d25e3a3bfb38fd2147d13f3e585:{relative}:generic-api-key:"
+        entries = {
+            line.strip()
+            for line in (source / ".gitleaksignore").read_text().splitlines()
+            if line.strip() and not line.lstrip().startswith("#")
+        }
+        self.assertEqual(entries, {prefix + "187", prefix + "201"})
+        content = (source / relative).read_bytes()
+        digest = hashlib.sha1(f"blob {len(content)}\0".encode() + content).hexdigest()
+        self.assertEqual(digest, "3d359ae33fc1ff22fec9faf7156f1f882eab7721")
+        for line in (187, 201):
+            self.assertIn(b"'MLKEM768-X25519'", content.splitlines()[line - 1])
 
     def test_tool_failure_stops_and_propagates(self) -> None:
         failure = subprocess.CalledProcessError(9, ["zizmor"])
