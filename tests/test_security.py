@@ -53,7 +53,7 @@ class SecurityRunnerTests(unittest.TestCase):
                     check=True,
                 ),
                 call(
-                    ["gitleaks", "git", "--redact", "--no-banner", "."],
+                    ["gitleaks", "git", "--redact", "--no-banner", "--verbose", "."],
                     cwd=self.root,
                     check=True,
                 ),
@@ -101,7 +101,7 @@ class SecurityRunnerTests(unittest.TestCase):
 
         workflow_files.assert_not_called()
         runner.assert_called_once_with(
-            ["gitleaks", "git", "--redact", "--no-banner", "."],
+            ["gitleaks", "git", "--redact", "--no-banner", "--verbose", "."],
             cwd=self.root,
             check=True,
         )

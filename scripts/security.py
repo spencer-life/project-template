@@ -45,7 +45,7 @@ def run_security(root: Path, *, workflows: bool = True, secrets: bool = True) ->
             subprocess.run(command, cwd=root, check=True)
     if secrets:
         subprocess.run(
-            ["gitleaks", "git", "--redact", "--no-banner", "."],
+            ["gitleaks", "git", "--redact", "--no-banner", "--verbose", "."],
             cwd=root,
             check=True,
         )
