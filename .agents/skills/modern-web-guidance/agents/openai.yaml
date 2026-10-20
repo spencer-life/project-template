@@ -1,6 +1,0 @@
-interface:
-  display_name: "modern-web-guidance"
-  short_description: "Apply the bundled modern-web-guidance guidance to its matching task."
-
-policy:
-  allow_implicit_invocation: true

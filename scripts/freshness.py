@@ -404,6 +404,40 @@ def mise_sidecar_manifests(root: Path, config: dict) -> set[Path]:
     return manifests
 
 
+def bundled_runtime_inputs(root: Path) -> dict[Path, dict]:
+    """Identify pristine vendored runtime manifests, not installed app dependencies."""
+    try:
+        from scripts.skill_packages import MANIFEST, validate
+    except ModuleNotFoundError:
+        from skill_packages import MANIFEST, validate
+
+    path = root / MANIFEST
+    if not path.exists() and not path.is_symlink():
+        return {}
+    errors = validate(root)
+    if errors:
+        raise CheckError("bundled skill integrity: " + "; ".join(errors))
+    data = json.loads(path.read_text())
+    inputs = {}
+    names = {"package.json", "mise.toml", ".mise.toml", *UNSUPPORTED_MANIFESTS}
+    for name, package in data["packages"].items():
+        source = data["sources"][package["source"]]
+        for candidate in (root / ".agents/skills" / name).rglob("*"):
+            if candidate.is_file() and candidate.name in names:
+                relative = candidate.relative_to(root)
+                inputs[relative] = {
+                    "path": relative.as_posix(),
+                    "skill": name,
+                    "repository": source["repository"],
+                    "revision": source["revision"],
+                    "status": "runtime-not-audited",
+                    "coverage": (
+                        "Pristine source only; review installed tool runtime separately"
+                    ),
+                }
+    return inputs
+
+
 def inventory(root: Path, now: dt.datetime | None = None) -> dict:
     now = now or dt.datetime.now(dt.UTC)
     report = {
@@ -416,6 +450,8 @@ def inventory(root: Path, now: dt.datetime | None = None) -> dict:
         rules = policy(root)
         config = tomllib.loads((root / "mise.toml").read_text())
         sidecars = mise_sidecar_manifests(root, config)
+        bundled = bundled_runtime_inputs(root)
+        report["bundled_skill_runtime_inputs"] = list(bundled.values())
         for directory, children, files in os.walk(root):
             children[:] = [
                 name
@@ -433,7 +469,7 @@ def inventory(root: Path, now: dt.datetime | None = None) -> dict:
             ]
             for name in files:
                 relative = (Path(directory) / name).relative_to(root)
-                if relative in sidecars:
+                if relative in sidecars or relative in bundled:
                     continue
                 if name in {
                     "package.json",

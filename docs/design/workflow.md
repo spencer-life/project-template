@@ -152,19 +152,11 @@ Resolve the actual exposed selector and loaded provider first; a namespaced
 provider can differ. Supply a concrete target and outcome. `$impeccable` alone
 opens that version's routing/menu behavior and does not request implementation.
 
-| Request | Output and boundary |
-| --- | --- |
-| `$impeccable init` | Capture missing or materially changed product context; reuse confirmed answers. |
-| `$impeccable shape <target>` | Discover and present a UX/UI brief; its planning contract confirms and stops, without app code. Use only when that planning output is needed. |
-| `$impeccable <concrete new-surface or redesign request>` | Follow the loaded provider's new-work playbook to establish and implement direction when authorized. `shape` is not a synonym for this. |
-| `$impeccable document` | Document the design system already present; does not establish missing product truth. |
-| `$impeccable extract <target>` | Consolidate proven reusable tokens/components; use after patterns are demonstrated. |
-| `$impeccable critique <target>` | Diagnose visual/UX problems and report; do not turn the diagnostic into silent app edits. |
-| `$impeccable audit <target>` | Diagnose technical quality such as accessibility and responsive behavior; use native references on native platforms. |
-| `$impeccable layout <target>`, `$impeccable typeset <target>`, `$impeccable clarify <target>`, `$impeccable adapt <target>`, or `$impeccable harden <target>` | Implement the matching layout, typography, copy, platform, or state/edge-case findings already in scope. |
-| `$impeccable polish <target>` | Finish a coherent direction and close relevant findings; does not substitute for product or composition decisions. |
-| `$impeccable live` | Supported browser variant workflow only after actual runtime/overlay capability is verified. |
-| `$impeccable doctor` | Requested setup/drift diagnosis and its documented repair boundaries. |
+Read the [bundled Impeccable command table](../../.agents/skills/impeccable/SKILL.md#commands)
+and the matching complete reference. Do not maintain a second command catalogue
+here or load every playbook. `shape` is planning, `critique`/`audit` are diagnostic,
+and scoped correction commands implement authorized changes; the upstream
+playbook defines each exact contract and stopping point.
 
 These are alternatives, not a checklist. Inspect the loaded command reference
 before use: planning, review, documentation, and application edits have different

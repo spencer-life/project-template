@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "reviewed_on": "2026-10-20",
+  "sources": {
+    "vercel-labs--agent-browser": {
+      "repository": "vercel-labs/agent-browser",
+      "revision": "021d9255e543d2f1ab66b87f338d85c3d7a910be",
+      "notices": {
+        "LICENSE": {
+          "upstream_path": "LICENSE",
+          "blob": "3cc13ecb9f2324767b218a54c45f73fe247fcac1"
+        }
+      }
+    },
+    "emilkowalski--skills": {
+      "repository": "emilkowalski/skills",
+      "revision": "2d228630ba1446365f614a108cb8252f1feda202",
+      "notices": {
+        "LICENSE": {
+          "upstream_path": "LICENSE",
+          "blob": "57b46f1fd11dc62351ea548104a88aa3f659c11b"
+        }
+      }
+    },
+    "mickadesign--fluid-functionalism": {
+      "repository": "mickadesign/fluid-functionalism",
+      "revision": "d5c36065b8a351a3f248b496b03b2bdcef58d682",
+      "notices": {
+        "LICENSE": {
+          "upstream_path": "LICENSE",
+          "blob": "399b2fbbe6b1094ed721f41a59b95ada49a19366"
+        }
+      }
+    },
+    "pbakaus--impeccable": {
+      "repository": "pbakaus/impeccable",
+      "revision": "dad8dbb3aac21ad1fa236c110315ef4abece23e8",
+      "notices": {
+        "LICENSE": {
+          "upstream_path": "LICENSE",
+          "blob": "bb3f6d23b1f8025514a62a12b51b47d73e3c9aa9"
+        },
+        "NOTICE.md": {
+          "upstream_path": "NOTICE.md",
+          "blob": "0468271c904ae334cfaf27da6f8df3d5f419a1f0"
+        }
+      }
+    },
+    "GoogleChrome--modern-web-guidance": {
+      "repository": "GoogleChrome/modern-web-guidance",
+      "revision": "65e7edd67e77420eaf02c5df00fdc0521417d809",
+      "notices": {
+        "LICENSE": {
+          "upstream_path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+        }
+      }
+    },
+    "bergside--typeui": {
+      "repository": "bergside/typeui",
+      "revision": "2a977f1f6616ae8a5ea84a478ca35601c67f4322",
+      "notices": {
+        "LICENSE.md": {
+          "upstream_path": "LICENSE.md",
+          "blob": "dd4f9d7daaf1a31a3793741931b6b4a80fca0c23"
+        }
+      }
+    },
+    "vercel-labs--agent-skills": {
+      "repository": "vercel-labs/agent-skills",
+      "revision": "063bee94c3f4df8453406c830b0a7df0f2860278",
+      "notices": {},
+      "license_declaration": "skills/react-best-practices/SKILL.md: license MIT; author vercel; no standalone upstream LICENSE"
+    }
+  },
+  "packages": {
+    "agent-browser": {
+      "source": "vercel-labs--agent-browser",
+      "path": "skills/agent-browser",
+      "tree": "82def67855a0d2aad7794207951820fa5422fdb0",
+      "files": 1
+    },
+    "animate": {
+      "source": "emilkowalski--skills",
+      "path": "skills/animate",
+      "tree": "a92e36f28d741aee4ff77d1a001300d7e86e07fe",
+      "files": 2
+    },
+    "animation-performance": {
+      "source": "emilkowalski--skills",
+      "path": "skills/animation-performance",
+      "tree": "59c4651915a493803d1696d4278d2f9f980e47c8",
+      "files": 1
+    },
+    "apple-design": {
+      "source": "emilkowalski--skills",
+      "path": "skills/apple-design",
+      "tree": "cd509ae729c86487d352e17a26651217a4c25711",
+      "files": 1
+    },
+    "break-ui": {
+      "source": "emilkowalski--skills",
+      "path": "skills/break-ui",
+      "tree": "f2a3441d4cf14df060ee363e155502a4818b5f8d",
+      "files": 2
+    },
+    "emil-design-eng": {
+      "source": "emilkowalski--skills",
+      "path": "skills/emil-design-eng",
+      "tree": "db7a20dc1d8ad26a0307dcb45ebc79fc372f5c69",
+      "files": 1
+    },
+    "fluid-functionalism": {
+      "source": "mickadesign--fluid-functionalism",
+      "path": "skills/fluid-functionalism",
+      "tree": "155bf6e12263603fa73f8d0c001378a9d4c0efe5",
+      "files": 9
+    },
+    "impeccable": {
+      "source": "pbakaus--impeccable",
+      "path": ".agents/skills/impeccable",
+      "tree": "f09f5ad7f7d913f9d4eeecd464c59868b27406ba",
+      "files": 62
+    },
+    "mobile-native": {
+      "source": "emilkowalski--skills",
+      "path": "skills/mobile-native",
+      "tree": "fdad6e6e91d8bbfda7164c7027269a8389dbadcd",
+      "files": 1
+    },
+    "modern-web-guidance": {
+      "source": "GoogleChrome--modern-web-guidance",
+      "path": "skills/modern-web-guidance",
+      "tree": "5f268ec207be7d074dd7fca0fe8be084fe76733a",
+      "files": 193
+    },
+    "prototype": {
+      "source": "emilkowalski--skills",
+      "path": "skills/prototype",
+      "tree": "34cd3a303aef0a975fcce3ac906d6b293e600399",
+      "files": 2
+    },
+    "review-animations": {
+      "source": "emilkowalski--skills",
+      "path": "skills/review-animations",
+      "tree": "0e0d3cb3e07ca307fe946ccaf57f6c82eb75124a",
+      "files": 2
+    },
+    "typeui-fundamentals": {
+      "source": "bergside--typeui",
+      "path": "skills/fundamentals",
+      "tree": "0f3279204a9eb8a48d56d94fd52ffee2dcf485d0",
+      "files": 6
+    },
+    "vercel-react-best-practices": {
+      "source": "vercel-labs--agent-skills",
+      "path": "skills/react-best-practices",
+      "tree": "343db72180d05814949fef7d46be96b5c6ee86b3",
+      "files": 76
+    }
+  }
+}

@@ -1,6 +1,0 @@
-interface:
-  display_name: "animate"
-  short_description: "Apply the bundled animate guidance to its matching task."
-
-policy:
-  allow_implicit_invocation: true

@@ -1,6 +1,0 @@
-interface:
-  display_name: "mobile-native"
-  short_description: "Apply the bundled mobile-native guidance to its matching task."
-
-policy:
-  allow_implicit_invocation: true

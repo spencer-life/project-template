@@ -1,6 +1,0 @@
-interface:
-  display_name: "fluid-functionalism"
-  short_description: "Apply the bundled fluid-functionalism guidance to its matching task."
-
-policy:
-  allow_implicit_invocation: true

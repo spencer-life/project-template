@@ -41,18 +41,11 @@ and preserve existing customizations. Do not run this global command automatical
 as part of template initialization or change machine-wide settings for a project.
 Keep upstream skill content intact rather than maintaining a fork in guidance.
 
-Preserve explicit-only invocation. For the selected Codex installation, retain
-its existing metadata and the intended setting in `agents/openai.yaml`:
-
-```yaml
-policy:
-  allow_implicit_invocation: false
-```
-
-When setting up a new deliberately selected installation, merge only that value,
-preserving other metadata and a recovery copy. Do not rewrite an existing user's
-enablement choices. Verify it after updates. OpenAI documents that
-[explicit skill invocation still works with this setting](https://learn.chatgpt.com/docs/build-skills#optional-metadata).
+Preserve existing explicit-selection restrictions and user enablement choices.
+For a new repository copy, keep the complete upstream package and metadata
+unchanged; do not merge invocation flags into it. This optional route requires
+explicit selection without modifying the source to enforce it. Native host
+controls, when needed, require separately reviewed setup outside the package.
 
 Use `$ui-ux-pro-max` in the Codex task or delegation input when selected. Follow
 native/manual guidance and unavailable-tool rules in [skill discovery](../skills.md)

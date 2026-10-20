@@ -1,6 +1,0 @@
-interface:
-  display_name: "review-animations"
-  short_description: "Apply the bundled review-animations guidance to its matching task."
-
-policy:
-  allow_implicit_invocation: true

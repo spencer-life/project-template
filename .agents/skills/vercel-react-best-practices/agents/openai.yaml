@@ -1,6 +1,0 @@
-interface:
-  display_name: "vercel-react-best-practices"
-  short_description: "Apply the bundled vercel-react-best-practices guidance to its matching task."
-
-policy:
-  allow_implicit_invocation: true

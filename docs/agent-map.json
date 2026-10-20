@@ -207,11 +207,15 @@
     },
     {
       "id": "skills",
-      "trigger": "Discover, install, invoke, or maintain skills",
+      "trigger": "Select or use a bundled skill, or maintain skill packages",
       "scope": "project",
       "reads": [
         {
           "doc": "docs/skills.md"
+        },
+        {
+          "doc": "docs/skills-maintenance.md",
+          "when": "Adding, updating, or deliberately pruning complete upstream skill packages"
         }
       ],
       "tasks": []
