@@ -206,7 +206,8 @@
         "ci",
         "security",
         "security:workflows",
-        "security:secrets"
+        "security:secrets",
+        "security:pr"
       ]
     },
     {

@@ -16,6 +16,16 @@ class WorkflowCredentialTests(unittest.TestCase):
             with self.subTest(workflow=workflow.name):
                 content = workflow.read_text()
                 self.assertIn("run: mise run security:secrets", content)
+                self.assertIn(
+                    "if: github.event_name == 'pull_request'\n"
+                    "        run: mise run security:pr",
+                    content,
+                )
+                self.assertIn(
+                    "if: github.event_name != 'pull_request'\n"
+                    "        run: mise run security:secrets",
+                    content,
+                )
                 self.assertIn("run: mise run security:workflows", content)
                 self.assertNotIn("MISE_GITHUB_TOKEN", content)
                 self.assertNotIn("github.token", content)
