@@ -28,9 +28,9 @@ jobs:
       - id: scope
         name: Select checks from the full PR diff
         run: python3 scripts/ci_scope.py
-      - uses: jdx/mise-action@2d8d4cafcbd33be2ea37d2b6f5ad595363d1f1ca # v5.1.1
+      - uses: jdx/mise-action@fc42bcc7ddbf51124c30f95a877a0c5168a3bfde # v5.2.1
         with:
-          version: 2026.9.17
+          version: 2026.10.15
           cache: true
       - name: Scan PR commits and integration result
         if: github.event_name == 'pull_request'
@@ -63,9 +63,9 @@ jobs:
         with:
           path: ~/.local/share/mise
           key: security-mise-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('mise.toml', 'mise.lock', '.github/workflows/ci.yml', '.template/ci.public.yml') }}
-      - uses: jdx/mise-action@2d8d4cafcbd33be2ea37d2b6f5ad595363d1f1ca # v5.1.1
+      - uses: jdx/mise-action@fc42bcc7ddbf51124c30f95a877a0c5168a3bfde # v5.2.1
         with:
-          version: 2026.9.17
+          version: 2026.10.15
           cache: false
       - name: Audit workflow correctness and security
         run: mise run security:workflows

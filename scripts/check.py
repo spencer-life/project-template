@@ -117,6 +117,28 @@ def _check_metadata(root: Path) -> list[str]:
     return errors
 
 
+def _check_template_workflow(root: Path, metadata: dict | None) -> list[str]:
+    if metadata is None or metadata.get("initialized") is not False:
+        return []
+    active_path = root / ".github/workflows/ci.yml"
+    portable_path = root / ".template/ci.public.yml"
+    if not active_path.is_file() or not portable_path.is_file():
+        return []  # Required-file checks report missing workflows.
+    try:
+        active = active_path.read_text(encoding="utf-8")
+        portable = portable_path.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        return [f"could not compare template CI workflows: {exc}"]
+    if portable.startswith("# Portable baseline derived from "):
+        portable = portable.partition("\n")[2]
+    if active != portable:
+        return [
+            ".template/ci.public.yml: portable CI workflow differs from active CI; "
+            "keep uninitialized template defaults in sync"
+        ]
+    return []
+
+
 def check(root: Path) -> list[str]:
     errors: list[str] = []
     metadata: dict | None = None
@@ -166,6 +188,7 @@ def check(root: Path) -> list[str]:
             errors.append(f"invalid JSON {path.relative_to(root)}: {exc}")
 
     errors.extend(_check_metadata(root))
+    errors.extend(_check_template_workflow(root, metadata))
 
     try:
         from scripts.agent_map import validate
