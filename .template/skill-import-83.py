@@ -16,7 +16,7 @@ SOURCES = [
     ('pbakaus/impeccable', 'dad8dbb3aac21ad1fa236c110315ef4abece23e8', '.agents/skills/impeccable', 'impeccable', ['LICENSE', 'NOTICE.md']),
     ('mickadesign/fluid-functionalism', 'd5c36065b8a351a3f248b496b03b2bdcef58d682', 'skills/fluid-functionalism', 'fluid-functionalism', ['LICENSE']),
     ('GoogleChrome/modern-web-guidance', '65e7edd67e77420eaf02c5df00fdc0521417d809', 'skills/modern-web-guidance', 'modern-web-guidance', ['LICENSE']),
-    ('vercel-labs/agent-skills', '063bee94c3f4df8453406c830b0a7df0f2860278', 'skills/react-best-practices', 'vercel-react-best-practices', ['LICENSE']),
+    ('vercel-labs/agent-skills', '063bee94c3f4df8453406c830b0a7df0f2860278', 'skills/react-best-practices', 'vercel-react-best-practices', []),
 ] + [
     ('emilkowalski/skills', '2d228630ba1446365f614a108cb8252f1feda202', f'skills/{name}', name, ['LICENSE'])
     for name in ('emil-design-eng', 'animate', 'review-animations', 'apple-design', 'mobile-native', 'animation-performance', 'prototype', 'break-ui')
@@ -118,6 +118,15 @@ def main() -> None:
         if not re.search(rf'^name:\s*[\"\']?{re.escape(name)}[\"\']?\s*$', body, re.M):
             raise ValueError(f'unexpected skill identity: {name}')
         changes = []
+        if name == 'vercel-react-best-practices':
+            if not re.search(r'^license: MIT\s*$', body, re.M) or '  author: vercel' not in body:
+                raise ValueError('upstream MIT declaration or attribution changed')
+            mit = contents['emilkowalski/skills', '2d228630ba1446365f614a108cb8252f1feda202', 'LICENSE']
+            terms = mit.decode().split('Permission is hereby granted', 1)[1]
+            notice = 'MIT License\n\nUpstream author: Vercel (metadata.author: vercel).\nThe unchanged SKILL.md declares license: MIT. This source revision supplies\nno standalone license file; this local notice retains that declaration and\nincludes the standard MIT terms below without inventing an upstream copyright notice.\n\nPermission is hereby granted' + terms
+            staged[name, 'LICENSE'] = notice.encode()
+            files['LICENSE'] = {'upstream_path': None, 'upstream_blob': None, 'mode': '100644'}
+            changes.append('LICENSE: local attribution and standard MIT terms from the explicit upstream SKILL.md declaration; no separate upstream license file exists')
         if name == 'review-animations':
             old = 'disable-model-invocation: true'
             if body.count(old) != 1:
