@@ -1,0 +1,6 @@
+interface:
+  display_name: "apple-design"
+  short_description: "Apply the bundled apple-design guidance to its matching task."
+
+policy:
+  allow_implicit_invocation: true
