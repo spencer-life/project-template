@@ -228,8 +228,9 @@ do not assume that configuration applies to generated projects.
    reviews, conversations and effective rules. Follow the
    [risk-based merge policy](git-workflow.md#risk-based-merge-policy), including
    head-matched merging and any independent review or approval. Never manufacture
-   checks, bypass protection, or treat an unrequired hosted failure as an executed
-   test result. After a base or head change, refresh affected validation and checks.
+   checks or bypass protection. Distinguish startup or infrastructure failures
+   from executed test failures; preserve real failures even for unrequired checks.
+   After a base or head change, refresh affected validation and checks.
 
 ## Recommended Muse fallback handoff
 
