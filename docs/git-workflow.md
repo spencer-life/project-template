@@ -14,18 +14,19 @@ concurrent edits. Remote file edits still need the same validation and review.
 
 For requested repository work, automatically track issues, commit coherent
 validated progress, push useful checkpoints, and create/update PRs within scope.
-Merge only after KETA review and specific user approval; then clean up completed
-task branches.
+Eligible low- and moderate-risk PRs should merge automatically after applicable
+checks, reviews, and protections pass; no blanket KETA or per-PR approval gate.
+High-risk PRs need independent review and specific user approval. After confirmed
+delivery, clean up completed task branches.
 For local-only projects, deliver to local `main` without adding a remote.
 Scoped repository rules and explicit user directions take precedence.
 
-Apart from specific merge approval, ask only for an unresolved material decision:
-significant live-service effects,
-destructive operations risking undelivered work, irreversible changes, new
-release/deployment scope, or changes
-to access or safeguards. Known authorized deployment effects need no repeat
-approval. Credentials do not establish authority. Never bypass required checks,
-reviews, protection, tool approvals, or credential boundaries.
+Ask only for unresolved material decisions or high-risk merge authority:
+significant live-service effects, destructive operations risking undelivered
+work, irreversible changes, new release/deployment scope, or changes to
+access or safeguards. Known authorized routine deployment effects need no
+repeat approval. Credentials do not establish authority. Never bypass required
+checks, reviews, protection, tool approvals, or credential boundaries.
 
 Commit at coherent recovery points; batch pushes at meaningful progress, handoff,
 and delivery points to avoid unnecessary CI. Publish issue/PR status and enough
@@ -125,8 +126,11 @@ At task completion, report anything still open and why.
 
 For hosted projects, verify Renovate app access and a healthy Dependency Dashboard
 or recent bot runs. Review its scheduled updates, vulnerability findings, tool
-pins, manifests, and lockfiles. Automerge starts disabled. Use one dependency
-update bot; do not duplicate Renovate with Dependabot version-update PRs. The
+pins, manifests, and lockfiles. Renovate's blanket package-rule automerge
+starts disabled until its criteria and safeguards are reviewed; individually
+verified routine dependency PRs may still use native per-PR auto-merge. Use one
+dependency update bot; do not duplicate Renovate with Dependabot version-update
+PRs. The
 GitHub CLI extension is installed separately, so review its version as part of
 environment maintenance too.
 
@@ -135,29 +139,74 @@ tools. Group compatible updates into focused changes, review migration notes,
 update lockfiles with their package manager, and run affected checks before
 committing. Tool versions are pinned for reproducibility, so upgrades are
 intentional; a template cannot keep abandoned repositories updated by itself.
-Delivery authority covers preparation of the requested work; merging requires
-specific user approval. Unrelated branch sweeps, releases and background
-automation need their own scope.
+Delivery authority includes verified eligible routine PR merges; high-risk
+merges require specific user approval. Unrelated branch sweeps, releases
+and background automation need their own scope.
 
 References: [native stack extension](https://github.com/github/gh-stack),
 [GitHub stacked PRs](https://docs.github.com/en/pull-requests/get-started/about-stacked-prs),
 [stacked PR behavior](https://docs.github.com/en/pull-requests/reference/stacked-pull-requests),
 and [workflow triggers](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow).
 
-## KETA merge approval
+## Risk-based merge policy
 
-For a PR's recommended next action, use the concise
-[PR disposition rubric](pr-disposition.md). It covers merge, close, a contributor
-branch fix and an attributed takeover; recommendations do not execute those
-actions or create another writer.
+The PR owner/executor reviews the actual diff, target base, deployment effects,
+current full head SHA and repository rules; it owns risk classification and the
+eligible merge action. A PR's green CI status or a Muse PASS is evidence, **not**
+automatic proof of safety, authorization or merge eligibility.
 
-KETA reviews evidence for the current full PR head SHA, the intended diff/base,
-required core/security/specialist coverage, unresolved findings, conversations,
-reviews and effective protection. KETA reports remaining blockers and asks the
-user for specific merge approval identifying the repository, PR, head SHA and
-any stack layers. Routine automatic merging is not authorized by a green check,
-a Muse report or this guidance. Recheck the head and blockers before executing
-an approved merge; a changed head needs renewed review and approval.
+- **Low risk (auto-merge by default):** small scoped documentation, copy,
+  visual polish, simple repairs or tests with no material behavior, security,
+  public API, infrastructure, data or permission change. Security/governance
+  documentation is *not* low risk merely because it is Markdown.
+- **Moderate risk (auto-merge after appropriate verification):** bounded
+  authorized features, refactors and routine compatible updates with relevant
+  behavioral tests, regression checks and specialist or independent review
+  where the impact warrants it. Known routine deployment effects within the
+  already authorized scope are not a new approval requirement.
+- **High risk (hold for independent review and specific user approval):**
+  authentication, secrets, privileges, security controls, CI/branch protection
+  or merge governance, infrastructure or production configuration, payments,
+  substantial public API changes, destructive/data/schema migrations,
+  irreversible changes, significant live-service exposure, or untrusted code.
+  Unknown impact, unresolved critical findings, or unavailable required
+  coverage blocks automatic merging until resolved or explicitly assessed.
+  Do not classify by filename or labels alone.
+
+KETA is **optional**, not a standing reviewer or approval intermediary.
+Choose an independent reviewer based on the actual risk (such as a
+security/architecture specialist); involve KETA when the user asks or its
+separate judgment is useful. High-risk merges require a specific user
+approval identifying the repository, PR, full head SHA and any stack layers.
+If that head or consequential risk changes, reassess and renew approval.
+
+For every eligible merge, verify the intended head/base and diff, source of
+required checks, passed current-head core/security/specialist coverage, no
+unresolved blocking findings or review conversations, applicable repository
+protections, and rollout effects. A check that failed, is pending, was skipped
+without valid inapplicability, or cannot be executed when required is a
+blocker. Do not disable checks or circumvent required human reviews.
+
+For routine PRs, prefer GitHub's native **per-PR auto-merge** when the repository
+permits it and merge requirements are still pending. Repository-level
+`Allow auto-merge` merely permits per-PR selection; it does not turn on
+automatic merging for every PR. If all gates are already satisfied, the
+executor may merge the ready eligible PR directly through the supported
+GitHub/CLI route. Never set auto-merge on a draft, high-risk, conflicted or
+unreviewed-for-risk PR. If the repository has no meaningful required checks,
+or capability, identity or verification is unavailable, do not treat an
+auto-merge request as a substitute: hold/report the blocker or complete
+the required verification before any direct merge. Never change repository
+rules, permissions or merge policy just to unblock a PR.
+
+For native stacks, inspect each layer, its dependencies and aggregate risk;
+respect the stack's specialized merge procedure, not an ordinary single-PR
+merge. An auto-merge request alone is not delivery: confirm GitHub actually
+merged and cleaned up, and report unresolved work.
+
+For a concise disposition, use [PR disposition rubric](pr-disposition.md).
+It covers merge, close, branch fixes and attributed takeovers; it does not
+authorize unrelated work.
 
 ## Ordinary PR commands and current-head evidence
 
@@ -191,9 +240,10 @@ gh pr checks "$PR" --repo "$PROJECT_REPO" --watch
 
 `checks` exits `0` only for passing selected checks; nonzero/pending/failed results
 must be inspected, not bypassed. Review all required checks, unresolved conversations,
-app sources and effective rules on the exact head. A successful check does not grant
-merge authority. Preserve the specific user approval described in
-[KETA review](#keta-merge-approval); a changed head requires renewed review/approval.
+app sources and effective rules on the exact head. A successful check alone does not grant
+merge authority. Apply the [risk-based merge policy](#risk-based-merge-policy):
+verified routine PRs may auto-merge; high-risk PRs still require independent
+review and specific user approval for the current head.
 For connector-only operation, inspect its exposed PR/check schemas or use GitHub's
 `GET /repos/{owner}/{repo}/pulls/{number}` and commit checks/status endpoints.
 Do not invent a generic MCP tool name or claim required review from a status alone.

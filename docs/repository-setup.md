@@ -99,13 +99,19 @@ ignored `.repo-state/`.
 
 - Default branch `main`; Issues enabled; wiki disabled unless the project needs it.
 - Squash merge enabled; merge commits and rebase merge disabled; delete merged
-  branches enabled; auto-merge disabled initially.
+  branches enabled. Enable repository-level `Allow auto-merge` after meaningful
+  required PR checks/protection are configured and verified. This permits
+  per-PR auto-merge only; it does not automatically schedule every PR.
+  Never enable it as a substitute for missing merge checks.
 - Actions default token permissions read-only; workflows cannot approve PRs.
 - Protect `main` after a real PR has passed: require its observed core and security
   check names from the expected GitHub Actions source, require resolved review
   conversations, and block force pushes/deletion. Apply to admins when supported.
-- Require human approvals only when there is an available reviewer; do not create
-  a solo-project rule that makes delivery impossible. Avoid bypass actors.
+- Require branch-level human approvals only where the repository's risk model
+  needs them and an actual reviewer is available; do not create a solo-project
+  rule that blocks routine auto-merge. Preserve any existing requirements
+  and use independent review plus specific user approval for high-risk PRs.
+  Avoid bypass actors.
 
 Observe exact successful check names and app source on a real PR before making
 them required. Reusable workflow jobs can have composed check names. A manually
@@ -160,10 +166,13 @@ review of exact-SHA attestation, trust boundaries and failure behavior.
 Do not disable required workflows based on local PASS or an arbitrary PR comment.
 
 Inspect the effective Renovate configuration as well as app access: the shared
-catalog preset enables some automerge rules, while the template overrides them
-off. Flag inherited/effective automerge discrepancies for user review; do not
-change bot configuration or settings as part of a guidance refresh. Bot authority
-must be reconciled with the KETA approval policy before relying on it.
+catalog preset enables some dependency-bot automerge rules, while the template
+overrides them off. Native per-PR auto-merge of an individually inspected,
+eligible routine PR is separate from blanket Renovate package-rule automerge.
+Flag inherited/effective discrepancies for review; do not silently change bot
+configuration or repository settings as part of a documentation refresh.
+Apply the [risk-based merge policy](git-workflow.md#risk-based-merge-policy)
+before relying on bot-proposed changes.
 
 For GitHub behavior not covered here, select relevant documentation from the
 [official GitHub index](https://docs.github.com/llms.txt).

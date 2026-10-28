@@ -217,8 +217,10 @@ The following contract remains the reference for verifying the updated runner.
   scoped reporting credential outside the test process and artifacts.
 - Update one PR comment with current-head evidence and blockers; supersede stale
   results instead of appending repeated comments. Muse never merges, enables
-  automerge, deploys, changes settings or weakens required checks. KETA owns the
-  review and request for specific user merge approval.
+  auto-merge, deploys, changes settings or weakens required checks. The
+  executor evaluates risk and merge eligibility under the
+  [risk-based Git workflow](git-workflow.md#risk-based-merge-policy); KETA is
+  optional. High-risk merges need independent review and specific user approval.
 
 Muse's aggregate **PASS / FAIL / INCOMPLETE** status must retain the per-check
 outcomes above. PASS requires trusted passed evidence for every applicable

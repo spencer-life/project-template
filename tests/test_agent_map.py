@@ -155,8 +155,9 @@ class AgentMapTests(unittest.TestCase):
                 self.assertIn(
                     "Muse covers execution or coverage gaps", changes["AGENTS.md"]
                 )
-                self.assertIn("specific user", changes["AGENTS.md"])
-                self.assertIn("merge approval", changes["AGENTS.md"])
+                self.assertIn("auto-merge", changes["AGENTS.md"])
+                self.assertIn("user approval", changes["AGENTS.md"])
+                self.assertIn("KETA is an optional reviewer", changes["AGENTS.md"])
                 self.assertNotIn("docs/new-project.md", changes["AGENTS.md"])
                 self.assertEqual(
                     "Agent Browser" in changes["AGENTS.md"],
