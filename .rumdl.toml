@@ -7,6 +7,8 @@ exclude = [
   ".venv/**",
   ".agents/skill-notices/**",
   ".agents/skills/agent-browser/**",
+  ".agents/skills/building-components/**",
+  ".agents/skills/anti-ui-slop/**",
   ".agents/skills/vercel-composition-patterns/**",
   ".agents/skills/tinte/**",
   ".agents/skills/gsap-core/**",

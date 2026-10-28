@@ -40,6 +40,8 @@ resources it calls for. References and scripts remain in their upstream layout.
 | [`$gsap-utils`](../.agents/skills/gsap-utils/SKILL.md) | GSAP-specific utils guidance when the project uses GSAP; preserve existing motion ownership |
 | [`$vercel-composition-patterns`](../.agents/skills/vercel-composition-patterns/SKILL.md) | React composition APIs and reusable compound components when relevant |
 | [`$tinte`](../.agents/skills/tinte/SKILL.md) | Design-system theme/preset reference when applicable |
+| [`$building-components`](../.agents/skills/building-components/SKILL.md) | Accessible reusable component APIs and library architecture |
+| [`$anti-ui-slop`](../.agents/skills/anti-ui-slop/SKILL.md) | Evidence-based product-specific interface critique when relevant |
 | [`$agent-browser`](../.agents/skills/agent-browser/SKILL.md) | Website inspection, screenshots, interaction, and verification with available runtime |
 
 These are agent selectors, not shell commands. Project responsibilities and

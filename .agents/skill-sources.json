@@ -101,6 +101,26 @@
           "blob": "5b038240ff7576a21306ef83dea3d3b052400ae7"
         }
       }
+    },
+    "vercel--components.build": {
+      "repository": "vercel/components.build",
+      "revision": "ba727450437385af662810329fa19896215f76d5",
+      "notices": {
+        "LICENSE": {
+          "upstream_path": "LICENSE",
+          "blob": "6c16c29f41168411dbf6e3ba3a063ce789c27334"
+        }
+      }
+    },
+    "uizze--uizze": {
+      "repository": "uizze/uizze",
+      "revision": "40b0ee439ba88aecb65d68bcb379da0e716b899e",
+      "notices": {
+        "LICENSE": {
+          "upstream_path": "LICENSE",
+          "blob": "ac602842d08afe0af4da9d926ce6994fb668526e"
+        }
+      }
     }
   },
   "project_owned": [],
@@ -296,6 +316,18 @@
       "path": "skills/tinte",
       "tree": "cc8be50c9ee6f4c12c1e4793e8f6c0a2ef1f2c88",
       "files": 1
+    },
+    "building-components": {
+      "source": "vercel--components.build",
+      "path": "skills/building-components",
+      "tree": "b7f8c5d9010b2f8cd1b4c9f250886264d5ce6d15",
+      "files": 16
+    },
+    "anti-ui-slop": {
+      "source": "uizze--uizze",
+      "path": "skills/anti-ui-slop",
+      "tree": "4f543aa6156ab998d1def4ec9aa227a486ed7d93",
+      "files": 16
     }
   }
 }
