@@ -187,12 +187,16 @@ protections, and rollout effects. A check that failed, is pending, was skipped
 without valid inapplicability, or cannot be executed when required is a
 blocker. Do not disable checks or circumvent required human reviews.
 
-For routine PRs, prefer GitHub's native **per-PR auto-merge** when the repository
-permits it and merge requirements are still pending. Repository-level
+For routine PRs, queue GitHub's native **per-PR auto-merge** only when an
+enforceable gate ensures that eligibility and risk review apply to the current
+head and base at merge time. A push by someone with write access can leave
+auto-merge enabled; passing checks alone cannot establish that a changed head
+remains eligible. Disable a queued auto-merge before changing its head or base,
+then reassess and requeue only after the new revision satisfies this policy.
+If the gate cannot enforce current-revision eligibility, wait until all gates
+pass and directly merge the verified head using a head-SHA match. Repository-level
 `Allow auto-merge` merely permits per-PR selection; it does not turn on
-automatic merging for every PR. If all gates are already satisfied, the
-executor may merge the ready eligible PR directly through the supported
-GitHub/CLI route. Never set auto-merge on a draft, high-risk, conflicted or
+automatic merging for every PR. Never set auto-merge on a draft, high-risk, conflicted or
 unreviewed-for-risk PR. If the repository has no meaningful required checks,
 or capability, identity or verification is unavailable, do not treat an
 auto-merge request as a substitute: hold/report the blocker or complete

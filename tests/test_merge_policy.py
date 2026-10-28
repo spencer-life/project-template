@@ -24,6 +24,11 @@ class MergePolicyTests(unittest.TestCase):
         self.assertIn("KETA is **optional**", workflow)
         self.assertIn("source of\nrequired checks", workflow)
         self.assertIn("per-PR auto-merge", workflow)
+        self.assertIn("enforceable gate ensures", workflow)
+        self.assertIn(
+            "Disable a queued auto-merge before changing its head or base", workflow
+        )
+        self.assertIn("using a head-SHA match", workflow)
         self.assertNotIn("Merge only after KETA review", workflow)
 
     def test_route_links_and_boundaries(self):
