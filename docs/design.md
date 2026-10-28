@@ -34,7 +34,9 @@ consult the [official guidance](https://learn.chatgpt.com/docs/annotations-exten
 and, when project/task instructions authorize it, read the available skill source
 as manual guidance; follow [Skill discovery](skills.md). Choose only concrete
 feedback hooks (targets, context, or reversible previews) and useful structured
-actions before implementation. Feature-detect APIs and verify behavior in the
+actions before implementation. For repeated multi-screen or multi-state design
+review, apply [temporary WebMCP navigation helpers](design/verification.md#webmcp-for-design-navigation)
+by default when supported and worthwhile. Feature-detect APIs and verify behavior in the
 actual host. If guidance or a capability is unavailable, continue with ordinary
 UI and record the fallback and host-evidence gap. See the
 [early capability check](design/verification.md#early-capability-check).
