@@ -6,6 +6,32 @@ can ship different versions. Load its full `SKILL.md` and only the applicable
 playbook. Follow [skill discovery](../skills.md) for invocation and fallbacks;
 a repository route is not proof of native activation or tool access.
 
+## Start from the requested outcome
+
+Use the project's retained design guidance and accepted decisions as the normal
+entry point. The user does not need to repeat the process or list every skill.
+These are short example requests, not required commands or extra stages:
+
+| Situation | Example request | Agent's starting point |
+| --- | --- | --- |
+| New UI | "Build [site/flow] for [audience] so they can [primary action]. Use this repo's design guidance and [references]." | Reuse confirmed product facts and content; resolve material direction gaps, then prove a representative implementation before expanding. |
+| Improve an existing site | "Improve [pages/flow] using this repo's design guidance. Preserve the brand and functionality; implement the highest-impact improvements." | Inspect the running UI and existing decisions, prioritize observed composition/usability problems, and carry the authorized fixes through verification. |
+| Substantial redesign | "Redesign [scope] for [goal]. Keep [content/functionality/constraints]; use [references] for direction." | Establish what may change, compare directions only where unsettled, and record the selected replacement before rollout. |
+| Small fix | "Fix [specific problem] in [component/page] and verify its affected states." | Reuse the existing system, make the scoped correction, and use the short verification path. |
+| Resume work | "Continue [issue/PR] from the recorded decisions and next step." | Check the current source and work item, reconcile stale evidence, and continue without repeating settled exploration. |
+| Selected external design | "Implement this selected MagicPath/Figma design in [route], preserving [constraints]." | Identify the exact artifact/version and accepted decisions, integrate with the actual app, then verify the result. |
+
+For an existing site that feels generic, diagnose concrete causes before editing:
+content hierarchy, page composition, typography, spacing, imagery, and interaction
+behavior. Relate each proposed change to the page's purpose and references;
+"less AI-looking" alone is not a direction or a reason to replace intentional
+project choices. An audit-only request still stops at findings.
+
+When implementation is requested, choose guidance that carries out that work.
+Use Impeccable `shape` only when a planning deliverable is intended; its planning
+contract must not become an automatic stopping point for a build or improvement.
+Follow the [command-contract guidance](#choose-the-relevant-impeccable-work).
+
 ## Establish and preserve context
 
 Inspect the target surface, product truth, incumbent implementation, design files,
@@ -124,6 +150,33 @@ Figma record was updated. [Figma tool guidance](https://developers.figma.com/doc
 For other design tools, apply the same boundaries: inspect the actual supported
 operations, preserve existing work, record the selected artifact, and validate
 any exported code in the application rather than treating the export as finished.
+
+### Bring a selected MagicPath design into the app
+
+Use MagicPath when editable exploration or comparison helps resolve a material
+design question. An existing direction or small correction can proceed directly
+in the app. For existing-site exploration, provide the real content, tokens,
+required states, and constraints that the result must preserve.
+
+Before integration, record the selected project, component, and revision with
+its URL in the existing design record or work item. Include the intended app
+route, relevant viewports/states, accepted visual/interaction decisions, and
+content or functionality that must survive. Transfer those references and any
+permitted source/assets to the implementing agent; ChatGPT access does not
+establish access in local Codex or another environment.
+
+Inspect the connected integration's current capabilities. Retrieve the selected
+revision where supported and confirm any export or installation plan matches it;
+an operation without a revision parameter may resolve newer code. Resolve a
+mismatch before integrating instead of silently using the latest canvas state.
+Adapt source to the repository's components, tokens, routing, data, and dependency
+owner, then perform the [representative checkpoint](#choose-the-smallest-useful-design-surface)
+and applicable [verification](verification.md) in the actual application.
+
+Record intentional integration changes in the same design record. The selected
+canvas revision is a reference, and the application repository owns production
+behavior after integration. Reconcile subsequent design changes explicitly;
+do not assume automatic two-way synchronization or maintain competing design truth.
 
 ## Implement with clear owners
 
