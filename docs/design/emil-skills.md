@@ -33,11 +33,37 @@ separately in [verification](verification.md#match-the-actual-platform).
 
 ## Resolve overlap without editing the skills
 
+Resolve component ownership before selecting an animation implementation. If
+`animate` sends a component task to `pick-ui-library`, first reuse the adopted
+Fluid or incumbent accessible component when it already satisfies the need;
+that library choice is settled. The optional picker is not bundled. For a real
+unresolved choice, use [resource routing](resources.md) and [skill discovery](../skills.md),
+and acquire a provider only through reviewed maintenance when needed. Do not
+claim an unavailable selector ran or hand-roll a control to bypass missing guidance.
+
 Preserve adopted Fluid components/tokens. Emil informs purpose, restraint,
 implementation, and review, while Impeccable owns broader UX critique. Resolve a
 concrete conflict against product requirements, accessibility, and the established
 system; do not average competing timings or independently redesign the same control.
 `$animate` and `$impeccable animate <target>` are different workflows.
+
+Read the adopted component's behavior before applying a generic recipe. Do not
+add a second press, hover, enter/exit, or measured-collapse effect it already owns.
+For example, preserve Fluid's button-press feedback rather than adding a generic
+scale-on-press recipe. An intentionally chosen component choreography can differ
+from a general timing/easing recommendation; assess actual usability and reduced
+motion before changing it. Reading Fluid guidance does not authorize adopting it
+into an established non-Fluid application.
+
+Treat library-internal performance claims as version-sensitive. The bundled
+animation skills' blanket warnings about Motion `x`/`y`/`scale` acceleration must
+not trigger automatic rewrites. Check the application's installed version,
+matching publisher guidance, and actual animation path; support a performance
+finding with an applicable browser/device trace. Current [Motion transform guidance](https://motion.dev/docs/react-animation#transforms)
+describes accelerated independent transforms, while its [performance guide](https://motion.dev/docs/performance)
+documents browser exceptions. Neither shorthand syntax nor the library name alone
+proves which thread an animation uses. Preserve working components and the
+unchanged upstream skill sources while resolving the concrete technical claim.
 
 Audit-only requests stop at findings. Already-authorized implementation continues
 through a separate correction phase; a review does not authorize unrelated fixes.

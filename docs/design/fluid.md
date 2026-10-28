@@ -33,6 +33,17 @@ approved. Inspect selected and transitive files/dependencies before applying the
 Preserve customizations; no blanket overwrite, duplicate registry, or full demo-app
 clone. Read matching component/craft references rather than guessing from names.
 
+Fluid is a shadcn registry. Use shadcn tooling to inspect and install its items;
+compatible stock or other registry items can fill concrete gaps without replacing
+adopted Fluid components. Different registry namespaces can still write the same
+application paths, so inspect output paths and transitive items before applying.
+See [shadcn namespaces](https://ui.shadcn.com/docs/registry/namespace).
+
+The installed component source and matching registry documentation govern its API
+and built-in behavior. A Fluid `Button` or `Card` can differ from the stock shadcn
+component with the same name. Apply generic shadcn guidance only where it matches
+the installed implementation; preserve accessibility and established semantics.
+
 Preserve the project's dependency owner and lockfile. An `npx` command runner does
 not authorize a competing package manager or lockfile. Verify the selected CLI's
 behavior; use supported previews or reviewed source with established tooling when
