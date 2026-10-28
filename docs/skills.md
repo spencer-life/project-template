@@ -30,6 +30,14 @@ resources it calls for. References and scripts remain in their upstream layout.
 | [`$ask-sonner`](../.agents/skills/ask-sonner/SKILL.md) | Sonner toast interactions and usage |
 | [`$animate-expo`](../.agents/skills/animate-expo/SKILL.md) | React Native / Expo motion, not web-browser animation |
 | [`$write-swift`](../.agents/skills/write-swift/SKILL.md) | Native Swift work when the actual project uses Swift |
+| [`$gsap-core`](../.agents/skills/gsap-core/SKILL.md) | GSAP-specific core guidance when the project uses GSAP; preserve existing motion ownership |
+| [`$gsap-frameworks`](../.agents/skills/gsap-frameworks/SKILL.md) | GSAP-specific frameworks guidance when the project uses GSAP; preserve existing motion ownership |
+| [`$gsap-performance`](../.agents/skills/gsap-performance/SKILL.md) | GSAP-specific performance guidance when the project uses GSAP; preserve existing motion ownership |
+| [`$gsap-plugins`](../.agents/skills/gsap-plugins/SKILL.md) | GSAP-specific plugins guidance when the project uses GSAP; preserve existing motion ownership |
+| [`$gsap-react`](../.agents/skills/gsap-react/SKILL.md) | GSAP-specific react guidance when the project uses GSAP; preserve existing motion ownership |
+| [`$gsap-scrolltrigger`](../.agents/skills/gsap-scrolltrigger/SKILL.md) | GSAP-specific scrolltrigger guidance when the project uses GSAP; preserve existing motion ownership |
+| [`$gsap-timeline`](../.agents/skills/gsap-timeline/SKILL.md) | GSAP-specific timeline guidance when the project uses GSAP; preserve existing motion ownership |
+| [`$gsap-utils`](../.agents/skills/gsap-utils/SKILL.md) | GSAP-specific utils guidance when the project uses GSAP; preserve existing motion ownership |
 | [`$agent-browser`](../.agents/skills/agent-browser/SKILL.md) | Website inspection, screenshots, interaction, and verification with available runtime |
 
 These are agent selectors, not shell commands. Project responsibilities and
