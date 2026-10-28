@@ -91,6 +91,16 @@
           "blob": "fa2fe218371ee47b741db9d0fa7cf17cddc03eb8"
         }
       }
+    },
+    "Railly--tinte": {
+      "repository": "Railly/tinte",
+      "revision": "7905be3e62819faa4db312d2cbcd0e2991326d0a",
+      "notices": {
+        "LICENSE": {
+          "upstream_path": "LICENSE",
+          "blob": "5b038240ff7576a21306ef83dea3d3b052400ae7"
+        }
+      }
     }
   },
   "project_owned": [],
@@ -273,6 +283,18 @@
       "source": "greensock--gsap-skills",
       "path": "skills/gsap-utils",
       "tree": "3f7aa617dd2dc7ebf21f30349b9c7b6d8640d789",
+      "files": 1
+    },
+    "vercel-composition-patterns": {
+      "source": "vercel-labs--agent-skills",
+      "path": "skills/composition-patterns",
+      "tree": "bf90d0a4b83ea054653350f9c67f6de235d3a368",
+      "files": 14
+    },
+    "tinte": {
+      "source": "Railly--tinte",
+      "path": "skills/tinte",
+      "tree": "cc8be50c9ee6f4c12c1e4793e8f6c0a2ef1f2c88",
       "files": 1
     }
   }

@@ -38,6 +38,8 @@ resources it calls for. References and scripts remain in their upstream layout.
 | [`$gsap-scrolltrigger`](../.agents/skills/gsap-scrolltrigger/SKILL.md) | GSAP-specific scrolltrigger guidance when the project uses GSAP; preserve existing motion ownership |
 | [`$gsap-timeline`](../.agents/skills/gsap-timeline/SKILL.md) | GSAP-specific timeline guidance when the project uses GSAP; preserve existing motion ownership |
 | [`$gsap-utils`](../.agents/skills/gsap-utils/SKILL.md) | GSAP-specific utils guidance when the project uses GSAP; preserve existing motion ownership |
+| [`$vercel-composition-patterns`](../.agents/skills/vercel-composition-patterns/SKILL.md) | React composition APIs and reusable compound components when relevant |
+| [`$tinte`](../.agents/skills/tinte/SKILL.md) | Design-system theme/preset reference when applicable |
 | [`$agent-browser`](../.agents/skills/agent-browser/SKILL.md) | Website inspection, screenshots, interaction, and verification with available runtime |
 
 These are agent selectors, not shell commands. Project responsibilities and
