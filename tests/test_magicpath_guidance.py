@@ -21,6 +21,7 @@ class MagicPathGuidanceTests(unittest.TestCase):
     def test_execution_and_exception_boundaries_are_explicit(self):
         text = (ROOT / "docs/design/workflow.md").read_text()
         section = text.split("### Use MagicPath early", 1)[1].split("\n### ", 1)[0]
+        section = " ".join(section.split())
         for phrase in (
             "does not prove plugin access",
             "identity, tokens, required",
