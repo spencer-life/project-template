@@ -52,7 +52,7 @@ UI/UX Pro Max are options, not prerequisites for implementation.
 | --- | --- |
 | First UI setup, runtime readiness, or Cloud portability | [Design setup](design/setup.md) |
 | Fluid components, registry setup, custom motion, or measured interaction review | [Fluid Functionalism](design/fluid.md): required for adopted Fluid UI work; use the unchanged bundled skill under the [invocation policy](design/fluid.md#project-local-automatic-invocation) |
-| Product/design context, representative screens, critique, or hooks | [Workflow](design/workflow.md) |
+| Scenario entry points, product/design context, representative screens, external-design handoffs, critique, or hooks | [Workflow](design/workflow.md) |
 | Optional exploration of an unsettled direction | [UI/UX Pro Max](design/ui-ux-pro-max.md) |
 | Unsettled or material stack choices | [Stack selection and approval](stacks.md#add-the-stack-the-project-needs) |
 | UI icon selection and use | [UI icon policy](design/resources.md#ui-icons) |

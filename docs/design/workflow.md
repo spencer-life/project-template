@@ -6,6 +6,31 @@ can ship different versions. Load its full `SKILL.md` and only the applicable
 playbook. Follow [skill discovery](../skills.md) for invocation and fallbacks;
 a repository route is not proof of native activation or tool access.
 
+## Start from the requested outcome
+
+Choose the starting point from the requested outcome and scope. These are example
+requests, not required commands or extra stages:
+
+| Situation | Example request | Agent's starting point |
+| --- | --- | --- |
+| New UI | "Build [site/flow] for [audience] so they can [primary action]. Use this repo's design guidance and [references]." | Reuse confirmed product facts and content; resolve material direction gaps, then prove a representative implementation before expanding. |
+| Improve an existing site | "Improve [pages/flow] using this repo's design guidance. Preserve the brand and functionality; implement the highest-impact improvements." | Inspect the running UI and existing decisions, prioritize observed composition/usability problems, and carry the authorized fixes through verification. |
+| Substantial redesign | "Redesign [scope] for [goal]. Keep [content/functionality/constraints]; use [references] for direction." | Establish what may change, compare directions only where unsettled, and record the selected replacement before rollout. |
+| Small fix | "Fix [specific problem] in [component/page] and verify its affected states." | Reuse the existing system, make the scoped correction, and use the short verification path. |
+| Resume work | "Continue [issue/PR] from the recorded decisions and next step." | Check the current source and work item, reconcile stale evidence, and continue without repeating settled exploration. |
+| Selected external design | "Implement this selected MagicPath/Figma design in [route], preserving [constraints]." | Identify the exact artifact/version and accepted decisions, integrate with the actual app, then verify the result. |
+
+For an existing site that feels generic, diagnose concrete causes before editing:
+content hierarchy, page composition, typography, spacing, imagery, and interaction
+behavior. Relate each proposed change to the page's purpose and references;
+"less AI-looking" alone is not a direction or a reason to replace intentional
+project choices. An audit-only request still stops at findings.
+
+When implementation is requested, choose guidance that carries out that work.
+Use Impeccable `shape` only when a planning deliverable is intended; its planning
+contract must not become an automatic stopping point for a build or improvement.
+Follow the [command-contract guidance](#choose-the-relevant-impeccable-work).
+
 ## Establish and preserve context
 
 Inspect the target surface, product truth, incumbent implementation, design files,
@@ -14,9 +39,27 @@ Refinements preserve identity and behavior. Redesigns preserve product facts and
 constraints while establishing a replacement direction. Missing `DESIGN.md`
 alone does not mean the project has no established design.
 
+For new UI or substantial redesign, recover a compact brief from existing project
+facts before proposing a composition:
+
+- Audience, purpose, and the primary action or understanding the page should enable.
+- Real content, data ranges, images, and required states; identify missing facts or
+  assets. Do not invent ratings, customer logos, results, prices, or business claims
+  to make a mockup convincing.
+- Visual identity, functionality, tokens, and constraints that must survive.
+- A few relevant visual references, each annotated with the layout, typography,
+  navigation, or image-treatment decision it informs, what to borrow, and what
+  does not fit this product.
+- An observable completion target for the requested page or flow.
+
+Ask only for material missing decisions that would substantially change the
+outcome; reuse accepted choices and make routine decisions. Small corrections
+reuse the existing context. Keep imagery coherent with the selected direction.
+
 For new UI, complete the applicable [design setup](setup.md). When direction is
 unsettled, compare a few meaningfully different options against the user's goals
-and recommend one. Use [UI/UX Pro Max](ui-ux-pro-max.md) or other reference tools
+using the same content, constraints, and important states, then recommend one.
+Use [UI/UX Pro Max](ui-ux-pro-max.md) or other reference tools
 only when they help answer that question. Do not turn exploration into mandatory
 wireframes, multiple tool imports, or an approval round for every routine choice.
 Honor the [stack decision boundary](../stacks.md#add-the-stack-the-project-needs).
@@ -38,7 +81,10 @@ repairs. Read relevant craft guidance immediately before UI edits.
 
 Keep these records consistent rather than maintaining conflicting design systems.
 Document chosen themes, typography, component/primitive flavor, and meaningful
-interaction exceptions. Preserve the deliberate [Inter preference](../design.md).
+interaction exceptions with their reasons. Retain useful rejected alternatives
+when they prevent repeated exploration, at the relevant project or component
+scope; a one-off adjustment is not a universal rule for unrelated sites.
+Preserve the deliberate [Inter preference](../design.md).
 Keep local consent, caches, credentials, and host trust out of shared records.
 [Impeccable context](https://impeccable.style/docs/context/).
 
@@ -105,6 +151,12 @@ and bounded correction; do not run every skill's full audit at each checkpoint.
 Small refinements reuse existing context, make the scoped edit, and verify its
 actual affected states without repeating setup or exploration.
 
+If iterations keep changing the style without resolving the observed problem,
+revisit its cause: missing content, the wrong composition, a conflicting rule, or
+a misunderstood requirement. Correct that cause and recheck the affected states
+instead of repeatedly running a broad polish command. Judge progress by concrete
+user-facing improvements and evidence, not an aesthetic score alone.
+
 ChatGPT, Codex, MagicPath, and Figma are available roles and surfaces when useful,
 not a fixed handoff chain. This task-specific sequence was informed by a
 user-provided screenshot of Lisa Demchenko's design process; its exact post
@@ -124,6 +176,33 @@ Figma record was updated. [Figma tool guidance](https://developers.figma.com/doc
 For other design tools, apply the same boundaries: inspect the actual supported
 operations, preserve existing work, record the selected artifact, and validate
 any exported code in the application rather than treating the export as finished.
+
+### Bring a selected MagicPath design into the app
+
+Use MagicPath when editable exploration or comparison helps resolve a material
+design question. An existing direction or small correction can proceed directly
+in the app. For existing-site exploration, provide the real content, tokens,
+required states, and constraints that the result must preserve.
+
+Before integration, record the selected project, component, and revision with
+its URL in the existing design record or work item. Include the intended app
+route, relevant viewports/states, accepted visual/interaction decisions, and
+content or functionality that must survive. Transfer those references and any
+permitted source/assets to the implementing agent; ChatGPT access does not
+establish access in local Codex or another environment.
+
+Inspect the connected integration's current capabilities. Retrieve the selected
+revision where supported and confirm any export or installation plan matches it;
+an operation without a revision parameter may resolve newer code. Resolve a
+mismatch before integrating instead of silently using the latest canvas state.
+Adapt source to the repository's components, tokens, routing, data, and dependency
+owner, then perform the [representative checkpoint](#choose-the-smallest-useful-design-surface)
+and applicable [verification](verification.md) in the actual application.
+
+Record intentional integration changes in the same design record. The selected
+canvas revision is a reference, and the application repository owns production
+behavior after integration. Reconcile subsequent design changes explicitly;
+do not assume automatic two-way synchronization or maintain competing design truth.
 
 ## Implement with clear owners
 
