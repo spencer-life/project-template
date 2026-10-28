@@ -44,9 +44,11 @@ remains stack-neutral: it does not install application components, host a regist
 or configure a user's global tools. New compatible React apps without an existing
 component system must use Fluid as the foundational component/interaction system,
 installed selectively. Record a concrete compatibility blocker or explicit user
-exception rather than silently skipping it. Established apps and
-other stacks keep their chosen system. Figma, MagicPath, generated references, and
-UI/UX Pro Max are options, not prerequisites for implementation.
+exception rather than silently skipping it. Established apps and other stacks
+keep their chosen system. For new screens or substantial visual or layout changes,
+use the MagicPath plugin early by default under the
+[design workflow](design/workflow.md#use-magicpath-early). Figma, generated
+references, and UI/UX Pro Max remain available when useful.
 
 | Task | Guidance |
 | --- | --- |
