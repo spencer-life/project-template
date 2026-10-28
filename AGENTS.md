@@ -48,6 +48,9 @@ remains canonical. See [map format and adaptation](docs/agent-map.md).
 The executor runs applicable mise checks; Muse covers execution or coverage gaps.
 Follow [executor-owned validation](docs/environments.md#executor-owned-validation)
 for exact-revision evidence and passed/failed/skipped/unavailable/intentionally
-inapplicable reports. Local CI PASS is not security clearance or merge eligibility.
-KETA reviews current-head evidence and blockers, then asks for specific user
-merge approval under [the Git workflow](docs/git-workflow.md#keta-merge-approval).
+inapplicable reports. Local CI PASS alone is not security clearance or merge eligibility.
+The executor classifies PR risk and verifies current-head checks, reviews and
+protection under the [risk-based merge policy](docs/git-workflow.md#risk-based-merge-policy).
+Eligible routine PRs should auto-merge after their gates pass, without a fresh
+approval request. High-risk changes still need independent review and specific
+user approval. KETA is an optional reviewer, not a mandatory merge gate.

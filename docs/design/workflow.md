@@ -303,7 +303,8 @@ work. It should not repeat settled exploration or treat old captures as current.
 Use the user's current delegation preferences and available models; assign
 reviewers distinct questions and exact targets instead of conflicting redesigns.
 Repository delivery follows [the Git workflow](../git-workflow.md), including
-current-head review and its specific merge-approval requirement.
+current-head verification and its risk-based auto-merge or high-risk
+approval requirements.
 
 ## Workflow overview
 

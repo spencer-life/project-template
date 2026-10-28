@@ -82,4 +82,7 @@ project status must fail; do not refresh checksums to hide unreconciled edits.
 Repeat initialization/adaptation checks in an isolated generated fixture as the
 [test task](../mise.toml) does; run affected app checks separately. Deliver through
 the [ordinary PR commands](git-workflow.md#ordinary-pr-commands-and-current-head-evidence),
-with exact-head checks and specific user merge approval still required.
+with exact-head verification and the
+[risk-based merge policy](git-workflow.md#risk-based-merge-policy).
+Governance, protection and policy changes require independent review and
+specific user approval.
