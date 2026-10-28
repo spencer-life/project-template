@@ -8,9 +8,8 @@ a repository route is not proof of native activation or tool access.
 
 ## Start from the requested outcome
 
-Use the project's retained design guidance and accepted decisions as the normal
-entry point. The user does not need to repeat the process or list every skill.
-These are short example requests, not required commands or extra stages:
+Choose the starting point from the requested outcome and scope. These are example
+requests, not required commands or extra stages:
 
 | Situation | Example request | Agent's starting point |
 | --- | --- | --- |
@@ -40,9 +39,27 @@ Refinements preserve identity and behavior. Redesigns preserve product facts and
 constraints while establishing a replacement direction. Missing `DESIGN.md`
 alone does not mean the project has no established design.
 
+For new UI or substantial redesign, recover a compact brief from existing project
+facts before proposing a composition:
+
+- Audience, purpose, and the primary action or understanding the page should enable.
+- Real content, data ranges, images, and required states; identify missing facts or
+  assets. Do not invent ratings, customer logos, results, prices, or business claims
+  to make a mockup convincing.
+- Visual identity, functionality, tokens, and constraints that must survive.
+- A few relevant visual references, each annotated with the layout, typography,
+  navigation, or image-treatment decision it informs, what to borrow, and what
+  does not fit this product.
+- An observable completion target for the requested page or flow.
+
+Ask only for material missing decisions that would substantially change the
+outcome; reuse accepted choices and make routine decisions. Small corrections
+reuse the existing context. Keep imagery coherent with the selected direction.
+
 For new UI, complete the applicable [design setup](setup.md). When direction is
 unsettled, compare a few meaningfully different options against the user's goals
-and recommend one. Use [UI/UX Pro Max](ui-ux-pro-max.md) or other reference tools
+using the same content, constraints, and important states, then recommend one.
+Use [UI/UX Pro Max](ui-ux-pro-max.md) or other reference tools
 only when they help answer that question. Do not turn exploration into mandatory
 wireframes, multiple tool imports, or an approval round for every routine choice.
 Honor the [stack decision boundary](../stacks.md#add-the-stack-the-project-needs).
@@ -64,7 +81,10 @@ repairs. Read relevant craft guidance immediately before UI edits.
 
 Keep these records consistent rather than maintaining conflicting design systems.
 Document chosen themes, typography, component/primitive flavor, and meaningful
-interaction exceptions. Preserve the deliberate [Inter preference](../design.md).
+interaction exceptions with their reasons. Retain useful rejected alternatives
+when they prevent repeated exploration, at the relevant project or component
+scope; a one-off adjustment is not a universal rule for unrelated sites.
+Preserve the deliberate [Inter preference](../design.md).
 Keep local consent, caches, credentials, and host trust out of shared records.
 [Impeccable context](https://impeccable.style/docs/context/).
 
@@ -130,6 +150,12 @@ review of the affected scope. Use [verification](verification.md) for evidence
 and bounded correction; do not run every skill's full audit at each checkpoint.
 Small refinements reuse existing context, make the scoped edit, and verify its
 actual affected states without repeating setup or exploration.
+
+If iterations keep changing the style without resolving the observed problem,
+revisit its cause: missing content, the wrong composition, a conflicting rule, or
+a misunderstood requirement. Correct that cause and recheck the affected states
+instead of repeatedly running a broad polish command. Judge progress by concrete
+user-facing improvements and evidence, not an aesthetic score alone.
 
 ChatGPT, Codex, MagicPath, and Figma are available roles and surfaces when useful,
 not a fixed handoff chain. This task-specific sequence was informed by a

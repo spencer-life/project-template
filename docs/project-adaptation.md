@@ -19,12 +19,6 @@ update remaining callers, including links in `docs/stacks.md`. Decide from the
 project's scope, not the current task: backend work in a web app still retains
 its design guidance. Keep potentially applicable guidance while scope is undecided.
 
-For UI projects, the retained design route is the standing workflow; setup must
-not depend on a separate chat attachment or design-process handoff. Check that
-the adapted `AGENTS.md` and map still reach the design workflow, setup, and
-verification guidance. Keep accepted product and design choices in the project's
-existing records, so later tasks can begin with a short outcome and scope.
-
 During new UI project setup, follow [Design setup](design/setup.md) to install or
 reuse the applicable upstream guidance. Retain short triggers, sources/selectors,
 and availability fallbacks in the generated `AGENTS.md`. For compatible React

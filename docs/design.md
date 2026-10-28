@@ -1,12 +1,5 @@
 # Design and UI work
 
-This route and its linked documents are the project's standing design workflow.
-The user supplies the task, scope, and useful references; a separate design-process
-handoff is not required. Keep accepted project-specific choices in `DESIGN.md` or
-the established design record. Reconcile relevant supplied guidance here or in
-that record instead of maintaining competing instructions. Use the
-[scenario entry points](design/workflow.md#start-from-the-requested-outcome) to begin.
-
 Start from the product, existing interface, and requested scope. Preserve an
 established design unless a redesign is requested. For new UI without a chosen
 font, start with **Inter**; it is an intentional preference, not a defect to
