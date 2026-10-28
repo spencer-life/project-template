@@ -36,6 +36,21 @@ needs its documented runtime/network; use generic non-sensitive queries and
 is separate from skill selection. Use the skill's documented fallback and report
 unavailable execution; never claim a script ran from reading its instructions.
 
+For the bundled Impeccable launcher, choose a writable project-local engine cache
+before the first context launch when the default home cache is unavailable. From
+the project root, the launcher's supported `IMPECCABLE_HOME` override is:
+
+```sh
+IMPECCABLE_HOME="$PWD/.repo-state/impeccable" .agents/skills/impeccable/scripts/impeccable context
+```
+
+Use the same override for later launcher calls in that project. The cache is
+ignored local state, not a change to the bundled skill or global configuration.
+The launcher still needs an available engine or permitted network access for its
+version-pinned, checksum-verified download. If the launch fails, follow the
+selected skill's required failure message and direct-context fallback; report
+what actually ran and any remaining runtime or network limitation.
+
 Start without automatic hooks. Enable only reviewed project-local hooks when
 within scope, with host trust and existing ownership checked through the
 [hook workflow](workflow.md#enable-applicable-automatic-checks). No template hook
