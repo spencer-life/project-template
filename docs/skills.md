@@ -22,7 +22,7 @@ resources it calls for. References and scripts remain in their upstream layout.
 | [`$prototype`](../.agents/skills/prototype/SKILL.md) | Explicitly requested, isolated UI variants; integration follows the user's choice |
 | [`$break-ui`](../.agents/skills/break-ui/SKILL.md) | Requested adversarial UI fixtures and reports, not unsolicited production fixes |
 | [`$typeui-fundamentals`](../.agents/skills/typeui-fundamentals/SKILL.md) | A concrete hierarchy, control, spacing, typography, feedback, or accessibility gap |
-| [`$shadcn`](../.agents/skills/shadcn/SKILL.md) | shadcn/ui registry components, presets, composition; preserve existing system and its invocation restrictions |
+| [shadcn skill (implicit-only)](../.agents/skills/shadcn/SKILL.md) | shadcn/ui registry components, presets, composition; upstream `user-invocable: false`, so do not advertise `$shadcn` as a universally callable selector |
 | [`$pick-ui-library`](../.agents/skills/pick-ui-library/SKILL.md) | Choose an accessible component when the established system lacks it |
 | [`$improve-animations`](../.agents/skills/improve-animations/SKILL.md) | Explicit broad animation audit/planning, separate from a targeted fix |
 | [`$find-animation-opportunities`](../.agents/skills/find-animation-opportunities/SKILL.md) | Review where motion might clarify a product, only when relevant |

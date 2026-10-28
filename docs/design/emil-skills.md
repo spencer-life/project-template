@@ -35,7 +35,7 @@ separately in [verification](verification.md#match-the-actual-platform).
 Resolve component ownership before selecting an animation implementation. If
 `animate` sends a component task to `pick-ui-library`, first reuse the adopted
 Fluid or incumbent accessible component when it already satisfies the need;
-that library choice is settled. The picker is available from the repository but is unnecessary when component ownership is settled. For a real
+that library choice is settled. The picker is bundled but unnecessary when component ownership is settled. For a real
 unresolved choice, use [resource routing](resources.md) and [skill discovery](../skills.md),
 and acquire a provider only through reviewed maintenance when needed. Do not
 claim an unavailable selector ran or hand-roll a control to bypass missing guidance.
