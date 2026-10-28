@@ -106,11 +106,11 @@ documentation for the chosen framework and dependencies.
 
 | Resource | Route |
 | --- | --- |
-| [shadcn CLI](https://ui.shadcn.com/docs/cli) and skill/MCP | Load matching host/manual guidance; inspect `info --json`, component docs and `view`, then supported dry-run/diff previews before changes. The [reviewed skill](https://github.com/shadcn-ui/ui/blob/main/skills/shadcn/SKILL.md) is named `shadcn` but sets `user-invocable: false`; do not promise a universally callable `$shadcn`. Registry/config/component installs write files and dependencies. A checklist does not run checks. |
+| [shadcn CLI](https://ui.shadcn.com/docs/cli) and skill/MCP | The full skill is bundled; its CLI runtime is separate. Load available matching host/manual guidance; inspect `info --json`, component docs and `view`, then supported dry-run/diff previews before changes. Fluid uses this registry tooling; follow its [component ownership rules](fluid.md#register-preview-and-install-selectively). The [reviewed skill](https://github.com/shadcn-ui/ui/blob/main/skills/shadcn/SKILL.md) is named `shadcn` but sets `user-invocable: false`; do not promise a universally callable `$shadcn`. Registry/config/component installs write files and dependencies. A checklist does not run checks. |
 | [Emil's skills](emil-skills.md) | Required relevant guidance for every animation or motion task, including Fluid and native work. Preserve full upstream packages and invocation restrictions, task authority, and adopted Fluid tokens rather than adding a competing system. |
 | [Animation Playground](https://animation-playground-murex.vercel.app/) | Reusable motion recipes to adapt alongside Emil's principles; inspect the full recipe, use/avoid guidance, reduced-motion behavior, dependencies, and sources first. See [motion examples](emil-skills.md#reusable-motion-examples). |
-| [Motion](https://motion.dev/docs) | Existing UI gesture, spring, layout, or exit-transition needs; see [performance](https://motion.dev/docs/performance) and [accessibility](https://motion.dev/docs/react-accessibility). Avoid duplicate packages/providers. |
-| [GSAP](https://gsap.com/docs/v3/) | Complex timeline, scroll, or SVG work justified by the design; preserve an existing choice. |
+| [Motion](https://motion.dev/docs) | Application animation library, not a bundled skill. Reuse for UI gesture, spring, layout, or exit-transition needs; see [performance](https://motion.dev/docs/performance) and [accessibility](https://motion.dev/docs/react-accessibility). Avoid duplicate packages/providers and apply [version-aware performance guidance](emil-skills.md#resolve-overlap-without-editing-the-skills). |
+| [GSAP](https://gsap.com/docs/v3/) | Application animation library with eight bundled, pinned GSAP guidance skills (`$gsap-core`, `$gsap-frameworks`, `$gsap-performance`, `$gsap-plugins`, `$gsap-react`, `$gsap-scrolltrigger`, `$gsap-timeline`, `$gsap-utils`). Select only matching skills for complex timeline, scroll, or SVG work; preserve an existing choice and follow its integration/cleanup guidance. |
 | [Storybook](https://storybook.js.org/docs) | Existing Storybook or a component-heavy system needing isolated states; complements integrated app checks. |
 | [JSON Render](https://json-render.dev/docs) | Schema/catalog-driven generated UI when the product requires it, not ordinary component work. |
 | [Agent Eval](https://github.com/vercel-labs/agent-eval) | Agent behavior/routing evaluation, not routine UI QA. |
@@ -120,6 +120,27 @@ API for small programmatic effects, Motion for UI gestures/layout, and GSAP for
 complex timelines or scroll/SVG when warranted. Prefer opacity/transforms when
 suitable, respect reduced motion, and measure the result. Library-specific rules
 are not universal browser or accessibility rules.
+
+Keep one animation owner for each element/property during an interaction. An
+app can use Motion for its controls and a separately scoped GSAP scene, but CSS,
+Motion, and GSAP must not compete to write the same transform or other property.
+When another engine is justified, isolate its target in a wrapper or subtree and
+verify composed transforms, layout measurement, interruption, and cleanup. Reuse
+the framework's established lifecycle integration; see [GSAP with React](https://gsap.com/resources/React/).
+
+Reduced-motion handling must cover each owner. `MotionConfig` governs Motion
+components; it does not configure CSS, WAAPI, or GSAP. Verify those paths and
+non-transform effects separately rather than treating one provider as a complete
+accessibility check. See [Motion's accessibility scope](https://motion.dev/docs/react-accessibility).
+
+The bundled `gsap-scrolltrigger` horizontal-scroll example contains an undefined
+`Max.max`, assigns a pixel distance to `xPercent`, and omits `scrub`; do not copy
+it as written.
+Use the [GSAP ScrollTrigger documentation](https://gsap.com/docs/v3/Plugins/ScrollTrigger/)
+and calculate movement in units appropriate to the actual layout; tie the tween
+to scroll progress when that is intended. For
+`containerAnimation`, use a linear ease and account for the documented limits on
+pinning and snapping. Verify movement and reduced-motion behavior in the app.
 
 ### Motion restraint
 

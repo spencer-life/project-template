@@ -22,6 +22,26 @@ resources it calls for. References and scripts remain in their upstream layout.
 | [`$prototype`](../.agents/skills/prototype/SKILL.md) | Explicitly requested, isolated UI variants; integration follows the user's choice |
 | [`$break-ui`](../.agents/skills/break-ui/SKILL.md) | Requested adversarial UI fixtures and reports, not unsolicited production fixes |
 | [`$typeui-fundamentals`](../.agents/skills/typeui-fundamentals/SKILL.md) | A concrete hierarchy, control, spacing, typography, feedback, or accessibility gap |
+| [shadcn skill (implicit-only)](../.agents/skills/shadcn/SKILL.md) | shadcn/ui registry components, presets, composition; upstream `user-invocable: false`, so do not advertise `$shadcn` as a universally callable selector |
+| [`$pick-ui-library`](../.agents/skills/pick-ui-library/SKILL.md) | Choose an accessible component when the established system lacks it |
+| [`$improve-animations`](../.agents/skills/improve-animations/SKILL.md) | Explicit broad animation audit/planning, separate from a targeted fix |
+| [`$find-animation-opportunities`](../.agents/skills/find-animation-opportunities/SKILL.md) | Review where motion might clarify a product, only when relevant |
+| [`$animation-vocabulary`](../.agents/skills/animation-vocabulary/SKILL.md) | Precise language for describing and reviewing animation |
+| [`$ask-sonner`](../.agents/skills/ask-sonner/SKILL.md) | Sonner toast interactions and usage |
+| [`$animate-expo`](../.agents/skills/animate-expo/SKILL.md) | React Native / Expo motion, not web-browser animation |
+| [`$write-swift`](../.agents/skills/write-swift/SKILL.md) | Native Swift work when the actual project uses Swift |
+| [`$gsap-core`](../.agents/skills/gsap-core/SKILL.md) | GSAP-specific core guidance when the project uses GSAP; preserve existing motion ownership |
+| [`$gsap-frameworks`](../.agents/skills/gsap-frameworks/SKILL.md) | GSAP-specific frameworks guidance when the project uses GSAP; preserve existing motion ownership |
+| [`$gsap-performance`](../.agents/skills/gsap-performance/SKILL.md) | GSAP-specific performance guidance when the project uses GSAP; preserve existing motion ownership |
+| [`$gsap-plugins`](../.agents/skills/gsap-plugins/SKILL.md) | GSAP-specific plugins guidance when the project uses GSAP; preserve existing motion ownership |
+| [`$gsap-react`](../.agents/skills/gsap-react/SKILL.md) | GSAP-specific react guidance when the project uses GSAP; preserve existing motion ownership |
+| [`$gsap-scrolltrigger`](../.agents/skills/gsap-scrolltrigger/SKILL.md) | GSAP-specific scrolltrigger guidance when the project uses GSAP; preserve existing motion ownership |
+| [`$gsap-timeline`](../.agents/skills/gsap-timeline/SKILL.md) | GSAP-specific timeline guidance when the project uses GSAP; preserve existing motion ownership |
+| [`$gsap-utils`](../.agents/skills/gsap-utils/SKILL.md) | GSAP-specific utils guidance when the project uses GSAP; preserve existing motion ownership |
+| [`$vercel-composition-patterns`](../.agents/skills/vercel-composition-patterns/SKILL.md) | React composition APIs and reusable compound components when relevant |
+| [`$tinte`](../.agents/skills/tinte/SKILL.md) | Design-system theme/preset reference when applicable |
+| [`$building-components`](../.agents/skills/building-components/SKILL.md) | Accessible reusable component APIs and library architecture |
+| [`$anti-ui-slop`](../.agents/skills/anti-ui-slop/SKILL.md) | Evidence-based product-specific interface critique when relevant |
 | [`$agent-browser`](../.agents/skills/agent-browser/SKILL.md) | Website inspection, screenshots, interaction, and verification with available runtime |
 
 These are agent selectors, not shell commands. Project responsibilities and

@@ -76,8 +76,10 @@ Mark inaccessible screens/states as unreviewed, and distinguish a scoped spot
 check from completion of a full named skill command. Preserve useful evidence
 and decisions through the [handoff](workflow.md#preserve-a-resumable-handoff).
 
-For shadcn projects, load the matching skill and inspect the available
-[CLI help](https://ui.shadcn.com/docs/cli) early. Use the established project runner
+For shadcn projects, use the bundled implicit-only skill or matching manual guidance
+through [resource routing](resources.md#components-motion-and-verification-tools).
+The CLI runtime is separate; inspect its available [help](https://ui.shadcn.com/docs/cli)
+early. Use the established project runner
 when no standalone executable resolves; inspect components and preview changes
 before applying them. Its MCP audit checklist supplies imports, dependency, lint,
 and TypeScript review prompts; it does not execute checks. Run the project's
