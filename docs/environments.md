@@ -182,6 +182,55 @@ that full scan; there is no recurring schedule. The existing core checks and
 conditional workflow audits keep their context names and coverage. Security
 tasks also run real temporary-Git-history regressions with the pinned scanner.
 
+### Publish verified local checks
+
+Use this route only when the repository's effective rules explicitly accept a
+local-check publisher and the executor has authority to report the results. A
+local pass does not itself create a GitHub check. For example, `project-template`
+accepted `local / ci` and `local / security` from the WSL Mise GitHub App for
+PRs #92 and #94. Verify the current rules and publisher for each repository;
+do not assume that configuration applies to generated projects.
+
+1. Inspect the PR's full head and current base, effective branch protection and
+   rulesets, required context names and permitted app IDs, reviews, and unresolved
+   conversations. Confirm the existing authenticated app is the permitted
+   publisher without exposing its credential. For WSL Mise, compare the public
+   client ID from `gh api -i user | awk 'tolower($1) == "x-oauth-client-id:" {print $2}'`
+   with `gh api /apps/wsl-mise --jq .client_id`. Verify the app installation
+   and checks-write access without exposing authentication material.
+   If identity, access, or the required publisher cannot be verified, stop.
+2. In isolated full checkouts, run the repository's applicable tasks against
+   the exact head and base. For this template use `mise run ci` and `mise run
+   security` at the head, and `mise run security:pr` in a verified PR integration
+   checkout when applicable. Capture commands, exit codes, full SHAs, tree and integration
+   identity, tool versions, coverage, and retained logs. Hash the logs with
+   `sha256sum`; inspect the proposed output for secrets. Report failures and
+   unavailable or skipped coverage accurately. A success requires every check
+   represented by that context to have actually passed.
+3. Recheck the remote head, current base, clean checkout and required contract
+   before publication. A changed head, base, or relevant contract invalidates
+   affected evidence; refresh the checkout and rerun it. Construct a JSON file
+   for each required context with `name`, `head_sha`, `status: completed`, an
+   honest `conclusion`, and an `output` describing local execution, coverage,
+   limitations and log hashes. Do not include tokens or raw sensitive logs.
+   The proven GitHub CLI publication route is:
+
+   ```sh
+   gh api "repos/$PROJECT_REPO/check-runs" --method POST --input "$PAYLOAD_FILE"
+   ```
+
+   This creates a check as the authenticated app; it does not run CI. Preserve
+   the payload and returned check ID. If the response is uncertain, query the
+   head's check runs and reconcile the app, context, SHA and output before any
+   retry; do not create a duplicate blindly. Stop on a denied write.
+4. Read each check back by ID and verify its app ID, exact head SHA, name,
+   conclusion and output. Then recheck required contexts, current head/base,
+   reviews, conversations and effective rules. Follow the
+   [risk-based merge policy](git-workflow.md#risk-based-merge-policy), including
+   head-matched merging and any independent review or approval. Never manufacture
+   checks, bypass protection, or treat an unrequired hosted failure as an executed
+   test result. After a base or head change, refresh affected validation and checks.
+
 ## Recommended Muse fallback handoff
 
 The user reports updating Muse on October 9, 2026 to target exact full-tree
