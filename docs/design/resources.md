@@ -133,6 +133,15 @@ components; it does not configure CSS, WAAPI, or GSAP. Verify those paths and
 non-transform effects separately rather than treating one provider as a complete
 accessibility check. See [Motion's accessibility scope](https://motion.dev/docs/react-accessibility).
 
+The bundled `gsap-scrolltrigger` horizontal-scroll example contains an undefined
+`Max.max`, assigns a pixel distance to `xPercent`, and omits `scrub`; do not copy
+it as written.
+Use the [GSAP ScrollTrigger documentation](https://gsap.com/docs/v3/Plugins/ScrollTrigger/)
+and calculate movement in units appropriate to the actual layout; tie the tween
+to scroll progress when that is intended. For
+`containerAnimation`, use a linear ease and account for the documented limits on
+pinning and snapping. Verify movement and reduced-motion behavior in the app.
+
 ### Motion restraint
 
 For every animation or motion task, apply the relevant [Emil guidance](emil-skills.md).
