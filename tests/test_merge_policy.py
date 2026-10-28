@@ -15,8 +15,13 @@ class MergePolicyTests(unittest.TestCase):
         workflow = self.read("docs/git-workflow.md")
         self.assertIn("## Risk-based merge policy", workflow)
         self.assertIn("Low risk (auto-merge by default)", workflow)
-        self.assertIn("Moderate risk (auto-merge after appropriate verification)", workflow)
-        self.assertIn("High risk (hold for independent review and specific user approval)", workflow)
+        self.assertIn(
+            "Moderate risk (auto-merge after appropriate verification)", workflow
+        )
+        self.assertIn(
+            "High risk (hold for independent review and specific user approval)",
+            workflow,
+        )
         self.assertIn("KETA is **optional**", workflow)
         self.assertIn("source of\nrequired checks", workflow)
         self.assertIn("per-PR auto-merge", workflow)
@@ -24,8 +29,11 @@ class MergePolicyTests(unittest.TestCase):
 
     def test_route_links_and_boundaries(self):
         for path in (
-            "AGENTS.md", "docs/pr-disposition.md", "docs/environments.md",
-            "docs/repository-setup.md", "docs/template-maintenance.md",
+            "AGENTS.md",
+            "docs/pr-disposition.md",
+            "docs/environments.md",
+            "docs/repository-setup.md",
+            "docs/template-maintenance.md",
         ):
             with self.subTest(path=path):
                 content = self.read(path).lower()
@@ -33,8 +41,9 @@ class MergePolicyTests(unittest.TestCase):
                 self.assertNotIn("#keta-merge-approval", content)
         self.assertIn("per-PR auto-merge", self.read("docs/repository-setup.md"))
         self.assertIn("Muse never merges", self.read("docs/environments.md"))
-        self.assertIn("High-risk changes still need independent review",
-                      self.read("AGENTS.md"))
+        self.assertIn(
+            "High-risk changes still need independent review", self.read("AGENTS.md")
+        )
 
 
 if __name__ == "__main__":
