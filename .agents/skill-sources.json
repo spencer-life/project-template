@@ -71,6 +71,16 @@
       "revision": "063bee94c3f4df8453406c830b0a7df0f2860278",
       "notices": {},
       "license_declaration": "skills/react-best-practices/SKILL.md: license MIT; author vercel; no standalone upstream LICENSE"
+    },
+    "shadcn-ui--ui": {
+      "repository": "shadcn-ui/ui",
+      "revision": "96da9cc7f1aa10580a3741664e2a77c721206c00",
+      "notices": {
+        "LICENSE.md": {
+          "upstream_path": "LICENSE.md",
+          "blob": "fad4d887a681dd49233e5ed01ee2c7a1513089a0"
+        }
+      }
     }
   },
   "project_owned": [],
@@ -158,6 +168,54 @@
       "path": "skills/react-best-practices",
       "tree": "343db72180d05814949fef7d46be96b5c6ee86b3",
       "files": 76
+    },
+    "shadcn": {
+      "source": "shadcn-ui--ui",
+      "path": "skills/shadcn",
+      "tree": "900e3dff4bc1b341db90a147bee6dbed4c2add3c",
+      "files": 21
+    },
+    "pick-ui-library": {
+      "source": "emilkowalski--skills",
+      "path": "skills/pick-ui-library",
+      "tree": "370e19776f0aa2403a2edeed78266bd6a5d78036",
+      "files": 1
+    },
+    "improve-animations": {
+      "source": "emilkowalski--skills",
+      "path": "skills/improve-animations",
+      "tree": "cf1f7aabac34c08f2cf833f039fa99af2f415183",
+      "files": 3
+    },
+    "find-animation-opportunities": {
+      "source": "emilkowalski--skills",
+      "path": "skills/find-animation-opportunities",
+      "tree": "e6443880f38e33cf78e5d678471eed35e8566763",
+      "files": 1
+    },
+    "animation-vocabulary": {
+      "source": "emilkowalski--skills",
+      "path": "skills/animation-vocabulary",
+      "tree": "d49565744427887a1f719de1ceee04d941d4e681",
+      "files": 1
+    },
+    "ask-sonner": {
+      "source": "emilkowalski--skills",
+      "path": "skills/ask-sonner",
+      "tree": "aeca3dba0eb0415fa5a310cd6823b824fe60323d",
+      "files": 2
+    },
+    "animate-expo": {
+      "source": "emilkowalski--skills",
+      "path": "skills/animate-expo",
+      "tree": "6874701c790c7e74926ccd0a8716647a81424c85",
+      "files": 2
+    },
+    "write-swift": {
+      "source": "emilkowalski--skills",
+      "path": "skills/write-swift",
+      "tree": "bdefda3891d347b8a183bdc727e4a1de2be3c82b",
+      "files": 1
     }
   }
 }

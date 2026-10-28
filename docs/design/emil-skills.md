@@ -22,11 +22,10 @@ mandatory motion guidance does not mean invoking every review or creating fixtur
 on every edit. When native selection is unavailable, distinguish authorized manual
 source reading from native invocation, as in [skill discovery](../skills.md).
 
-The upstream catalogue also offers `animate-expo`, `write-swift`,
-`find-animation-opportunities`, `improve-animations`, `animation-vocabulary`,
-`ask-sonner`, and `pick-ui-library`. These are **not bundled**; acquire a complete
-reviewed package through [maintenance](../skills-maintenance.md) only for an actual
-need. Do not substitute web instructions for native platform engineering.
+The full upstream `animate-expo`, `write-swift`, `find-animation-opportunities`,
+`improve-animations`, `animation-vocabulary`, `ask-sonner`, and `pick-ui-library`
+packages are bundled. Select their relevant full SKILL.md and honor each original
+invocation contract; they are not mandatory for ordinary web design tasks. Do not substitute web instructions for native platform engineering.
 `apple-design` translates Apple interaction principles to the web; it is not a
 Swift implementation skill. Label browser, simulator, and device evidence
 separately in [verification](verification.md#match-the-actual-platform).
@@ -36,7 +35,7 @@ separately in [verification](verification.md#match-the-actual-platform).
 Resolve component ownership before selecting an animation implementation. If
 `animate` sends a component task to `pick-ui-library`, first reuse the adopted
 Fluid or incumbent accessible component when it already satisfies the need;
-that library choice is settled. The optional picker is not bundled. For a real
+that library choice is settled. The picker is available from the repository but is unnecessary when component ownership is settled. For a real
 unresolved choice, use [resource routing](resources.md) and [skill discovery](../skills.md),
 and acquire a provider only through reviewed maintenance when needed. Do not
 claim an unavailable selector ran or hand-roll a control to bypass missing guidance.
