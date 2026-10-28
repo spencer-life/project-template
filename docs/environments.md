@@ -14,7 +14,10 @@ local Codex, and Codex Cloud. The available tools differ; the requirements do no
    the relevant [Emil guidance](design/emil-skills.md).
 3. Inspect actual capabilities before choosing tools. Reading access, writing
    access, a full checkout, execution, network access, and authentication are
-   separate capabilities. Never infer them from the product name.
+   separate capabilities. Identify the executor from available environment and
+   workspace evidence; a restricted sandbox can also run locally, and loading a
+   cloud guidance skill does not move execution. Use supported project-local
+   caches or setup when appropriate without bypassing access restrictions.
 4. Complete supported work directly. Start or hand off to an execution environment
    only for an unmet need such as running checks, installing project dependencies,
    or inspecting machine-local state, and follow the user's task/model approvals.

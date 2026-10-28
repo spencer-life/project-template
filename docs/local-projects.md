@@ -17,14 +17,22 @@ python3 scripts/mise_project.py run project:init -- --name my-project --visibili
 python3 scripts/mise_project.py run project:init -- --name my-project --visibility local --apply
 ```
 
-These shell commands create and mechanically initialize the checkout; they do
-not choose or describe the product. Before staging, follow [project adaptation](project-adaptation.md)
-to tailor its guidance and any supported application checks. If the request is
+These commands create and mechanically initialize the identity; they do not
+choose or describe the product. Before application implementation, create the
+owning [local work item](work/README.md), review the project configuration, and
+confirm setup succeeded. Follow
+[project adaptation](project-adaptation.md) to tailor guidance and supported
+application checks. After selecting the stack, complete the
+[bootstrap review](dependency-freshness-check.md#execute-the-full-bootstrap-review)
+for the actual inputs before building the application. A selected scaffold or
+minimal setup needed to identify those inputs may precede the review; it is not
+the completed application. If the request is
 only for a foundation or product choices remain open, record that boundary and
-leave those choices undecided. Run `mise run ci` and other affected checks that
-exist before the first commit; do not add assumed tools or tests. After adding
-a chosen official scaffold, run the [bootstrap freshness check](dependency-freshness-check.md)
-before the first development commit and resolve or explicitly record its findings.
+leave those choices undecided and review the inputs actually present. Resolve
+applicable updates, advisories and owned, dated holds; if required coverage is
+unavailable, record the blocker and continue independent setup work rather than
+claiming completion or building out the application. Run `mise run ci` and other
+affected checks before the first commit; do not add assumed tools or tests.
 
 ```sh
 git add .

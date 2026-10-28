@@ -66,7 +66,9 @@ Honor the [stack decision boundary](../stacks.md#add-the-stack-the-project-needs
 
 For providers supporting it, run their documented context loader once per
 session from the project root, using the selected skill's base directory and a
-focused target. If execution is unavailable, read existing context directly and
+focused target. Before invoking bundled Impeccable, choose its
+[writable project-local cache](setup.md#configure-the-application-separately)
+when the default is unavailable. If execution is unavailable, read existing context directly and
 report loader, detector, and hook verification as unavailable. Follow the loaded
 version's stale-context instructions; diagnosis does not authorize unrelated
 repairs. Read relevant craft guidance immediately before UI edits.
@@ -124,7 +126,9 @@ Do not invoke a planning skill merely to repeat settled context or introduce an
 unnecessary confirmation gate. The reviewed Emil catalogue has no `prep-for-prod`;
 production readiness is the project's verification work, not an invented selector.
 
-Before propagating a substantial pattern, complete one early checkpoint:
+For a new UI or substantial redesign, complete one representative checkpoint
+before building out the full flow or multiple screens. Build only the smallest
+slice needed to render and exercise it; do not wait until the full flow exists:
 
 1. Render a representative screen or short primary flow with realistic content
    at the intended size. Capture both its normal state and an ordinary expanded

@@ -1,7 +1,7 @@
 # Bootstrap freshness check
 
-After mechanical initialization and the chosen official scaffold, before the
-first development commit, run `mise run deps:freshness -- --output .repo-state/freshness.json`.
+After mechanical initialization and any selected scaffold needed to identify
+actual inputs, before building out the application, run `mise run deps:freshness -- --output .repo-state/freshness.json`.
 Review the timestamped report, select compatible updates deliberately, regenerate
 the existing lockfile with its owner, and run the real project checks. Rerun after
 updating; keep concise evidence in the setup issue or PR. This task never installs,

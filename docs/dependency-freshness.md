@@ -36,8 +36,8 @@ not permission to call dependencies current. Do not suppress Renovate or securit
 alerts to make setup look clean. Releases after the check can legitimately
 produce new PRs; zero future update PRs is not a completion guarantee.
 
-Before the first development commit, after mechanical initialization and the
-chosen scaffold, query live registries/tool sources and record the check time,
+Before building out the application, after mechanical initialization and any
+scaffold needed to identify its inputs, query live registries/tool sources and record the check time,
 selected versions, supported constraints, newest eligible releases, and available
 major upgrades. Use the project's validated freshness task or native inventory
 and audit tools. Review compatible updates, regenerate the existing lockfile with
