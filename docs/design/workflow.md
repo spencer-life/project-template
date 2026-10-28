@@ -114,9 +114,10 @@ need not use the same composition. Record the selected direction in the existing
 design truth, without requiring a new document format for an established project.
 
 Choose the medium that answers the question. Use a runnable representative screen
-for layout, responsiveness, and behavior; use Figma or MagicPath for requested
-editable design or useful visual exploration with working access. A screenshot
-or generated reference can guide direction but is not tested implementation.
+for layout, responsiveness, and behavior. Use MagicPath early by default for new
+screens and substantial visual or layout changes as described below; use Figma
+for requested editable design or existing context. A screenshot or generated
+reference can guide direction but is not tested implementation.
 Wireframes and high-fidelity mockups are conditional tools, not mandatory stages.
 
 When direction is unsettled, `$prototype <concrete target and comparison>` can
@@ -161,8 +162,8 @@ a misunderstood requirement. Correct that cause and recheck the affected states
 instead of repeatedly running a broad polish command. Judge progress by concrete
 user-facing improvements and evidence, not an aesthetic score alone.
 
-ChatGPT, Codex, MagicPath, and Figma are available roles and surfaces when useful,
-not a fixed handoff chain. This task-specific sequence was informed by a
+ChatGPT, Codex, MagicPath, and Figma are roles and surfaces, not a fixed handoff
+chain. This task-specific sequence was informed by a
 user-provided screenshot of Lisa Demchenko's design process; its exact post
 permalink was not provided. [Lisa's portfolio](https://www.demchenko.design/).
 See also OpenAI's [guidance on lean, progressively disclosed instructions](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra).
@@ -181,12 +182,30 @@ For other design tools, apply the same boundaries: inspect the actual supported
 operations, preserve existing work, record the selected artifact, and validate
 any exported code in the application rather than treating the export as finished.
 
-### Bring a selected MagicPath design into the app
+### Use MagicPath early
 
-Use MagicPath when editable exploration or comparison helps resolve a material
-design question. An existing direction or small correction can proceed directly
-in the app. For existing-site exploration, provide the real content, tokens,
-required states, and constraints that the result must preserve.
+For new screen design/rendering or a substantial layout or visual revision,
+use the MagicPath plugin early, after inspecting the product and existing
+design context and before committing to implementation. Check actual available
+plugin tools and load the applicable integration skill; a listed skill alone
+does not prove plugin access. Reuse the verified project and relevant selected
+artifact where possible. Provide permitted content, identity, tokens, required
+states and constraints that must survive. Follow the integration's canvas and
+revision rules; do not create duplicate projects or repeat exploration of an
+already approved relevant concept.
+
+Record actual plugin use and the relevant project, component and revision in
+the existing design record or work item. Reading a skill or seeing a tool listed
+is not plugin execution. If skipping, record a concrete reason there: for example,
+the plugin is unavailable, access was denied, or the user declined its use; an
+approved relevant concept already resolves the task; or the work is a narrow
+nonvisual or minor correction where exploration adds no value. "Optional" alone
+is not a reason. Continue with
+the applicable in-app checkpoint and verification when the plugin is unavailable;
+do not claim it ran. Do not require paid purchases, new credentials, public
+sharing, or a new approval round for routine design choices to use this route.
+
+### Bring a selected MagicPath design into the app
 
 Before integration, record the selected project, component, and revision with
 its URL in the existing design record or work item. Include the intended app
