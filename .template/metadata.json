@@ -1,7 +1,7 @@
 {
   "initialized": false,
   "managed_files": {
-    ".github/workflows/ci.yml": "8996eeea61cd85ebc575089735099059aa4f5b88d5a5cbe5d5cc54335bc27f1d",
+    ".github/workflows/ci.yml": "c7348be3c1ea7660ebdc5d249199c6afdc728bade946a6d9e0ef751961337f53",
     "README.md": "001841eab1201de6a7d43f472d623ae4108b8bfbf1c112606c6e434b12565599",
     "renovate.json": "628fbb0837f85a21cff89b925b382cf2d3d73dbc30593ae98af397cf1b56b8fa"
   },
