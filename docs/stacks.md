@@ -18,7 +18,16 @@ Record only consequential architecture choices.
 
 ## JavaScript and TypeScript
 
-Use mise to pin Node and aube. The template's historical starting examples,
+For a static site with only built-in Node tests, pin Node in mise and expose
+`node --test` through `test` and `ci`. Skip the package manifest and installer
+until the project needs packages.
+
+For an existing app, keep its working installer, lockfile and lifecycle script
+policy. Switch only after a clean frozen install, tests, build and deployment
+preview agree with the existing flow. An Aube lock under `.mise/locks/` belongs
+to an npm tool managed by mise. It says nothing about the app's installer.
+
+For a new app with packages, use mise to pin Node and aube. The template's historical starting examples,
 recorded on 2026-10-02, are Node `24.21.0`, aube `2.6.0`, and optional
 `npm:@tanstack/intent` `0.5.0`. These are dated validated examples, not evergreen
 version recommendations. Before a new project adopts them, query current official
@@ -27,7 +36,7 @@ supported versions deliberately. Add the chosen versions to `[tools]` rather tha
 relying on a machine's active versions. Frozen setup reproduces that selection;
 it does not upgrade it or establish freshness.
 
-Use aube for dependencies and scripts. Preserve an existing supported lockfile.
+For that new app, use aube for dependencies and scripts. Preserve an existing supported lockfile.
 For a new project, choose `pnpm-lock.yaml` so Renovate can maintain the lockfile;
 configure the project lockfile format with aube's documented project settings.
 Do not create multiple competing lockfiles. Commit the manifest, lockfile, and
@@ -76,6 +85,19 @@ environments. Add a check only when its script performs real project validation.
 Keep runtime management with mise. If using aube's runtime installer setting,
 set `runtimeInstaller=mise` at project scope after reviewing the current CLI
 setting; do not modify user-wide configuration.
+
+## Verify the toolchain
+
+After changing tool pins, run `mise lock` for the supported platforms. Review
+and commit `mise.lock` together with any generated files under `.mise/locks/`.
+In a clean checkout, run `mise install --locked`, `mise tasks validate` and
+`mise run ci`. Confirm the app lockfile stays unchanged. Keep local checks
+and CI on the same runtime line and compare their commands before release.
+
+For hosted projects using Renovate, verify that the dependency dashboard or
+an update PR covers the mise pins and any affected locks. Keep one updater
+per dependency. Use `mise upgrade --dry-run --no-global` for a local preview
+without scheduling a second updater.
 
 ## Dependency guidance and TanStack
 
