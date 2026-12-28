@@ -11,11 +11,16 @@ the affected instructions before calling setup complete. For an already
 initialized project, preserve valid project decisions and correct only remaining
 template defaults or stale facts.
 
+When selecting a stack, follow [stack choices](stacks.md) before scaffolding.
+For a JS/TS app with shared data, navigation, or complex controls, use the
+[TanStack guide](tanstack.md) to identify the smallest useful addition.
+Keep only the applicable guidance in the generated project. A static page,
+a bare foundation, or an unrelated service can skip this evaluation.
+
 For UI projects, retain and tailor applicable design references, preserve actual
 design context, and adapt the [design route](design.md) to the project. For an
 established non-UI project, remove the root design route, unused design docs, and
-unused design-tool configuration such as the template's `.impeccable/config.json`;
-update remaining callers, including links in `docs/stacks.md`. Decide from the
+unused design-tool configuration. Update remaining callers, including links in `docs/stacks.md`. Decide from the
 project's scope, not the current task: backend work in a web app still retains
 its design guidance. Keep potentially applicable guidance while scope is undecided.
 
@@ -24,7 +29,6 @@ reuse the applicable upstream guidance. Retain short triggers, sources/selectors
 and availability fallbacks in the generated `AGENTS.md`. For compatible React
 apps adopting Fluid, configure its registry and selected components in the actual
 app; do not add an app scaffold or a custom registry to the neutral foundation.
-Preserve Inter as the starting preference unless project-specific choices differ.
 Retain applicable skill triggers from design setup, but preserve full upstream
 packages and invocation metadata unchanged. Do not add automatic-invocation
 overrides or change global copies. The [skill index](skills.md) distinguishes

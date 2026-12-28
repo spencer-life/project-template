@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewed_on": "2026-10-20",
+  "reviewed_on": "2026-12-28",
   "sources": {
     "vercel-labs--agent-browser": {
       "repository": "vercel-labs/agent-browser",
@@ -14,7 +14,7 @@
     },
     "emilkowalski--skills": {
       "repository": "emilkowalski/skills",
-      "revision": "2d228630ba1446365f614a108cb8252f1feda202",
+      "revision": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
       "notices": {
         "LICENSE": {
           "upstream_path": "LICENSE",
@@ -131,35 +131,23 @@
       "tree": "82def67855a0d2aad7794207951820fa5422fdb0",
       "files": 1
     },
-    "animate": {
-      "source": "emilkowalski--skills",
-      "path": "skills/animate",
-      "tree": "a92e36f28d741aee4ff77d1a001300d7e86e07fe",
-      "files": 2
-    },
-    "animation-performance": {
-      "source": "emilkowalski--skills",
-      "path": "skills/animation-performance",
-      "tree": "59c4651915a493803d1696d4278d2f9f980e47c8",
-      "files": 1
-    },
     "apple-design": {
       "source": "emilkowalski--skills",
       "path": "skills/apple-design",
-      "tree": "cd509ae729c86487d352e17a26651217a4c25711",
+      "tree": "1827ebcbc388c42c40c532af39907bf4cfa70b34",
       "files": 1
     },
     "break-ui": {
       "source": "emilkowalski--skills",
       "path": "skills/break-ui",
-      "tree": "f2a3441d4cf14df060ee363e155502a4818b5f8d",
+      "tree": "cffe8c4e08e602c2dc428b681c2c132db8972a8d",
       "files": 2
     },
     "emil-design-eng": {
       "source": "emilkowalski--skills",
       "path": "skills/emil-design-eng",
-      "tree": "db7a20dc1d8ad26a0307dcb45ebc79fc372f5c69",
-      "files": 1
+      "tree": "47682fd05b9e27c56b19a6093bb25cefcb01b4b6",
+      "files": 3
     },
     "fluid-functionalism": {
       "source": "mickadesign--fluid-functionalism",
@@ -176,7 +164,7 @@
     "mobile-native": {
       "source": "emilkowalski--skills",
       "path": "skills/mobile-native",
-      "tree": "fdad6e6e91d8bbfda7164c7027269a8389dbadcd",
+      "tree": "33c100044f1d8e06012516af3261117cbe87d9d4",
       "files": 1
     },
     "modern-web-guidance": {
@@ -188,13 +176,7 @@
     "prototype": {
       "source": "emilkowalski--skills",
       "path": "skills/prototype",
-      "tree": "34cd3a303aef0a975fcce3ac906d6b293e600399",
-      "files": 2
-    },
-    "review-animations": {
-      "source": "emilkowalski--skills",
-      "path": "skills/review-animations",
-      "tree": "0e0d3cb3e07ca307fe946ccaf57f6c82eb75124a",
+      "tree": "b166e3123cbd84fcb8a4efe170cce5c19f7d7a1a",
       "files": 2
     },
     "typeui-fundamentals": {
@@ -218,43 +200,37 @@
     "pick-ui-library": {
       "source": "emilkowalski--skills",
       "path": "skills/pick-ui-library",
-      "tree": "370e19776f0aa2403a2edeed78266bd6a5d78036",
+      "tree": "0d16f63c415b2be420a2b28816be99e7ed2ec04a",
       "files": 1
     },
     "improve-animations": {
       "source": "emilkowalski--skills",
       "path": "skills/improve-animations",
-      "tree": "cf1f7aabac34c08f2cf833f039fa99af2f415183",
-      "files": 3
-    },
-    "find-animation-opportunities": {
-      "source": "emilkowalski--skills",
-      "path": "skills/find-animation-opportunities",
-      "tree": "e6443880f38e33cf78e5d678471eed35e8566763",
-      "files": 1
+      "tree": "7194fb9f4b180ea4231a28cceb0c3fc1cad0c786",
+      "files": 9
     },
     "animation-vocabulary": {
       "source": "emilkowalski--skills",
       "path": "skills/animation-vocabulary",
-      "tree": "d49565744427887a1f719de1ceee04d941d4e681",
+      "tree": "1b823c74ed5948137caa1c0677be40788fbb3de8",
       "files": 1
     },
     "ask-sonner": {
       "source": "emilkowalski--skills",
       "path": "skills/ask-sonner",
-      "tree": "aeca3dba0eb0415fa5a310cd6823b824fe60323d",
+      "tree": "5a235a043b374bb454584ad1f54847158cd1259d",
       "files": 2
     },
     "animate-expo": {
       "source": "emilkowalski--skills",
       "path": "skills/animate-expo",
-      "tree": "6874701c790c7e74926ccd0a8716647a81424c85",
+      "tree": "eba47b961c4209b1931ae71fd0f3736ffb8047d9",
       "files": 2
     },
     "write-swift": {
       "source": "emilkowalski--skills",
       "path": "skills/write-swift",
-      "tree": "bdefda3891d347b8a183bdc727e4a1de2be3c82b",
+      "tree": "b982960b85a97e324ad4ed905c687f4d21a933a8",
       "files": 1
     },
     "gsap-core": {
@@ -328,6 +304,42 @@
       "path": "skills/anti-ui-slop",
       "tree": "4f543aa6156ab998d1def4ec9aa227a486ed7d93",
       "files": 16
+    },
+    "ask-emil": {
+      "source": "emilkowalski--skills",
+      "path": "skills/ask-emil",
+      "tree": "1603733c55d403fd22e7a4b59100da6ed85ce182",
+      "files": 1
+    },
+    "choreograph": {
+      "source": "emilkowalski--skills",
+      "path": "skills/choreograph",
+      "tree": "dcc35873eb678b22acd6406ee64f7571683ffd9f",
+      "files": 2
+    },
+    "fix-layout-shift": {
+      "source": "emilkowalski--skills",
+      "path": "skills/fix-layout-shift",
+      "tree": "3f8f0b360a4050f52d6c51c079eb919ded95552c",
+      "files": 2
+    },
+    "gestures": {
+      "source": "emilkowalski--skills",
+      "path": "skills/gestures",
+      "tree": "e50d119fd38fa36c3e403450fc2b5a21046da97d",
+      "files": 1
+    },
+    "learn-taste": {
+      "source": "emilkowalski--skills",
+      "path": "skills/learn-taste",
+      "tree": "d8a3daaad3f0b2db4bf42efb56c193875acb37aa",
+      "files": 1
+    },
+    "ui-research": {
+      "source": "emilkowalski--skills",
+      "path": "skills/ui-research",
+      "tree": "5075f4e42a3326773d7c147ac0fb5092351c7f80",
+      "files": 1
     }
   }
 }

@@ -1,9 +1,25 @@
 # Design and UI work
 
-Start from the product, existing interface, and requested scope. Preserve an
-established design unless a redesign is requested. For new UI without a chosen
-font, start with **Inter**; it is an intentional preference, not a defect to
-replace for novelty. Project-specific typography and explicit user choices win.
+Preserve the product's identity and established controls unless a redesign is
+requested. For new work, start with real content and the user's main action.
+
+## Visual decisions
+
+- Choose a layout that earns its space. Lead an editorial page with the story,
+  a search tool with results, and a tracking app with the next action. Use cards
+  when grouping helps comparison. Remove repeated wrappers and competing headings.
+- Pick type for the writing, data density, language and platform. Test actual
+  headlines, long labels and numbers at phone width. A system stack is a good
+  starting point for utilities. Use a distinctive face where it carries the brand.
+- Give the primary action a solid fill and secondary actions a clear outline
+  by default. Prefer a text action for low emphasis. Avoid washed-out tints.
+  Verify actual rendered styles, contrast, focus, pressed, loading and disabled
+  states. Keep status and selection understandable without color alone.
+- Use a deliberate accent and a readable neutral scale. Check light and dark
+  appearances when supported. Use motion to explain feedback or continuity.
+  Repeated actions should respond immediately.
+
+## How to work
 
 Follow the [design workflow](design/workflow.md) for every UI task. Review the
 requested screen/flow inventory first, prove a representative normal and ordinary
@@ -39,13 +55,11 @@ actual host. If guidance or a capability is unavailable, continue with ordinary
 UI and record the fallback and host-evidence gap. See the
 [early capability check](design/verification.md#early-capability-check).
 
-During new web-project setup, follow [Design setup](design/setup.md). This base
-remains stack-neutral: it does not install application components, host a registry,
-or configure a user's global tools. New compatible React apps without an existing
-component system must use Fluid as the foundational component/interaction system,
-installed selectively. Record a concrete compatibility blocker or explicit user
-exception rather than silently skipping it. Established apps and other stacks
-keep their chosen system. For new screens or substantial visual or layout changes,
+During new web-project setup, follow [Design setup](design/setup.md).
+Prefer native controls for simple needs. For richer React interactions, consider
+Base UI directly or selected Fluid components when their behavior fits. Keep
+the project's visual identity and avoid a second primitive library for the same
+control. For new screens or substantial visual or layout changes,
 use the MagicPath plugin early by default under the
 [design workflow](design/workflow.md#use-magicpath-early). Figma, generated
 references, and UI/UX Pro Max remain available when useful.

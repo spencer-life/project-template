@@ -4,10 +4,12 @@ Use a local checkout of the template as the source. Copy its tracked files into
 a fresh directory; Git archive excludes Git history, ignored issue caches, and
 machine state. Review the configuration before trusting or executing it.
 
-From the template checkout:
+From the template checkout, use Bash with a fresh destination. Run the block
+in a separate shell so a failure stops before any later step.
 
-```sh
-TEMPLATE_SOURCE_SHA=$(git rev-parse main)
+```bash
+set -euo pipefail
+TEMPLATE_SOURCE_SHA=$(git rev-parse --verify 'main^{commit}')
 mkdir ../my-project
 git archive "$TEMPLATE_SOURCE_SHA" | tar -x -C ../my-project
 cd ../my-project
@@ -31,15 +33,34 @@ only for a foundation or product choices remain open, record that boundary and
 leave those choices undecided and review the inputs actually present. Resolve
 applicable updates, advisories and owned, dated holds; if required coverage is
 unavailable, record the blocker and continue independent setup work rather than
-claiming completion or building out the application. Run `mise run ci` and other
+claiming completion or building out the application. Run `python3 scripts/mise_project.py run ci` and other
 affected checks before the first commit; do not add assumed tools or tests.
 
+Return to the new repository root. Review the untracked files and ignored
+outputs before staging the initial snapshot. Exclude credentials, caches and
+unrelated files. Inspect the index before committing.
+
 ```sh
-git add .
-git commit -m "Initialize my-project"
+git status --short --branch --untracked-files=all
+git ls-files --others --ignored --exclude-standard
+git add --dry-run -- .
 ```
 
-After the first commit, run `mise run security` to audit the local Git history.
+Compare with the source inventory from `git ls-tree -r --name-only "$TEMPLATE_SOURCE_SHA"`
+in the **source** checkout. Account for intentional removals. Global ignores
+can hide tracked template files such as `scripts/secret_scope.py` when the
+archive becomes a new repository. Stage any such verified source files by
+exact path. Never force-add the entire tree.
+
+```sh
+git add -- .
+git diff --cached --stat
+git diff --cached --check
+```
+
+Commit the reviewed snapshot with `git commit -m "Initialize my-project"`.
+
+After the first commit, run `python3 scripts/mise_project.py run security` to audit the local Git history.
 
 Use a new destination directory. Do not clone the template's `.git` directory,
 carry over its remote, or reuse its ignored `.issues/` configuration. The local

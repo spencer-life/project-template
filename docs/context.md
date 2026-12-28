@@ -42,8 +42,9 @@ useful discussion, but even a resumed thread must reconcile live state.
 Read the latest relevant checkpoint and only discussions needed to recover intent,
 decisions, constraints, and unresolved questions. Confirm the actual repository,
 owning branch, full head SHA, diff/base, and check evidence. With a checkout,
-inspect uncommitted changes and active worktrees too; a connector cannot establish
-unseen local state. Never reset or overwrite work to match an old checkpoint.
+follow [branch selection](git-workflow.md#branches-and-stacked-prs) to reconcile
+local work with the published revision. A connector cannot establish unseen
+local state. Never reset or overwrite work to match an old checkpoint.
 
 If state differs, inspect the intervening changes and update the next action.
 Separate observed facts from proposals and unknowns. Reuse exact-revision evidence
@@ -73,7 +74,8 @@ Constraints: user requirements, safeguards, and decisions that still need approv
 Completed: useful results and durable references, not a copied file inventory
 Open: unresolved questions, blockers, and unverified assumptions
 Next: the first concrete action, plus remaining milestones only when useful
-Snapshot: repository, branch, full SHA/base; dirty changes or unknown local state
+Snapshot: repository, branch, base SHA, local HEAD and published SHA or unpushed status
+Local work: owning worktree, staged or unstaged paths, untracked work or unknown state
 Validation: command/result, exact tested revision, evidence, and missing coverage
 References: relevant docs, discussions, designs, and artifacts
 ```

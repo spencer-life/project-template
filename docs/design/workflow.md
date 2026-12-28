@@ -86,7 +86,7 @@ Document chosen themes, typography, component/primitive flavor, and meaningful
 interaction exceptions with their reasons. Retain useful rejected alternatives
 when they prevent repeated exploration, at the relevant project or component
 scope; a one-off adjustment is not a universal rule for unrelated sites.
-Preserve the deliberate [Inter preference](../design.md).
+Use the [visual decisions](../design.md#visual-decisions) to fill gaps.
 Keep local consent, caches, credentials, and host trust out of shared records.
 [Impeccable context](https://impeccable.style/docs/context/).
 
@@ -244,7 +244,7 @@ impose Next.js on a Vite app. [Resource routing](resources.md) resolves overlap.
 
 One existing set of tokens and intentional decisions controls the result. A
 platform guide is not a reason to swap out an established primitive, nor is a
-generic aesthetic warning a reason to replace Inter or retime approved motion.
+generic aesthetic warning a reason to replace approved typography or retime motion.
 Correctness and accessibility issues still need evidence-based resolution.
 
 ## Choose the relevant Impeccable work
@@ -274,7 +274,7 @@ An audit-only task stops at findings. Explicit approval, trust, external action,
 and merge requirements still apply where the task and host require them.
 
 For motion, use the [platform-specific Emil route](emil-skills.md#select-one-job)
-and preserve adopted Fluid behavior. `$animate` is Emil's skill selector;
+and preserve adopted Fluid behavior. `$emil-design-eng` implements web motion.
 `$impeccable animate <target>` is a different command. Assign one implementation
 owner rather than running both to retime the same control. Fluid measures its
 interaction system; Impeccable judges broader composition and UX. Add independent

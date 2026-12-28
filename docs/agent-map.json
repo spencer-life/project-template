@@ -14,6 +14,10 @@
           "when": "Writing or adapting project instructions, architecture, or decision records"
         },
         {
+          "route": "dependencies",
+          "when": "Selecting or changing an application stack during setup"
+        },
+        {
           "route": "environments"
         },
         {
@@ -170,6 +174,10 @@
         {
           "doc": "docs/stacks.md",
           "when": "Selecting application stack or working on JS/TS dependencies"
+        },
+        {
+          "doc": "docs/tanstack.md",
+          "when": "Evaluating TanStack or choosing how a JS/TS app handles shared server data, routes, complex forms, grids or long lists"
         },
         {
           "doc": "docs/effect.md",

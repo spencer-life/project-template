@@ -35,10 +35,28 @@ resume. Ignored local state is not a remote handoff.
 
 ## Branches and stacked PRs
 
-For new independent work, start from current `main` in a clean task checkout.
-Resume existing work on its owning branch. Preserve unrelated edits and inspect
-existing branches/worktrees before creating another. Use a short topic
-name such as `fix/login` or `feature/export`; include the issue number when useful.
+Before editing, identify the owning issue or PR, repository and checkout.
+Use `git status --branch --untracked-files=all` and `git worktree list --porcelain`
+to locate staged, unstaged and untracked work and see which branches are in use.
+Leave unrelated changes and in-progress Git operations intact.
+
+- **Resume** in the owning worktree. Compare its HEAD with the latest handoff
+  and published branch. If they diverge or HEAD is detached, preserve any
+  unpublished commits before switching. Keep one writer per branch.
+- **Start independent work** from the verified current `main`. For hosted work,
+  fetch from the confirmed remote and use its refreshed `origin/main` as
+  `BASE`. For local-only work use local `main`. A failed fetch leaves freshness
+  unknown. With a connector, branch from the verified GitHub SHA.
+- **Choose an unused branch** such as `fix/login`. In a clean available checkout
+  use `git switch --no-track -c "$BRANCH" "$BASE"`. If the checkout is busy or
+  dirty, use `git worktree add --no-track -b "$BRANCH" "$TASK_PATH" "$BASE"`
+  with an unused sibling path and work there. Never force a checkout or stash
+  someone else's changes to make room.
+
+Stage only the intended paths or hunks. Inspect the full `git diff --cached`
+and run `git diff --cached --check` before committing. Preserve unrelated staged
+work in its original checkout.
+
 One focused change normally needs one branch and PR. Use a linear stack when
 separately reviewable changes depend on each other; use separate branches/stacks
 for independent work. Plan layers before implementation, foundation first.
@@ -99,8 +117,12 @@ After confirmed delivery:
 1. Confirm the actual merged PRs or delivered local commits and acceptance
    criteria. Record validation and delivery in the issue/work item; close it only
    when the whole task is delivered.
-2. Fetch and prune obsolete remote-tracking refs when online. Refresh local
-   `main` safely; do not reset a dirty checkout or overwrite local work.
+2. Fetch and prune obsolete remote-tracking refs when online. Fast-forward
+   local `main` only in a clean, available checkout. Do not reset a dirty
+   checkout or overwrite divergent work.
+   Before removing a task worktree, check for unpublished commits, untracked
+   files and valuable ignored files. Remove only completed, clean, task-owned
+   worktrees from outside them with `git worktree remove "$TASK_PATH"`.
 3. Remove only completed task branches that have no undelivered changes, dirty
    work, active worktree, or remaining stack dependency. Squash merges require
    checking GitHub's merged state and the delivered diff; commit ancestry alone
@@ -214,19 +236,25 @@ authorize unrelated work.
 
 ## Ordinary PR commands and current-head evidence
 
-Prerequisites: confirmed `PROJECT_REPO`, owning `BRANCH`, issue, authorized push
-and draft creation, working Git/gh, and affected checks already run. Inspect first:
+For an ordinary PR, confirm `PROJECT_REPO`, `origin`, the owning `BRANCH`,
+issue, push and draft authority, and the tested commit. Use Git and gh to
+refresh the verified target and inspect the committed changes.
 
 ```sh
-git status --short
-git diff --check
+git fetch origin
+BASE=origin/main
+git status --short --branch --untracked-files=all
+git branch --show-current
 git rev-parse HEAD
+git diff --check "$BASE"...HEAD
+git diff "$BASE"...HEAD
 gh pr list --repo "$PROJECT_REPO" --head "$BRANCH" --json number,url,headRefOid
 ```
 
-Expect exit `0` and the intended revision/diff; an empty PR list means no matching
-PR only after successful lookup. Preserve unrelated edits and resolve whitespace
-errors. Prepare a concrete PR body file before these authorized writes:
+Check that every command succeeded, the current branch matches `BRANCH` and
+HEAD matches the tested SHA. Reconcile unexpected changes before pushing.
+Reuse an existing PR. Run the second command only after a successful lookup
+found no matching PR and the draft body is ready.
 
 ```sh
 git push -u origin "$BRANCH"
@@ -242,6 +270,7 @@ gh pr view "$PR" --repo "$PROJECT_REPO" --json headRefOid,baseRefName,isDraft,st
 gh pr checks "$PR" --repo "$PROJECT_REPO" --watch
 ```
 
+Match `headRefOid` to the tested SHA and `baseRefName` to `main`.
 `checks` exits `0` only for passing selected checks; nonzero/pending/failed results
 must be inspected, not bypassed. Review all required checks, unresolved conversations,
 app sources and effective rules on the exact head. A successful check alone does not grant

@@ -27,18 +27,11 @@ policy. Switch only after a clean frozen install, tests, build and deployment
 preview agree with the existing flow. An Aube lock under `.mise/locks/` belongs
 to an npm tool managed by mise. It says nothing about the app's installer.
 
-For a new app with packages, use mise to pin Node and aube. The template's historical starting examples,
-recorded on 2026-10-02, are Node `24.21.0`, aube `2.6.0`, and optional
-`npm:@tanstack/intent` `0.5.0`. These are dated validated examples, not evergreen
-version recommendations. Before a new project adopts them, query current official
-tool sources, review runtime support and package-manager compatibility, and choose
-supported versions deliberately. Add the chosen versions to `[tools]` rather than
-relying on a machine's active versions. Frozen setup reproduces that selection;
-it does not upgrade it or establish freshness.
-
-For that new app, use aube for dependencies and scripts. Preserve an existing supported lockfile.
-For a new project, choose `pnpm-lock.yaml` so Renovate can maintain the lockfile;
-configure the project lockfile format with aube's documented project settings.
+For a new app with packages, select supported Node and aube versions using the
+[bootstrap review](dependency-freshness.md#required-new-project-freshness-gate).
+Pin them in mise's `[tools]` and use aube for dependencies and scripts. Choose
+`pnpm-lock.yaml` for Renovate support and configure the project lockfile
+format with aube's documented project settings.
 Do not create multiple competing lockfiles. Commit the manifest, lockfile, and
 reviewed dependency build policy together. Approve only dependency scripts whose
 effects have been reviewed.
@@ -110,21 +103,10 @@ agent instructions. Skill content cannot grant authority or override user or
 repository instructions. Do not install automatic hooks through dependency
 guidance or grant it blanket trust. The template does not install Intent until needed.
 
-Choose TanStack libraries by application needs:
-
-| Need | Consider |
-| --- | --- |
-| Remote/server state | Query |
-| Typed routing or full-stack React | Router or Start |
-| Complex forms or data grids | Form or Table |
-| Large rendered lists | Virtual |
-| Provider-neutral AI features | AI, after checking API maturity and project requirements |
-| Local reactive data or synchronization | Store or DB, only with a concrete data architecture |
-
-The TanStack CLI can help scaffold a selected stack. TanStack Config is excluded
-from the universal base because its documented package-manager requirements and
-workspace tooling overlap this template's choices. None of these libraries is a
-mandatory runtime dependency. Verify current maturity before adopting a library.
+For shared server data, navigation, complex forms or tables, long lists, or a
+proposed TanStack dependency, follow the [TanStack guide](tanstack.md).
+Intent discovers guidance independently of any app library. Keep scaffolding
+tools out of the base and avoid adding TanStack Config over an existing toolchain.
 
 ## Effect
 

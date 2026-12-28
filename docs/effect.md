@@ -4,16 +4,14 @@ Effect is an optional TypeScript library, not a template default.
 Consider it when the application has several interacting typed failures,
 retry policies, concurrency, resources with cleanup, or dependency injection
 that ordinary functions and existing framework facilities no longer express
-clearly. Use aube for package operations while preserving the project's
-supported lockfile and workspace boundaries. For a new project, use the
-`pnpm-lock.yaml` choice documented in [stacks](stacks.md); don't add a second
-lockfile.
+clearly. Keep the app's package manager, lockfile and workspace boundaries.
+For new apps, follow [stack setup](stacks.md#javascript-and-typescript).
 
 ## Add it to the application
 
 Preserve the project's current Effect major unless a migration is requested.
-The following verified command is an example for a new project choosing v4;
-check the current release and support status when adopting later. The
+This example applies to a new aube project choosing v4. Check the current
+release and support status before adopting it. The
 [Effect 4.0 announcement](https://effect.website/blog/releases/effect/40)
 describes the stable release and package scope:
 

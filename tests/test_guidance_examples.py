@@ -10,7 +10,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-SOURCE = Path(__file__).resolve().parents[1]
+from tests.project_fixture import NON_UI, SOURCE
 
 
 def python_recipe(document: str, marker: str) -> str:
@@ -21,6 +21,9 @@ def python_recipe(document: str, marker: str) -> str:
 
 class GuidanceRecipeTests(unittest.TestCase):
     def test_impeccable_context_uses_project_local_pinned_cache(self):
+        if NON_UI and not (SOURCE / "docs/design/setup.md").exists():
+            self.assertFalse((SOURCE / "docs/design.md").exists())
+            return
         document = (SOURCE / "docs/design/setup.md").read_text()
         recipe = document.split("```sh\n", 1)[1].split("\n```", 1)[0]
         source_scripts = SOURCE / ".agents/skills/impeccable/scripts"
@@ -44,6 +47,9 @@ class GuidanceRecipeTests(unittest.TestCase):
             self.assertFalse((root / "unavailable-home/.impeccable").exists())
 
     def test_impeccable_context_populates_project_cache_after_verified_download(self):
+        if NON_UI and not (SOURCE / "docs/design/setup.md").exists():
+            self.assertFalse((SOURCE / "docs/design.md").exists())
+            return
         document = (SOURCE / "docs/design/setup.md").read_text()
         recipe = document.split("```sh\n", 1)[1].split("\n```", 1)[0]
         source_scripts = SOURCE / ".agents/skills/impeccable/scripts"
@@ -100,7 +106,7 @@ class GuidanceRecipeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "project"
             root.mkdir()
-            skill = root / ".agents/skills/animate"
+            skill = root / ".agents/skills/emil-design-eng"
             skill.mkdir(parents=True)
             command = [sys.executable, "-", str(skill)]
             missing = subprocess.run(

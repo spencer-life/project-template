@@ -26,8 +26,8 @@ projects, and remove creation links from root instructions. Preserve the map lin
 when rewriting AGENTS.md for the actual stack. This task adapts navigation only;
 follow [project adaptation](project-adaptation.md) to personalize guidance and
 review callers before deleting unused documentation. Repeated runs are safe.
-Inherited `docs/work/0001`, `0002`, and `0003` are explicitly template history,
-not open generated-project work; retain provenance or remove after reference review.
+Treat inherited [work records](work/README.md) marked as template history as
+provenance. Remove them only after reviewing references.
 
 `mise run lint` and `mise run ci` validate the map offline; focused regressions run
 through `mise run test`. When changing document headings, tasks or routes, update

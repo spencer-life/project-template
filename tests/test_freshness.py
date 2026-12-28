@@ -67,6 +67,39 @@ class FreshnessTests(unittest.TestCase):
             "time": {"7.1.0": "2026-09-01T00:00:00Z"},
         }
 
+    def test_only_exact_pins_need_a_second_version_lookup(self):
+        lock = {
+            "lockfileVersion": 3,
+            "packages": {"node_modules/is-number": {"version": "7.0.0"}},
+        }
+        for declared, expected in (
+            ("^7.0.0", ["is-number@^7.0.0"]),
+            ("7.0.0", ["is-number@7.0.0", "is-number@^7.0.0"]),
+        ):
+            with self.subTest(declared=declared):
+                manifest = {"dependencies": {"is-number": declared}}
+                with patch.object(freshness, "query", side_effect=self.response) as spy:
+                    (row,) = freshness.npm_inventory(Path.cwd(), manifest, lock)
+                commands = [call.args[0] for call in spy.call_args_list]
+                lookups = [c[2] for c in commands if c[3] == "version"]
+                self.assertEqual(lookups, expected)
+                self.assertEqual(len(commands), len(expected) + 1)
+                self.assertEqual(row["current_eligible"], "7.1.0")
+                self.assertEqual(row["latest"], "8.0.0")
+                self.assertEqual(row["status"], "update-available")
+
+    def test_range_rejects_out_of_date_lock_before_metadata_lookup(self):
+        manifest = {"dependencies": {"is-number": "^7.0.0"}}
+        lock = {
+            "lockfileVersion": 3,
+            "packages": {"node_modules/is-number": {"version": "6.0.0"}},
+        }
+        with patch.object(freshness, "query", side_effect=self.response) as spy:
+            (row,) = freshness.npm_inventory(Path.cwd(), manifest, lock)
+        spy.assert_called_once()
+        self.assertEqual(row["status"], "incomplete")
+        self.assertIn("does not satisfy manifest", row["error"])
+
     def test_inventory_detects_pins_even_when_exact_requests_do_not_move(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -344,7 +377,7 @@ class MiseSidecarTests(unittest.TestCase):
                 report = freshness.inventory(root, NOW)
                 self.assertEqual(report["exit_code"], 2)
                 self.assertTrue(
-                    any("unrelated/pyproject.toml" in e for e in report["errors"])
+                    any(str(other.relative_to(root)) in e for e in report["errors"])
                 )
 
 

@@ -11,22 +11,21 @@ from unittest.mock import patch
 from scripts import project_adapt
 from scripts.agent_map import adapt, validate
 from scripts.project_adapt import plan
-from scripts.project_init import apply_changes, build_plan
-
-SOURCE = Path(__file__).resolve().parents[1]
+from tests.project_fixture import (
+    INITIALIZED,
+    METADATA,
+    NON_UI,
+    SOURCE,
+    initialize_fixture,
+    navigation_fixture,
+)
 
 
 class AgentMapTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name) / "project"
-        shutil.copytree(
-            SOURCE,
-            self.root,
-            ignore=shutil.ignore_patterns(
-                ".git", "__pycache__", ".ruff_cache", ".repo-state"
-            ),
-        )
+        navigation_fixture(self.root)
         self.data = json.loads((self.root / "docs/agent-map.json").read_text())
 
     def tearDown(self):
@@ -115,10 +114,14 @@ class AgentMapTests(unittest.TestCase):
 
     def test_required_and_conditional_reads_preserve_order(self):
         data = adapt(self.data, "ui")
-        motion = next(r for r in data["routes"] if r["id"] == "motion")
-        self.assertEqual(
-            motion["reads"], [{"doc": "docs/design/emil-skills.md"}, {"route": "ui"}]
-        )
+        routes = {r["id"]: r for r in data["routes"]}
+        if NON_UI:
+            self.assertFalse({"motion", "ui", "browser"} & routes.keys())
+        else:
+            self.assertEqual(
+                routes["motion"]["reads"],
+                [{"doc": "docs/design/emil-skills.md"}, {"route": "ui"}],
+            )
         self.write(data)
         self.assertEqual(validate(self.root), [])
         data["routes"][0]["reads"].append(
@@ -127,11 +130,21 @@ class AgentMapTests(unittest.TestCase):
         self.write(data)
         self.assertTrue(any("missing doc" in e for e in validate(self.root)))
 
+    def test_stack_guidance_stays_conditional_after_adaptation(self):
+        for scope in ("undecided", "ui", "established-non-ui"):
+            with self.subTest(scope=scope):
+                data = adapt(self.data, scope)
+                reads = {r["id"]: r["reads"] for r in data["routes"]}
+                for route, field, target in (
+                    ("setup", "route", "dependencies"),
+                    ("dependencies", "doc", "docs/tanstack.md"),
+                ):
+                    matches = [r for r in reads[route] if r.get(field) == target]
+                    self.assertEqual(len(matches), 1, target)
+                    self.assertTrue(matches[0].get("when", "").strip(), target)
+
     def test_generated_adaptation_scopes_and_repeat(self):
-        changes, _ = build_plan(
-            self.root, "example", "private", "https://github.com/example/example.git"
-        )
-        apply_changes(self.root, changes)
+        initialize_fixture(self.root)
         original_agents = (self.root / "AGENTS.md").read_text()
         for scope in ("undecided", "ui", "established-non-ui"):
             with self.subTest(scope=scope):
@@ -144,8 +157,9 @@ class AgentMapTests(unittest.TestCase):
                 ids = {r["id"] for r in data["routes"]}
                 self.assertFalse({"create", "maintenance"} & ids)
                 self.assertTrue({"environments", "skills", "work", "delivery"} <= ids)
-                self.assertEqual("motion" in ids, scope != "established-non-ui")
-                self.assertEqual("browser" in ids, scope != "established-non-ui")
+                has_design = not NON_UI and scope != "established-non-ui"
+                self.assertEqual("motion" in ids, has_design)
+                self.assertEqual("browser" in ids, has_design)
                 self.assertEqual(validate(self.root), [])
                 self.assertIn("(docs/agent-map.json)", changes["AGENTS.md"])
                 self.assertIn("docs/environments.md", changes["AGENTS.md"])
@@ -161,19 +175,22 @@ class AgentMapTests(unittest.TestCase):
                 self.assertNotIn("docs/new-project.md", changes["AGENTS.md"])
                 self.assertEqual(
                     "Agent Browser" in changes["AGENTS.md"],
-                    scope != "established-non-ui",
+                    has_design,
                 )
                 if scope == "established-non-ui":
                     self.assertNotIn(
                         "docs/design/verification.md", changes["AGENTS.md"]
                     )
                 self.assertEqual(plan(self.root, scope), changes)
-        shutil.rmtree(self.root / "docs/design")
-        (self.root / "docs/design.md").unlink()
+        if not NON_UI:
+            shutil.rmtree(self.root / "docs/design")
+            (self.root / "docs/design.md").unlink()
         self.assertEqual(validate(self.root), [])
-        for path in (self.root / "docs/work").glob("000*.md"):
-            self.assertIn("Template history:", path.read_text())
-            self.assertNotIn("Status: open", path.read_text())
+        for path in (SOURCE / "docs/work").glob("000*.md"):
+            text = path.read_text()
+            if not INITIALIZED or "Template history:" in text:
+                self.assertIn("Template history:", text)
+                self.assertNotIn("Status: open", text)
 
     def test_adaptation_write_failure_restores_both_navigation_files(self):
         changes = {
@@ -235,6 +252,7 @@ class AgentMapTests(unittest.TestCase):
         self.assertEqual(agent_map.stat().st_mode & 0o777, 0o600)
 
     def test_source_cannot_be_adapted(self):
+        (self.root / METADATA).write_text(json.dumps({"initialized": False}))
         with self.assertRaisesRegex(ValueError, "initialize"):
             plan(self.root, "ui")
 

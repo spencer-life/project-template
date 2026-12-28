@@ -5,16 +5,20 @@ import json
 import shutil
 import subprocess
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 from scripts import project_adapt
 from scripts.agent_map import validate as validate_map
-from scripts.project_init import apply_changes, build_plan
 from scripts.skill_packages import MANIFEST, directory_id, object_id, validate
-
-SOURCE = Path(__file__).resolve().parents[1]
+from tests.project_fixture import (
+    INITIALIZED,
+    SOURCE,
+    initialize_fixture,
+    navigation_fixture,
+)
 
 
 class SkillPackageTests(unittest.TestCase):
@@ -259,15 +263,30 @@ class SkillPackageTests(unittest.TestCase):
 
 
 class RepositorySkillIntegrationTests(unittest.TestCase):
+    def copy_skills(self, root):
+        """Leave local agent state and unrelated application files behind."""
+        for folder in ("skills", "skill-notices"):
+            source = SOURCE / ".agents" / folder
+            if source.exists():
+                shutil.copytree(source, root / ".agents" / folder, symlinks=True)
+        (root / ".agents").mkdir(exist_ok=True)
+        shutil.copy2(SOURCE / MANIFEST, root / MANIFEST)
+
     def test_removing_agent_browser_entry_leaves_rejected_orphan(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            shutil.copytree(SOURCE / ".agents", root / ".agents")
+            self.copy_skills(root)
             manifest = root / MANIFEST
             data = json.loads(manifest.read_text())
-            del data["packages"]["agent-browser"]
+            browser = root / ".agents/skills/agent-browser"
+            if INITIALIZED and "agent-browser" not in data["packages"]:
+                self.assertFalse(browser.exists())
+                browser.mkdir(parents=True)
+                (browser / "SKILL.md").write_text("Unclassified package")
+            else:
+                del data["packages"]["agent-browser"]
             manifest.write_text(json.dumps(data))
-            self.assertTrue((root / ".agents/skills/agent-browser/SKILL.md").is_file())
+            self.assertTrue((browser / "SKILL.md").is_file())
             self.assertEqual(
                 validate(root),
                 ["skill packages: unclassified skill directory: agent-browser"],
@@ -277,9 +296,13 @@ class RepositorySkillIntegrationTests(unittest.TestCase):
         self.assertEqual(validate(SOURCE), [])
         data = json.loads((SOURCE / MANIFEST).read_text())
         index = (SOURCE / "docs/skills.md").read_text()
+        attrs = (SOURCE / ".gitattributes").read_text().splitlines()
+        config = tomllib.loads((SOURCE / ".rumdl.toml").read_text())
         for name in data["packages"]:
             with self.subTest(skill=name):
                 self.assertIn(f"../.agents/skills/{name}/SKILL.md", index)
+                self.assertIn(f"/.agents/skills/{name}/** -text", attrs)
+                self.assertIn(f".agents/skills/{name}/**", config["global"]["exclude"])
         self.assertFalse((SOURCE / ".agents/skills/manifest.json").exists())
         self.assertFalse(
             (
@@ -288,9 +311,13 @@ class RepositorySkillIntegrationTests(unittest.TestCase):
         )
 
     def test_explicit_only_source_flags_are_preserved(self):
-        for name in ("prototype", "review-animations"):
+        packages = json.loads((SOURCE / MANIFEST).read_text())["packages"]
+        for name in ("ask-emil", "learn-taste", "pick-ui-library", "prototype"):
             with self.subTest(skill=name):
                 path = SOURCE / ".agents/skills" / name
+                if INITIALIZED and name not in packages:
+                    self.assertFalse(path.exists())
+                    continue
                 self.assertIn(
                     "disable-model-invocation: true", (path / "SKILL.md").read_text()
                 )
@@ -299,17 +326,9 @@ class RepositorySkillIntegrationTests(unittest.TestCase):
     def test_generated_adaptation_preserves_packages_and_routes(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "project"
-            shutil.copytree(
-                SOURCE,
-                root,
-                ignore=shutil.ignore_patterns(
-                    ".git", "__pycache__", ".repo-state", ".ruff_cache"
-                ),
-            )
-            changes, _ = build_plan(
-                root, "example", "private", "https://github.com/example/example.git"
-            )
-            apply_changes(root, changes)
+            navigation_fixture(root)
+            self.copy_skills(root)
+            initialize_fixture(root)
             original_agents = (root / "AGENTS.md").read_text()
             original_map = (root / "docs/agent-map.json").read_text()
             for scope in ("undecided", "ui", "established-non-ui"):
@@ -323,13 +342,24 @@ class RepositorySkillIntegrationTests(unittest.TestCase):
     def test_freshness_identifies_pristine_tool_manifest_without_app_install(self):
         from scripts import freshness
 
-        with patch.object(freshness, "tool_inventory", return_value=[]):
-            report = freshness.inventory(SOURCE)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.copy_skills(root)
+            (root / "mise.toml").write_text("[tools]\n")
+            with (
+                patch.object(freshness, "tool_inventory", return_value=[]),
+                patch.object(freshness, "query", side_effect=AssertionError("offline")),
+            ):
+                report = freshness.inventory(root)
         self.assertEqual(report["errors"], [])
         inputs = report["bundled_skill_runtime_inputs"]
-        self.assertEqual(len(inputs), 1)
-        self.assertEqual(inputs[0]["skill"], "fluid-functionalism")
-        self.assertEqual(inputs[0]["status"], "runtime-not-audited")
+        packages = json.loads((SOURCE / MANIFEST).read_text())["packages"]
+        if not INITIALIZED or "fluid-functionalism" in packages:
+            self.assertEqual(len(inputs), 1)
+            self.assertEqual(inputs[0]["skill"], "fluid-functionalism")
+            self.assertEqual(inputs[0]["status"], "runtime-not-audited")
+        else:
+            self.assertEqual(inputs, [])
         self.assertNotIn("application_adapter", report)
 
     def test_no_task_import_or_probe_infrastructure_remains(self):

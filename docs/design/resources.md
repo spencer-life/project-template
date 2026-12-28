@@ -8,28 +8,21 @@ Use [design setup](setup.md) for application wiring and runtime readiness.
 
 ## UI icons
 
-For new projects without an established icon system, use Hugeicons as the only
-UI icon library. Preserve an existing project's approved icon system unless a
-migration is requested; record that project-specific choice. Choose official
-free assets, or assets already covered by the project's valid Hugeicons license
-and permitted for its use; do not acquire paid assets for template work.
-In a Hugeicons project, do not use another icon library, emoji as UI icons, or
-hand-drawn, generated, or custom SVG UI icons. If a needed symbol is missing,
-choose a semantically accurate Hugeicons alternative, use clear text when
-appropriate, or ask before using another source. Never use a misleading icon
-just to satisfy the library rule. Give interactive icons accessible names and
-preserve meaningful text/context; decorative icons must not add redundant
-screen-reader output. This rule covers interface icons only; artwork,
-logos, charts and diagrams, and ordinary chat-status emojis are outside its
-scope. See the official [Hugeicons library](https://hugeicons.com/icons) and
-[license](https://hugeicons.com/faq/general/license).
+Use one coherent icon family. Preserve existing choices. For a new design,
+start with [Hugeicons](https://hugeicons.com/icons) when the free set fits.
+An accessible family already supplied by the chosen component system can avoid
+another dependency. Check usage rights and the actual glyphs at display size.
+Keep weight, size and optical alignment consistent. Use clear text for ambiguous
+actions, give icon-only buttons accessible names and hide decorative glyphs
+from assistive technology. This guidance applies to controls, separate from
+logos, diagrams and artwork.
 
 ## Owners and overlap
 
 | Resource | Trigger and responsibility |
 | --- | --- |
 | [Impeccable](https://impeccable.style/docs/) — `$impeccable <request>` | Visual/UX direction, layout, hierarchy, content, critique, and focused finishing. Preserve deliberate project decisions and use one enabled provider. See [command contracts](workflow.md#choose-the-relevant-impeccable-work). |
-| [Fluid Functionalism](https://github.com/mickadesign/fluid-functionalism) — `$fluid-functionalism` | Required for new compatible React UI without an established system, and for adopted Fluid work. Owns registry composition, custom motion and measured interaction review. Follow the [Fluid recipe](fluid.md). |
+| [Fluid Functionalism](https://github.com/mickadesign/fluid-functionalism) — `$fluid-functionalism` | Use when selecting or working with Fluid. Covers registry composition, custom motion and measured interaction review. Follow the [Fluid recipe](fluid.md). |
 | [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) — `$modern-web-guidance` | Search, then retrieve the selected browser-native pattern before applicable web-feature work. Use the loaded skill's version flag and respect browser targets/fallbacks. See [setup](setup.md). |
 | [Vercel React Best Practices](https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices) — `$vercel-react-best-practices` | React rendering, data flow, and performance. Read applicable rules; server/Next.js rules apply only where that architecture exists. |
 
@@ -45,12 +38,9 @@ broader experience; platform guidance informs correct browser implementation;
 React guidance addresses relevant engineering. Share evidence and merge duplicate
 findings rather than letting each reviewer redesign the same control.
 
-Product requirements and deliberate project decisions outrank generic aesthetic
-heuristics. Inter is the [intentional starting font](../design.md). A supported
-narrow exception is preferable to replacing it for uniqueness. This is not an
-exception from semantics, readability, contrast, keyboard access, or other real
-correctness requirements. For a conflict, inspect the implementation and explain
-the actual tradeoff rather than averaging incompatible rules.
+Apply [visual decisions](../design.md#visual-decisions) within the product's
+established system. Resolve conflicts using observed behavior, readability,
+accessibility and user needs.
 
 ## Conditional design and architecture resources
 
@@ -89,15 +79,13 @@ For stack choice and authority, follow [Stacks](../stacks.md#add-the-stack-the-p
 | --- | --- |
 | App framework | Plain HTML/CSS/JS for small static work; Astro for content-led sites; React with Vite for client-side React; Next.js or TanStack Start when React server/full-stack needs justify them; Vue/Nuxt or Svelte/SvelteKit when ecosystem and deployment fit. |
 | Build tool | Vite is a build tool for Vite ecosystems, not a Next.js builder replacement. Vite Plus is a broader toolchain: check its [guide](https://viteplus.dev/guide/), [local CLI](https://viteplus.dev/guide/local-cli), and [upgrade](https://viteplus.dev/guide/upgrade-project) against the current environment. |
-| Styling and components | CSS/modules, Tailwind, Base UI or Radix primitives, shadcn/ui, or the existing approved system. For compatible new React projects without an established primitive, prefer Fluid's Base UI flavor. |
-| Feature dependencies | Add only for a concrete need after checking compatibility and existing ownership; avoid overlapping state, routing, motion, and form systems. |
+| Styling and components | CSS/modules, Tailwind, Base UI or Radix primitives, shadcn/ui, or the existing approved system. |
+| Feature dependencies | For server data, routing, forms, tables or long lists, use the [TanStack guide](../tanstack.md). Keep the existing component system and avoid duplicate state or motion owners. |
 
-For compatible new React projects without an established component system, prefer
-React + Vite + Tailwind with Fluid's Base UI flavor. Base UI's direct React
-package is [`@base-ui/react`](https://base-ui.com/llms.txt); when using Fluid,
-select registry items under `@fluid/base/...`. Preserve existing Radix projects
-and other established systems; this preference does not trigger migrations. It
-is guidance only: the neutral template does not install application UI packages.
+React + Vite + Tailwind is a starting point for client apps. Reuse established
+projects' tooling and primitives. If selecting Base UI, choose its
+[direct package](https://base-ui.com/llms.txt) or matching `@fluid/base/...`
+registry items according to the interaction needed.
 Vite Plus can manage Node/package tooling and overlap with mise, aube, and pnpm.
 Preserve established runtime/package ownership and use version-matched official
 documentation for the chosen framework and dependencies.
@@ -108,7 +96,7 @@ documentation for the chosen framework and dependencies.
 | --- | --- |
 | [shadcn CLI](https://ui.shadcn.com/docs/cli) and skill/MCP | The full skill is bundled; its CLI runtime is separate. Load available matching host/manual guidance; inspect `info --json`, component docs and `view`, then supported dry-run/diff previews before changes. Fluid uses this registry tooling; follow its [component ownership rules](fluid.md#register-preview-and-install-selectively). The [reviewed skill](https://github.com/shadcn-ui/ui/blob/main/skills/shadcn/SKILL.md) is named `shadcn` but sets `user-invocable: false`; do not promise a universally callable `$shadcn`. Registry/config/component installs write files and dependencies. A checklist does not run checks. |
 | [Emil's skills](emil-skills.md) | Required relevant guidance for every animation or motion task, including Fluid and native work. Preserve full upstream packages and invocation restrictions, task authority, and adopted Fluid tokens rather than adding a competing system. |
-| [Animation Playground](https://animation-playground-murex.vercel.app/) | Reusable motion recipes to adapt alongside Emil's principles; inspect the full recipe, use/avoid guidance, reduced-motion behavior, dependencies, and sources first. See [motion examples](emil-skills.md#reusable-motion-examples). |
+| [Animation Playground](emil-skills.md#reusable-motion-examples) | Optional examples for a specific interaction. Follow the recipe and verification guidance there. |
 | [Motion](https://motion.dev/docs) | Application animation library, not a bundled skill. Reuse for UI gesture, spring, layout, or exit-transition needs; see [performance](https://motion.dev/docs/performance) and [accessibility](https://motion.dev/docs/react-accessibility). Avoid duplicate packages/providers and apply [version-aware performance guidance](emil-skills.md#resolve-overlap-without-editing-the-skills). |
 | [GSAP](https://gsap.com/docs/v3/) | Application animation library with eight bundled, pinned GSAP guidance skills (`$gsap-core`, `$gsap-frameworks`, `$gsap-performance`, `$gsap-plugins`, `$gsap-react`, `$gsap-scrolltrigger`, `$gsap-timeline`, `$gsap-utils`). Select only matching skills for complex timeline, scroll, or SVG work; preserve an existing choice and follow its integration/cleanup guidance. |
 | [Storybook](https://storybook.js.org/docs) | Existing Storybook or a component-heavy system needing isolated states; complements integrated app checks. |
@@ -164,7 +152,7 @@ research when available. Prefer official docs/upstream source and publisher
 llms.txt indexes. Use the actual discovery tool schemas: resolve a Context7
 library ID before querying its docs, and use Exa/search for unresolved research.
 Neither is a design-system owner. For substantive JS/TS dependency guidance,
-follow the existing [Intent route](../stacks.md); do not add a second instruction
+follow the existing [Intent route](../stacks.md#dependency-guidance-and-tanstack); do not add a second instruction
 loader or hooks merely for UI work. [Verification](verification.md) owns browser selection, host
 limits, accessibility, and evidence. Fluid's [audit guidance](fluid.md#measure-without-inventing-findings)
 adds interaction measurements, not a replacement for those checks.
