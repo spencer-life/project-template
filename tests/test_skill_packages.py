@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 import shutil
 import subprocess
 import tempfile
@@ -120,6 +121,8 @@ class SkillPackageTests(unittest.TestCase):
     def test_executable_mode_drift_is_rejected(self):
         path = self.package / "SKILL.md"
         path.chmod(0o755)
+        if os.name == "nt" and not path.stat().st_mode & 0o111:
+            self.skipTest("Windows chmod cannot set POSIX executable bits")
         self.assertTrue(any("tree differs" in e for e in validate(self.root)))
 
     def test_notice_drift_is_rejected(self):

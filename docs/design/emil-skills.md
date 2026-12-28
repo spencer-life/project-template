@@ -35,7 +35,7 @@ Reuse the accessible component or primitive the app already uses when it fits.
 For an unresolved choice, see [resource routing](resources.md).
 
 Preserve adopted Fluid components/tokens. Emil informs purpose, restraint,
-implementation, and review, while Impeccable owns broader UX critique. Resolve a
+implementation, and review. Use the [rendered design review](workflow.md#review-the-rendered-design). Resolve a
 concrete conflict against product requirements, accessibility, and the established
 system; do not average competing timings or independently redesign the same control.
 

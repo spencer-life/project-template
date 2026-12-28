@@ -7,7 +7,8 @@ and applicable references from the actual checkout.
 
 ## Select the applicable set
 
-Use Impeccable for UI/UX direction and review, Modern Web Guidance before applicable
+Start with the [product brief](workflow.md#establish-and-preserve-context).
+Use Modern Web Guidance before applicable
 web-platform implementation, and React Best Practices for React engineering.
 Follow [the component guidance](resources.md#stack-layers) when a control
 needs more than native behavior. Preserve established systems.
@@ -26,28 +27,12 @@ Install selected components only in the real application, using its package
 manager. Check the [visual decisions](../design.md#visual-decisions) and
 [UI icon policy](resources.md#ui-icons).
 
-Inspect each selected skill's actual runtime requirements. Impeccable's launcher
-may download a versioned engine; Fluid scripts need the runtimes stated in their
-source; Agent Browser needs its CLI/browser. Modern Web Guidance's search tool
+Inspect each selected skill's actual runtime requirements. Fluid scripts need
+their documented runtimes. Agent Browser needs its CLI and browser. Modern Web Guidance's search tool
 needs its documented runtime/network; use generic non-sensitive queries and
 `DISABLE_TELEMETRY=1` for private project queries. Network or install permission
 is separate from skill selection. Use the skill's documented fallback and report
 unavailable execution; never claim a script ran from reading its instructions.
-
-For the bundled Impeccable launcher, choose a writable project-local engine cache
-before the first context launch when the default home cache is unavailable. From
-the project root, the launcher's supported `IMPECCABLE_HOME` override is:
-
-```sh
-IMPECCABLE_HOME="$PWD/.repo-state/impeccable" .agents/skills/impeccable/scripts/impeccable context
-```
-
-Use the same override for later launcher calls in that project. The cache is
-ignored local state, not a change to the bundled skill or global configuration.
-The launcher still needs an available engine or permitted network access for its
-version-pinned, checksum-verified download. If the launch fails, follow the
-selected skill's required failure message and direct-context fallback; report
-what actually ran and any remaining runtime or network limitation.
 
 Start without automatic hooks. Enable only reviewed project-local hooks when
 within scope, with host trust and existing ownership checked through the

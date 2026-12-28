@@ -32,20 +32,6 @@
         }
       }
     },
-    "pbakaus--impeccable": {
-      "repository": "pbakaus/impeccable",
-      "revision": "dad8dbb3aac21ad1fa236c110315ef4abece23e8",
-      "notices": {
-        "LICENSE": {
-          "upstream_path": "LICENSE",
-          "blob": "bb3f6d23b1f8025514a62a12b51b47d73e3c9aa9"
-        },
-        "NOTICE.md": {
-          "upstream_path": "NOTICE.md",
-          "blob": "0468271c904ae334cfaf27da6f8df3d5f419a1f0"
-        }
-      }
-    },
     "GoogleChrome--modern-web-guidance": {
       "repository": "GoogleChrome/modern-web-guidance",
       "revision": "65e7edd67e77420eaf02c5df00fdc0521417d809",
@@ -154,12 +140,6 @@
       "path": "skills/fluid-functionalism",
       "tree": "155bf6e12263603fa73f8d0c001378a9d4c0efe5",
       "files": 9
-    },
-    "impeccable": {
-      "source": "pbakaus--impeccable",
-      "path": ".agents/skills/impeccable",
-      "tree": "f09f5ad7f7d913f9d4eeecd464c59868b27406ba",
-      "files": 62
     },
     "mobile-native": {
       "source": "emilkowalski--skills",

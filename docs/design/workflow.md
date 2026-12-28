@@ -1,10 +1,8 @@
 # Design context and focused iteration
 
-Use [the design router](../design.md) to select relevant work. Reuse one enabled
-Impeccable provider and its actual skill directory; a global skill and a plugin
-can ship different versions. Load its full `SKILL.md` and only the applicable
-playbook. Follow [skill discovery](../skills.md) for invocation and fallbacks;
-a repository route is not proof of native activation or tool access.
+Use [the design router](../design.md) to select relevant work. Follow
+[skill discovery](../skills.md) for invocation and fallbacks. Read only the
+references that apply to the current decision.
 
 ## Start from the requested outcome
 
@@ -25,11 +23,6 @@ content hierarchy, page composition, typography, spacing, imagery, and interacti
 behavior. Relate each proposed change to the page's purpose and references;
 "less AI-looking" alone is not a direction or a reason to replace intentional
 project choices. An audit-only request still stops at findings.
-
-When implementation is requested, choose guidance that carries out that work.
-Use Impeccable `shape` only when a planning deliverable is intended; its planning
-contract must not become an automatic stopping point for a build or improvement.
-Follow the [command-contract guidance](#choose-the-relevant-impeccable-work).
 
 ## Establish and preserve context
 
@@ -64,21 +57,13 @@ only when they help answer that question. Do not turn exploration into mandatory
 wireframes, multiple tool imports, or an approval round for every routine choice.
 Honor the [stack decision boundary](../stacks.md#add-the-stack-the-project-needs).
 
-For providers supporting it, run their documented context loader once per
-session from the project root, using the selected skill's base directory and a
-focused target. Before invoking bundled Impeccable, choose its
-[writable project-local cache](setup.md#configure-the-application-separately)
-when the default is unavailable. If execution is unavailable, read existing context directly and
-report loader, detector, and hook verification as unavailable. Follow the loaded
-version's stale-context instructions; diagnosis does not authorize unrelated
-repairs. Read relevant craft guidance immediately before UI edits.
+Read existing project records directly. If a selected tool loads additional
+context, confirm its scope and freshness before relying on it.
 
 | Record | Ownership |
 | --- | --- |
 | `PRODUCT.md` | Confirmed goals, users, platform, stack, constraints, and decisions |
 | `DESIGN.md` or established design documentation | Shared visual rules, actual tokens, components, and references |
-| `.impeccable/design.json` | Generated companion metadata; use the selected tool's writer |
-| `.impeccable/surfaces/` | Surface-specific purpose and direction when supported |
 | A selected Figma or MagicPath project | Editable design work when used; record its actual URL and status |
 
 Keep these records consistent rather than maintaining conflicting design systems.
@@ -88,14 +73,6 @@ when they prevent repeated exploration, at the relevant project or component
 scope; a one-off adjustment is not a universal rule for unrelated sites.
 Use the [visual decisions](../design.md#visual-decisions) to fill gaps.
 Keep local consent, caches, credentials, and host trust out of shared records.
-[Impeccable context](https://impeccable.style/docs/context/).
-
-Impeccable's current document workflow follows the [Google Labs DESIGN.md format](https://github.com/google-labs-code/design.md).
-Retain established project conventions and the selected provider's compatible
-schema. When adopting its linter, pin the reviewed `@google/design.md` with the
-project's package owner and expose its real command through mise. The upstream
-example is `npx @google/design.md lint DESIGN.md`; it validates supported document
-and token checks, not the rendered application. Avoid competing token definitions.
 
 ## Choose the smallest useful design surface
 
@@ -247,60 +224,39 @@ platform guide is not a reason to swap out an established primitive, nor is a
 generic aesthetic warning a reason to replace approved typography or retime motion.
 Correctness and accessibility issues still need evidence-based resolution.
 
-## Choose the relevant Impeccable work
+## Review the rendered design
 
-These are agent requests using a supported Codex selector, not shell commands.
-Resolve the actual exposed selector and loaded provider first; a namespaced
-provider can differ. Supply a concrete target and outcome. `$impeccable` alone
-opens that version's routing/menu behavior and does not request implementation.
+Use the representative screen already built for this task. For each problem,
+identify the affected user action, make a focused change when authorized and
+compare the same state again.
 
-Read the [bundled Impeccable command table](../../.agents/skills/impeccable/SKILL.md#commands)
-and the matching complete reference. Do not maintain a second command catalogue
-here or load every playbook. `shape` is planning, `critique`/`audit` are diagnostic,
-and scoped correction commands implement authorized changes; the upstream
-playbook defines each exact contract and stopping point.
+1. Read the first screen at phone and desktop widths. Lead with useful content.
+   For example, a booking page should show what is available and how to reserve
+   it. Cut a generic hero, slogan or feature grid if it pushes that work away.
+2. Check every claim and label. Use specific verbs and real examples. Remove
+   invented testimonials, decorative metrics and placeholder copy. Keep sample
+   data clearly marked and out of production.
+3. Look at the page as a whole. Use type, alignment, rhythm and relevant imagery
+   to establish hierarchy. Question repeated icon tiles, floating pills, glow
+   effects and nested panels. Keep each element that helps someone understand,
+   compare or act. Preserve deliberate brand choices.
+4. Try a long real title, an empty result and a populated or expanded state.
+   Check keyboard focus, touch targets and reduced motion where relevant.
+   [Verify in the intended runtime](verification.md) and record what you saw,
+   including any states you could not inspect.
 
-These are alternatives, not a checklist. Inspect the loaded command reference
-before use: planning, review, documentation, and application edits have different
-contracts. Diagnostics may write reports or plans; do not label them universally
-file-read-only. If the user prohibits all writes, use a scoped observational
-review where necessary and label it accurately instead of claiming the full
-named command ran.
-
-When the user asked for improvements to be implemented, finish the diagnostic
-phase, merge duplicate findings, and continue into a separate correction phase
-under that existing authority. Do not ask again for ordinary authorized fixes.
-An audit-only task stops at findings. Explicit approval, trust, external action,
-and merge requirements still apply where the task and host require them.
-
-For motion, use the [platform-specific Emil route](emil-skills.md#select-one-job)
-and preserve adopted Fluid behavior. `$emil-design-eng` implements web motion.
-`$impeccable animate <target>` is a different command. Assign one implementation
-owner rather than running both to retime the same control. Fluid measures its
-interaction system; Impeccable judges broader composition and UX. Add independent
-review only for distinct evidence and consolidate findings before editing.
-
-Impeccable Live needs its documented web runtime and browser support; a runnable
-page does not establish an active overlay. The HTML detector and Live do not
-verify native app code. Ordinary browser inspection or the applicable native
-runtime is the fallback. Report which checks ran and what remains unverified.
-[Current playbooks](https://github.com/pbakaus/impeccable), [platform verification](verification.md).
+If the result still feels generic, use the bundled
+[interface critique](../../.agents/skills/anti-ui-slop/SKILL.md) for a focused
+second opinion. Follow its invocation rules and keep private material local.
+An existing Impeccable installation is optional. No engine download or hook
+setup is required for this review.
 
 ## Enable applicable automatic checks
 
-Hooks are optional project/host setup, not a prerequisite for designing. When
-selected and supported, invoke `$impeccable hooks on`, then `$impeccable hooks status`
-using the selected provider's playbook. Review generated configuration and
-dependencies; do not install duplicate hooks. Host support, executable scripts,
-plugin enablement, and hook trust are separate prerequisites.
-
-Where Codex requires it, prepare the actual hook definition for the user's
-review/trust step in Settings → Hooks or `/hooks`; never bypass that step or
-pretrust hooks in the template. Installing a plugin or writing configuration
-does not prove execution. Verify detector output after an applicable edit;
-silence is inconclusive. Record configured versus observed checks separately and
-use supported manual scans if automatic hooks cannot run.
-[Impeccable hooks](https://impeccable.style/docs/hooks/), [OpenAI hook support](https://developers.openai.com/plugins/build/plugins).
+Start with manual checks. For requested project hooks, review the commands,
+dependencies and existing configuration. Respect host trust prompts and never
+pretrust a hook in the template. Confirm execution on an applicable edit and
+record any gaps. See [host support](https://developers.openai.com/plugins/build/plugins).
 
 Keep detectors focused, preserve intentional choices with narrow supported
 exceptions, and retain required quality checks. Do not suppress accessibility
@@ -328,10 +284,3 @@ reviewers distinct questions and exact targets instead of conflicting redesigns.
 Repository delivery follows [the Git workflow](../git-workflow.md), including
 current-head verification and its risk-based auto-merge or high-risk
 approval requirements.
-
-## Workflow overview
-
-![Inspect the requested scope, select task-specific guidance, prove normal and expanded representative states, roll out validated patterns, then confirm and preserve decisions.](flowchart.svg)
-
-[Open the accessible HTML view](flowchart.html). The SVG is the single editable
-diagram source; the HTML view does not maintain a second copy.

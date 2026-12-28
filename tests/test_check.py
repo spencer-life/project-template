@@ -89,7 +89,7 @@ class RepositoryCheckTests(unittest.TestCase):
             "        with:\n          version: 2026.10.15\n"
             for job in ("core", "security")
         )
-        (self.root / ".github/workflows/ci.yml").write_text(workflow, encoding="utf-8")
+        (self.root / ".github/workflows/ci.yml").write_bytes(workflow.encode())
         metadata_path = self.root / ".template/metadata.json"
         metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
         metadata["managed_files"][".github/workflows/ci.yml"] = hashlib.sha256(

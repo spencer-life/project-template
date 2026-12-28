@@ -311,9 +311,10 @@ class ProjectInitTests(unittest.TestCase):
     def test_apply_preserves_file_permissions(self) -> None:
         readme = self.root / "README.md"
         readme.chmod(0o640)
+        original_mode = stat.S_IMODE(readme.stat().st_mode)
         changes, _ = build_plan(self.root, "widget", "public", self.remote)
         apply_changes(self.root, changes)
-        self.assertEqual(stat.S_IMODE(os.stat(readme).st_mode), 0o640)
+        self.assertEqual(stat.S_IMODE(readme.stat().st_mode), original_mode)
 
     def test_apply_rejects_file_and_parent_symlinks(self) -> None:
         outside = self.root.parent / f"{self.root.name}-outside"

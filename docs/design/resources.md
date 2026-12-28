@@ -21,7 +21,7 @@ logos, diagrams and artwork.
 
 | Resource | Trigger and responsibility |
 | --- | --- |
-| [Impeccable](https://impeccable.style/docs/) — `$impeccable <request>` | Visual/UX direction, layout, hierarchy, content, critique, and focused finishing. Preserve deliberate project decisions and use one enabled provider. See [command contracts](workflow.md#choose-the-relevant-impeccable-work). |
+| [Rendered design review](workflow.md#review-the-rendered-design) | Check the composition, content and usability against the product brief. |
 | [Fluid Functionalism](https://github.com/mickadesign/fluid-functionalism) — `$fluid-functionalism` | Use when selecting or working with Fluid. Covers registry composition, custom motion and measured interaction review. Follow the [Fluid recipe](fluid.md). |
 | [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) — `$modern-web-guidance` | Search, then retrieve the selected browser-native pattern before applicable web-feature work. Use the loaded skill's version flag and respect browser targets/fallbacks. See [setup](setup.md). |
 | [Vercel React Best Practices](https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices) — `$vercel-react-best-practices` | React rendering, data flow, and performance. Read applicable rules; server/Next.js rules apply only where that architecture exists. |
@@ -32,11 +32,9 @@ of native activation. Reuse a selected installed skill or read its full source
 and needed references as the [authorized manual fallback](../skills.md).
 Shell tools have separate prerequisites, commands, and write boundaries.
 
-Overlap does not require duplicate full reviews. Use one owner for each decision:
-Fluid governs adopted interaction tokens/behavior; Impeccable critiques the
-broader experience; platform guidance informs correct browser implementation;
-React guidance addresses relevant engineering. Share evidence and merge duplicate
-findings rather than letting each reviewer redesign the same control.
+Keep one owner per decision. Fluid governs adopted interaction tokens and
+behavior. Platform guidance informs browser implementation. React guidance
+addresses rendering and data flow. Consolidate overlapping review findings.
 
 Apply [visual decisions](../design.md#visual-decisions) within the product's
 established system. Resolve conflicts using observed behavior, readability,

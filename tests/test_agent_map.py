@@ -242,14 +242,17 @@ class AgentMapTests(unittest.TestCase):
         agent_map = self.root / "docs/agent-map.json"
         agents.chmod(0o640)
         agent_map.chmod(0o600)
+        original_modes = [path.stat().st_mode & 0o777 for path in (agents, agent_map)]
 
         project_adapt.apply_changes(
             self.root,
             {"docs/agent-map.json": "new map\n", "AGENTS.md": "new instructions\n"},
         )
 
-        self.assertEqual(agents.stat().st_mode & 0o777, 0o640)
-        self.assertEqual(agent_map.stat().st_mode & 0o777, 0o600)
+        self.assertEqual(
+            [path.stat().st_mode & 0o777 for path in (agents, agent_map)],
+            original_modes,
+        )
 
     def test_source_cannot_be_adapted(self):
         (self.root / METADATA).write_text(json.dumps({"initialized": False}))

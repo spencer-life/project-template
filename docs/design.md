@@ -19,6 +19,10 @@ requested. For new work, start with real content and the user's main action.
   appearances when supported. Use motion to explain feedback or continuity.
   Repeated actions should respond immediately.
 
+Before expanding a design, cover the name and logo. Can someone tell what the
+product does and what to do next from the first screen? If the same layout
+and copy could sell three unrelated products, [revise the composition](design/workflow.md#review-the-rendered-design).
+
 ## How to work
 
 Follow the [design workflow](design/workflow.md) for every UI task. Review the
@@ -28,10 +32,9 @@ scope. Small refinements use the short path. An audit-only request produces
 findings; a request to implement improvements continues through scoped fixes and
 confirmation without a new routine approval round.
 
-Use distinct guidance for distinct decisions: Impeccable for visual/UX judgment,
-Fluid Functionalism for the adopted interaction system, Modern Web Guidance for
-browser implementation, and React Best Practices for React performance. Load
-only what the task needs, not every skill or every audit on every edit.
+Use the product brief and rendered UI to judge the design. Apply Fluid guidance
+for adopted Fluid controls, Modern Web Guidance for browser implementation and
+React Best Practices for relevant performance decisions. Load only what fits.
 For a concrete gap in UI hierarchy, spacing, typography, control affordances,
 feedback, or accessibility, optionally consult the project-local
 [TypeUI Fundamentals skill](../.agents/skills/typeui-fundamentals/SKILL.md).

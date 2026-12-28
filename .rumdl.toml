@@ -28,7 +28,6 @@ exclude = [
   ".agents/skills/gsap-scrolltrigger/**",
   ".agents/skills/gsap-timeline/**",
   ".agents/skills/gsap-utils/**",
-  ".agents/skills/impeccable/**",
   ".agents/skills/improve-animations/**",
   ".agents/skills/learn-taste/**",
   ".agents/skills/mobile-native/**",

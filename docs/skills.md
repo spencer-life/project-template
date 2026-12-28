@@ -9,7 +9,6 @@ resources it calls for. References and scripts remain in their upstream layout.
 
 | Codex selector and full skill | Select for |
 | --- | --- |
-| [`$impeccable`](../.agents/skills/impeccable/SKILL.md) | UI direction, critique, audit, and finishing; choose its own matching playbook |
 | [`$fluid-functionalism`](../.agents/skills/fluid-functionalism/SKILL.md) | Evaluate or use Fluid components and their interaction rules |
 | [`$modern-web-guidance`](../.agents/skills/modern-web-guidance/SKILL.md) | Applicable HTML/CSS/browser feature work; search, then retrieve relevant guidance |
 | [`$vercel-react-best-practices`](../.agents/skills/vercel-react-best-practices/SKILL.md) | React performance; apply Next.js/server rules only to matching architectures |

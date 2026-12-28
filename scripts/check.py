@@ -175,7 +175,7 @@ def check(root: Path) -> list[str]:
         try:
             tomllib.loads(path.read_text(encoding="utf-8"))
         except (OSError, UnicodeError, tomllib.TOMLDecodeError) as exc:
-            errors.append(f"invalid TOML {path.relative_to(root)}: {exc}")
+            errors.append(f"invalid TOML {path.relative_to(root).as_posix()}: {exc}")
 
     json_configs = JSON_CONFIGS if is_local else (*JSON_CONFIGS, "renovate.json")
     for relative in json_configs:
@@ -185,7 +185,7 @@ def check(root: Path) -> list[str]:
         try:
             json.loads(path.read_text(encoding="utf-8"))
         except (OSError, UnicodeError, json.JSONDecodeError) as exc:
-            errors.append(f"invalid JSON {path.relative_to(root)}: {exc}")
+            errors.append(f"invalid JSON {path.relative_to(root).as_posix()}: {exc}")
 
     errors.extend(_check_metadata(root))
     errors.extend(_check_template_workflow(root, metadata))
