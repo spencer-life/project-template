@@ -2,10 +2,14 @@
 
 <!-- template:project-name -->
 
+<!-- template:source-only -->
+
 A lean foundation for projects built with ChatGPT or Codex: repository
 instructions, mise tasks, issue tracking, CI, and explicit setup across
 development environments.
-Choose the application stack when the project needs it.
+Choose the application stack when the project needs it. The
+[TanStack guide](docs/tanstack.md) covers optional libraries and the
+[design guide](docs/design.md) routes UI work to the bundled Emil collection.
 After mechanical initialization, adapt generated-project guidance, docs, and
 checks to the actual project; see [project adaptation](docs/project-adaptation.md).
 
@@ -60,6 +64,10 @@ a fresh Git repository and initialize with `--visibility local`. This removes
 active GitHub CI and Renovate config and keeps work items in versioned Markdown.
 Follow [local project setup](docs/local-projects.md); no GitHub remote is needed.
 
+See [template maintenance](docs/template-maintenance.md) when updating the foundation.
+
+<!-- /template:source-only -->
+
 ## Commands
 
 | Command | Purpose |
@@ -68,7 +76,7 @@ Follow [local project setup](docs/local-projects.md); no GitHub remote is needed
 | `mise run format` | Format Python and TOML files |
 | `mise run format:check` | Check formatting without modifying files |
 | `mise run lint` | Check Python, Markdown, and repository configuration |
-| `mise run test` | Test safe project initialization |
+| `mise run test` | Run repository tests |
 | `mise run ci` | Run the repository's complete core checks |
 | `mise run security` | Scan Git history and audit workflows |
 
@@ -78,5 +86,4 @@ that use them; this base does not invent empty tasks.
 
 See [environment setup](docs/environments.md), [issue workflow](docs/issues.md),
 [Git and maintenance workflow](docs/git-workflow.md), [stack choices](docs/stacks.md),
-and [Proton Pass secrets](docs/secrets.md). See
-[template maintenance](docs/template-maintenance.md) when updating the foundation.
+and [secret handling](docs/secrets.md).

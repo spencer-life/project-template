@@ -197,6 +197,14 @@ def tool_inventory(root: Path, config: dict, rules: dict, today: dt.date) -> lis
     return rows
 
 
+def _npm_versions(root: Path, name: str, spec: str) -> list[str]:
+    result = query(
+        ["npm", "view", f"{name}@{spec}", "version", "--json", "--prefer-online"],
+        root,
+    )
+    return [result] if isinstance(result, str) else result
+
+
 def npm_inventory(root: Path, manifest: dict, lock: dict) -> list[dict]:
     if not isinstance(manifest, dict) or not isinstance(lock, dict):
         raise CheckError("manifest and lockfile must be objects")
@@ -225,34 +233,12 @@ def npm_inventory(root: Path, manifest: dict, lock: dict) -> list[dict]:
                 version(selected)
                 row["selected"] = selected
                 # Verify manifest and lock agree before treating selected as usable.
-                allowed = query(
-                    [
-                        "npm",
-                        "view",
-                        f"{name}@{declared}",
-                        "version",
-                        "--json",
-                        "--prefer-online",
-                    ],
-                    root,
-                )
-                allowed = [allowed] if isinstance(allowed, str) else allowed
+                allowed = _npm_versions(root, name, declared)
                 if selected not in allowed:
                     raise CheckError("selected lock version does not satisfy manifest")
                 exact = bool(re.fullmatch(r"\d+\.\d+\.\d+", declared))
                 constraint = f"^{selected}" if exact else declared
-                candidates = query(
-                    [
-                        "npm",
-                        "view",
-                        f"{name}@{constraint}",
-                        "version",
-                        "--json",
-                        "--prefer-online",
-                    ],
-                    root,
-                )
-                candidates = [candidates] if isinstance(candidates, str) else candidates
+                candidates = _npm_versions(root, name, constraint) if exact else allowed
                 metadata = query(
                     ["npm", "view", f"{name}@{selected}", "--json", "--prefer-online"],
                     root,

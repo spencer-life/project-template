@@ -8,43 +8,36 @@ selection, audit-only output, and stopping for a requested prototype choice.
 
 ## Select one job
 
-Use `animate` for web motion implementation, `review-animations` for explicitly
-selected review, and `animation-performance` for measured performance diagnosis.
-Use `emil-design-eng`, `apple-design`, or `mobile-native` only for their matching
-craft/interaction problems. `prototype` is explicitly requested isolated
-exploration; `break-ui` creates requested adversarial fixtures and a report.
-Read each full skill rather than treating this routing summary as its workflow.
+Start with the [bundled index](../skills.md#bundled-selectors-and-entry-points)
+and read the matching upstream skill and its applicable references. The template
+includes the complete [Emil collection](https://github.com/emilkowalski/skills).
 
-`prototype` and `review-animations` retain upstream
-`disable-model-invocation: true`. Do not edit those flags or inject conflicting
-metadata. Honor their explicit-selection instructions in the actual host/task;
-mandatory motion guidance does not mean invoking every review or creating fixtures
-on every edit. When native selection is unavailable, distinguish authorized manual
-source reading from native invocation, as in [skill discovery](../skills.md).
+- For new web motion use `emil-design-eng`. Use `gestures` for direct manipulation,
+  `choreograph` for a group of elements, or `fix-layout-shift` for unexpected
+  movement. Check reduced motion, rapid reversal, keyboard use and cancellation.
+- For existing motion use `improve-animations`. Its `review` and `find` modes
+  report findings. `audit` produces plans only. Use `interrupt` to repair reversals,
+  `remove` to subtract motion, and `performance` to diagnose frame drops and
+  implement fixes only when requested.
+- For phone browsers use `mobile-native` or `apple-design` as applicable.
+  Use `animate-expo` for React Native / Expo and `write-swift` for Swift.
+  Label browser, simulator and device evidence [separately](verification.md#match-the-actual-platform).
 
-The full upstream `animate-expo`, `write-swift`, `find-animation-opportunities`,
-`improve-animations`, `animation-vocabulary`, `ask-sonner`, and `pick-ui-library`
-packages are bundled. Select their relevant full SKILL.md and honor each original
-invocation contract; they are not mandatory for ordinary web design tasks. Do not substitute web instructions for native platform engineering.
-`apple-design` translates Apple interaction principles to the web; it is not a
-Swift implementation skill. Label browser, simulator, and device evidence
-separately in [verification](verification.md#match-the-actual-platform).
+Respect explicit selection for `ask-emil`, `learn-taste`, `pick-ui-library` and
+`prototype`. A request for motion alone does not select them. Use the
+[discovery fallback](../skills.md) when the host cannot invoke an eligible skill.
+Follow the project's installer and tool permissions for optional browser,
+recording and platform dependencies.
 
 ## Resolve overlap without editing the skills
 
-Resolve component ownership before selecting an animation implementation. If
-`animate` sends a component task to `pick-ui-library`, first reuse the adopted
-Fluid or incumbent accessible component when it already satisfies the need;
-that library choice is settled. The picker is bundled but unnecessary when component ownership is settled. For a real
-unresolved choice, use [resource routing](resources.md) and [skill discovery](../skills.md),
-and acquire a provider only through reviewed maintenance when needed. Do not
-claim an unavailable selector ran or hand-roll a control to bypass missing guidance.
+Reuse the accessible component or primitive the app already uses when it fits.
+For an unresolved choice, see [resource routing](resources.md).
 
 Preserve adopted Fluid components/tokens. Emil informs purpose, restraint,
-implementation, and review, while Impeccable owns broader UX critique. Resolve a
+implementation, and review. Use the [rendered design review](workflow.md#review-the-rendered-design). Resolve a
 concrete conflict against product requirements, accessibility, and the established
 system; do not average competing timings or independently redesign the same control.
-`$animate` and `$impeccable animate <target>` are different workflows.
 
 Read the adopted component's behavior before applying a generic recipe. Do not
 add a second press, hover, enter/exit, or measured-collapse effect it already owns.
@@ -54,10 +47,9 @@ from a general timing/easing recommendation; assess actual usability and reduced
 motion before changing it. Reading Fluid guidance does not authorize adopting it
 into an established non-Fluid application.
 
-Treat library-internal performance claims as version-sensitive. The bundled
-animation skills' blanket warnings about Motion `x`/`y`/`scale` acceleration must
-not trigger automatic rewrites. Check the application's installed version,
-matching publisher guidance, and actual animation path; support a performance
+Treat library-internal performance claims as version-sensitive. Check the
+application's installed version, matching publisher guidance and actual
+animation path. Support a performance
 finding with an applicable browser/device trace. Current [Motion transform guidance](https://motion.dev/docs/react-animation#transforms)
 describes accelerated independent transforms, while its [performance guide](https://motion.dev/docs/performance)
 documents browser exceptions. Neither shorthand syntax nor the library name alone
@@ -71,14 +63,11 @@ No skill creates deployment, publication, credential, or merge authority.
 
 ## Reusable motion examples
 
-The [Animation Playground](https://animation-playground-murex.vercel.app/) is a
-separate example library, not a skill dependency or a required startup read.
-Search its [catalog](https://animation-playground-murex.vercel.app/catalog.json)
-for a stable recipe ID; read that recipe's use/avoid guidance, reduced-motion
-behavior, dependencies, and sources before adapting it. Preserve its license,
-project semantics, keyboard/touch use, and existing interaction system. Record
-only the recipe used and verify the integrated behavior; a palette preview is not
-a required theme.
+Use the [Animation Playground](https://animation-playground.ketamized.chatgpt.site/)
+when a reusable interaction would help. Search its catalog for a stable recipe
+ID and read the use cases, limitations, reduced-motion behavior, dependencies
+and sources. Preserve licensing, keyboard and touch behavior, and the project's
+design system. Record the selected recipe and verify the integrated behavior.
 
 ## Review and install in the project
 
@@ -87,11 +76,3 @@ The selected packages are already complete. Their pinned source is recorded in
 mutable installer selector. Updates replace reviewed whole directories without
 rewriting their content. Preserve all upstream invocation restrictions and
 resources; follow [source maintenance](../skills-maintenance.md).
-
-## Enable project-local automatic invocation
-
-This legacy anchor remains for existing links, but the earlier metadata-editing
-recipe is superseded: **do not modify upstream skills or add invocation overrides**.
-Use the package's own description/metadata and supported explicit selection.
-Discovery, selection, script execution, and observed UI behavior are different
-checks. A source-tree match does not establish any runtime capability.

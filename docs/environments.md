@@ -188,11 +188,9 @@ tasks also run real temporary-Git-history regressions with the pinned scanner.
 ### Publish verified local checks
 
 Use this route only when the repository's effective rules explicitly accept a
-local-check publisher and the executor has authority to report the results. A
-local pass does not itself create a GitHub check. For example, `project-template`
-accepted `local / ci` and `local / security` from the WSL Mise GitHub App for
-PRs #92 and #94. Verify the current rules and publisher for each repository;
-do not assume that configuration applies to generated projects.
+local-check publisher and the executor has authority to report the results.
+Verify each repository's current rules and publisher. A local pass does not
+itself create a GitHub check.
 
 1. Inspect the PR's full head and current base, effective branch protection and
    rulesets, required context names and permitted app IDs, reviews, and unresolved
@@ -237,21 +235,10 @@ do not assume that configuration applies to generated projects.
 
 ## Recommended Muse fallback handoff
 
-The user reports updating Muse on October 9, 2026 to target exact full-tree
-revisions including assets, full SHAs, explicit missing coverage, safe caching, one
-updated comment, five-minute polling and no merging. Runtime behavior remains
-unverified. The updated spec reports PASS/FAIL/INCOMPLETE and a head recheck
-before execution. Muse reports Git is installed and can reach GitHub, but its
-connector credentials do not authenticate Git: private checkout is blocked by
-missing Git authentication. Its proposed repository-scoped read-only token has
-not been approved; credential creation or installation is outside this rollout.
-Binary-complete private checkout and Evan image coverage remain INCOMPLETE.
-Any future fetch credential must be stored securely and isolated from PR code
-and dependency installation scripts. The original supplied
-spec covered eight repositories and excluded
-the template; verify current scope rather than assuming this refresh added it.
-Polling or a prior report is not proof that a particular head was checked.
-The following contract remains the reference for verifying the updated runner.
+Confirm Muse covers this repository and can check out the full revision with
+existing authorized access. Connector access alone does not authenticate Git.
+If checkout or coverage is incomplete, record the gap. Never provision credentials
+as a workaround or expose them to PR code or dependency installation.
 
 - Use an isolated exact-SHA Git checkout, including binary assets, fixtures,
   submodules and LFS objects where required. API-reconstructed text files and
@@ -360,12 +347,6 @@ review `git diff -- mise.toml mise.lock .mise/locks`, and run the existing `ci` 
 mise tasks directly. Their success is exit `0`; failure, skipped coverage and
 unavailable app checks must be recorded on the exact revision. Setup/install
 success proves reproducibility within covered inputs, not bootstrap freshness.
-
-For any recipe using `mise`, the isolated equivalent is
-`python3 scripts/mise_project.py` followed by the same arguments. Use that route
-consistently for setup, initialization, freshness and validation on a machine
-with unrelated global config; switching back to an ordinary mise invocation can
-load that config again. The wrapper does not modify the shell or global settings.
 
 For any recipe using `mise`, the isolated equivalent is
 `python3 scripts/mise_project.py` followed by the same arguments. Use that route

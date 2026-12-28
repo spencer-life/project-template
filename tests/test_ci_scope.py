@@ -116,7 +116,28 @@ class CiScopeTests(unittest.TestCase):
         self.assertEqual(self._scope(head, base), Scope(True, True))
 
     def test_unusual_path_bytes_are_safe_and_unknown_paths_fail_closed(self) -> None:
-        head = self._commit("unusual", {"examples/line\nbreak.md": "text\n"})
+        # Put the name directly in Git. Windows cannot create this file on disk.
+        git = ["git", "-C", str(self.root)]
+        blob = subprocess.check_output([*git, "rev-parse", "HEAD:README.md"]).strip()
+        entry = b"100644 blob " + blob
+        examples = subprocess.check_output(
+            [*git, "mktree", "-z"], input=entry + b"\tline\nbreak.md\0"
+        ).strip()
+        tree = (
+            subprocess.check_output(
+                [*git, "mktree", "-z"],
+                input=entry
+                + b"\tREADME.md\0"
+                + b"040000 tree "
+                + examples
+                + b"\texamples\0",
+            )
+            .decode()
+            .strip()
+        )
+        head = subprocess.check_output(
+            [*git, "commit-tree", tree, "-p", self.base_sha, "-m", "unusual"], text=True
+        ).strip()
         self.assertEqual(self._scope(head), Scope(True, False))
 
     def test_empty_diff_fails_closed(self) -> None:

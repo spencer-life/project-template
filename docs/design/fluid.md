@@ -10,8 +10,7 @@ choices and boundaries; it does not replace or rewrite that workflow.
 The full skill is already bundled. Preserve upstream metadata and files exactly;
 no local invocation override or installer is required. Use `$fluid-functionalism`
 for a matching task, or the authorized [manual-reading fallback](../skills.md).
-Required Fluid guidance still applies to new compatible React UI and work within
-an adopted Fluid system. Discovery does not guarantee selection or runtime access.
+Apply it to the components that use Fluid. Discovery does not guarantee selection or runtime access.
 
 ## Inspect before changing the app
 
@@ -20,8 +19,8 @@ necessarily the monorepo root. Its documented manual check is the fallback when
 Node is unavailable. Inspect current source/dependencies rather than retaining
 cached stack facts or treating the template itself as a configured React app.
 
-Preserve established component systems and primitive flavors. For a new compatible
-React project without an established system, use Fluid's Base UI flavor; select
+Preserve established component systems and primitive flavors. For a new
+React project choosing Fluid, prefer its Base UI flavor. Select
 registry items such as `@fluid/base/button`, not invented suffixes. Existing Radix
 projects keep their flavor. Do not migrate an incompatible stack or upgrade its
 frameworks merely to use the skill. Follow [stack authority](../stacks.md).
@@ -51,20 +50,16 @@ necessary. No dummy `components.json` or app dependencies belong in this foundat
 
 ## Keep one visual and interaction system
 
-Inter is the intentional starting font unless the project differs. Verify the
-actual loaded font and optical sizing rather than only its CSS declaration.
+Follow the [visual decisions](../design.md#visual-decisions) and verify loaded
+fonts and optical sizing. Choose buttons by appearance. Fluid's bordered
+tertiary variant can serve as the outlined secondary action.
 Reuse the existing matching motion provider and test reduced motion. Do not add
 duplicate Motion packages/providers or independently retime adopted components.
 Use relevant [Emil guidance](emil-skills.md) without competing token systems.
 Compact density does not excuse insufficient touch targets or unreadable controls.
 
-The [Hugeicons-only UI icon rule](resources.md#ui-icons) applies to selected Fluid
-components too. Inspect every rendered slot and the selected provider/adapter;
-missing overrides may use upstream Lucide defaults. Installing a named adapter
-alone is not evidence of compliance. Map used slots through supported APIs to
-appropriate free/licensed Hugeicons assets or clear text. Do not add unused
-controls to fill a map, render misleading symbols, or assume package presence
-permits another icon library. Verify imports and the rendered result in the app.
+Follow the [UI icon policy](resources.md#ui-icons). Check each rendered slot
+for fallback glyphs before adding an adapter or another dependency.
 
 ## Measure without inventing findings
 

@@ -1,18 +1,22 @@
 from __future__ import annotations
 
+import json
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-WORKFLOWS = (
-    ROOT / ".github/workflows/ci.yml",
-    ROOT / ".template/ci.public.yml",
-)
 
 
 class WorkflowCredentialTests(unittest.TestCase):
     def test_security_mise_tasks_receive_no_github_token(self):
-        for workflow in WORKFLOWS:
+        metadata = json.loads((ROOT / ".template/metadata.json").read_text())
+        active = ROOT / ".github/workflows/ci.yml"
+        workflows = [ROOT / ".template/ci.public.yml"]
+        if metadata["initialized"] is True and metadata["visibility"] == "local":
+            self.assertFalse(active.exists() or active.is_symlink())
+        else:
+            workflows.append(active)
+        for workflow in workflows:
             with self.subTest(workflow=workflow.name):
                 content = workflow.read_text()
                 self.assertIn("run: mise run security:secrets", content)

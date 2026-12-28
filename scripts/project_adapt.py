@@ -8,13 +8,14 @@ import json
 import os
 import re
 import stat
-import tempfile
 from pathlib import Path
 
 try:
     from scripts.agent_map import adapt, validate
+    from scripts.project_files import stage_bytes
 except ModuleNotFoundError:
     from agent_map import adapt, validate
+    from project_files import stage_bytes
 
 BROWSER_GUIDANCE_PATTERN = (
     r"(?m)^- For local website inspection,[^\n]*(?:\n  [^\n]*)*\n"
@@ -89,18 +90,9 @@ def apply_changes(root: Path, changes: dict[str, str]) -> None:
 
         for relative, content in changes.items():
             destination = root / relative
-            with tempfile.NamedTemporaryFile(
-                mode="wb",
-                dir=destination.parent,
-                prefix=f".{destination.name}.",
-                delete=False,
-            ) as stream:
-                temporary = Path(stream.name)
-                staged[destination] = temporary
-                stream.write(content.encode("utf-8"))
-                stream.flush()
-                os.fsync(stream.fileno())
-                os.fchmod(stream.fileno(), originals[destination][1])
+            staged[destination] = stage_bytes(
+                destination, content.encode("utf-8"), originals[destination][1]
+            )
 
         try:
             for destination, temporary in staged.items():
@@ -109,17 +101,7 @@ def apply_changes(root: Path, changes: dict[str, str]) -> None:
         except OSError:
             for destination in reversed(applied):
                 original, mode = originals[destination]
-                with tempfile.NamedTemporaryFile(
-                    mode="wb",
-                    dir=destination.parent,
-                    prefix=f".{destination.name}.rollback.",
-                    delete=False,
-                ) as stream:
-                    stream.write(original)
-                    stream.flush()
-                    os.fsync(stream.fileno())
-                    os.fchmod(stream.fileno(), mode)
-                    rollback = Path(stream.name)
+                rollback = stage_bytes(destination, original, mode)
                 try:
                     os.replace(rollback, destination)
                 finally:
@@ -143,7 +125,15 @@ def main() -> None:
         path = root / relative
         if path.is_symlink() or not path.resolve().is_relative_to(root.resolve()):
             raise ValueError(f"unsafe output path: {relative}")
-    for relative, _content in changes.items():
+    changes = {
+        name: text
+        for name, text in changes.items()
+        if (root / name).read_text(encoding="utf-8") != text
+    }
+    if not changes:
+        print("Navigation already adapted; no changes.")
+        return
+    for relative in changes:
         print(relative)
     if args.apply:
         apply_changes(root, changes)

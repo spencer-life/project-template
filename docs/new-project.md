@@ -1,5 +1,15 @@
 # Create and initialize a hosted project
 
+Start at the first unfinished step. Reuse evidence for the same revision and
+inputs. Keep one setup issue and one PR for related setup changes.
+
+| Target state | Next action |
+| --- | --- |
+| No repository yet | Verify the destination and [generate once](#create-and-initialize-with-the-cli). |
+| Repository exists | [Verify identity](#verify-and-initialize-the-target) and resume the owning checkout. |
+| Matching initialized metadata | Skip initialization. Review [project adaptation](project-adaptation.md) and any gaps in setup evidence. |
+| Setup already complete | Use the project's own instructions. Skip the template recipe. |
+
 Use this recipe to create a repository from the default branch of
 `spencer-life/project-template`. Confirm the owner, name, visibility, and
 destination before creating anything. Default to owner `spencer-life` and
@@ -93,6 +103,8 @@ and default branch:
 
 ```sh
 git rev-parse --show-toplevel
+git status --short --branch
+git worktree list --porcelain
 git remote get-url origin
 gh repo view "$PROJECT_REPO" --json nameWithOwner,url,defaultBranchRef
 ```
@@ -108,10 +120,13 @@ visibility match the target. Stop if metadata is invalid or identifies another
 project.
 
 Create or reuse a setup issue using [the issue
-workflow](issues.md). Check local and remote refs for
-`chore/initialize-project`; resume it if present, otherwise run
-`git switch -c chore/initialize-project`. Review `mise.toml` and the initializer,
-then use the [isolated setup recipe](environments.md#execute-and-interpret-the-repository-checks).
+workflow](issues.md). Check for an existing setup PR and local or remote
+`chore/initialize-project` branch. Resume the verified branch in its own
+worktree. For a fresh target, fetch the verified origin, confirm a clean
+checkout and use `git switch --no-track -c chore/initialize-project origin/main`.
+If unrelated changes are present, follow the [Git workflow](git-workflow.md)
+to isolate setup. Preserve the original index, branch and worktree.
+Review `mise.toml` and the initializer, then use the [isolated setup recipe](environments.md#execute-and-interpret-the-repository-checks).
 
 Complete that shared preparation for either metadata state. If the metadata
 already records this target as initialized, skip only the preview and apply
@@ -142,7 +157,9 @@ compatible updates, advisories and owned, dated holds; a scaffold tagged `latest
 can still select older dependencies. If required coverage is unavailable, record
 the blocker and continue independent setup work rather than claiming completion
 or proceeding with broader application implementation.
-Run `mise run ci` and `mise run security` after adaptation. Stage the planned
+Reuse that same setup environment for validation after adaptation. Run
+`python3 scripts/mise_project.py run ci` and `python3 scripts/mise_project.py run security`.
+Inspect `git status --short --branch` and stage only the planned
 initializer files and metadata plus reviewed adaptation files. Follow the [Git
 workflow](git-workflow.md) for PR, checks, review, and merge. Configure settings
 from [repository setup](repository-setup.md) using check names observed on a
@@ -164,9 +181,5 @@ References: [GitHub CLI](https://cli.github.com/manual/gh_repo_create),
 [template-generation API](https://docs.github.com/en/rest/repos/repos#create-a-repository-using-a-template),
 and [reviewing installed apps](https://docs.github.com/en/apps/using-github-apps/reviewing-and-modifying-installed-github-apps).
 
-Initializer preview/apply must exit `0` with the exact target identity and
-allowlisted plan; a nonzero result blocks setup and requires reconciling the
-reported origin, metadata, file edits or access. Repeated initialization must
-report no changes. Complete the [full bootstrap review](dependency-freshness-check.md#execute-the-full-bootstrap-review)
-and guidance/hook checks before calling setup complete; successful installation
-or constrained-line freshness alone does not establish readiness.
+Expect exit `0` and the verified identity. Resolve mismatches, staged edits to
+setup files or access failures before applying. A repeat should report no changes.

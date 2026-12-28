@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import os
 import stat
 import subprocess
 import tempfile
 import unittest
+from contextlib import chdir, redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -16,6 +18,7 @@ from scripts.project_init import (
     apply_changes,
     build_plan,
     github_repository,
+    main,
 )
 
 
@@ -132,6 +135,69 @@ class ProjectInitTests(unittest.TestCase):
             (self.root / ".template/metadata.json").read_bytes(), before_metadata
         )
 
+    def test_readme_drops_creation_steps_only_for_generated_projects(self):
+        readme = self.root / "README.md"
+        readme.write_bytes(
+            readme.read_bytes()
+            + b"<!-- template:source-only -->\nCreate a repository\n"
+            + b"<!-- /template:source-only -->\n\n## Commands\n"
+        )
+        path = self.root / ".template/metadata.json"
+        metadata = json.loads(path.read_text())
+        metadata["managed_files"]["README.md"] = hashlib.sha256(
+            readme.read_bytes()
+        ).hexdigest()
+        path.write_text(json.dumps(metadata))
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        for visibility in ("private", "public", "local"):
+            with self.subTest(visibility=visibility):
+                remote = None if visibility == "local" else self.remote
+                changes, _ = build_plan(self.root, "widget", visibility, remote)
+                output = next(c.content for c in changes if c.path == "README.md")
+                self.assertNotIn(b"Create a repository", output)
+                self.assertNotIn(b"template:", output)
+                self.assertIn(b"## Commands", output)
+                self.assertEqual(
+                    b"docs/work/README.md" in output, visibility == "local"
+                )
+
+    def test_cli_preserves_index_and_ignores_unrelated_staged_work(self):
+        args = ["--name", "widget", "--visibility", "local"]
+        with chdir(self.root):
+            subprocess.run(["git", "init", "-q"], check=True)
+            Path("other.txt").write_text("mine")
+            subprocess.run(["git", "add", "other.txt"], check=True)
+            out = io.StringIO()
+            with redirect_stdout(out):
+                self.assertEqual(main(args), 0)
+            self.assertIn("local:widget", out.getvalue())
+            self.assertIn("remove renovate.json", out.getvalue())
+            subprocess.run(["git", "add", "README.md"], check=True)
+            before = Path("README.md").read_bytes()
+            with redirect_stderr(io.StringIO()) as errors:
+                self.assertEqual(main([*args, "--apply"]), 2)
+            self.assertIn("staged edits", errors.getvalue())
+            self.assertEqual(Path("README.md").read_bytes(), before)
+            self.assertTrue(Path("renovate.json").exists())
+
+    def test_hosted_checkout_refuses_parent_origin(self):
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        subprocess.run(
+            ["git", "remote", "add", "origin", self.remote], cwd=self.root, check=True
+        )
+        nested = self.root / "child"
+        make_template(nested)
+        with self.assertRaisesRegex(InitError, "Git repository root"):
+            build_plan(nested, "widget", "private")
+
+    def test_failed_staging_leaves_no_temporary_files(self):
+        changes, _ = build_plan(self.root, "widget", "private", self.remote)
+        with patch("scripts.project_files.os.fsync", side_effect=OSError("disk full")):
+            with self.assertRaisesRegex(OSError, "disk full"):
+                apply_changes(self.root, changes)
+        self.assertEqual(list(self.root.glob(".README.md.*")), [])
+        self.assertIn(b"template:project-name", (self.root / "README.md").read_bytes())
+
     def test_apply_is_idempotent_for_same_project(self) -> None:
         changes, _ = build_plan(self.root, "widget", "public", self.remote)
         apply_changes(self.root, changes)
@@ -156,10 +222,12 @@ class ProjectInitTests(unittest.TestCase):
         self.assertEqual(build_plan(self.root, "offline-widget", "local")[0], [])
 
     def test_local_mode_requires_git_root_without_any_remote(self) -> None:
-        with self.assertRaisesRegex(
-            InitError, "requires this checkout to be a Git repository"
-        ):
-            build_plan(self.root, "offline-widget", "local")
+        # Temporary directories can live inside another checkout.
+        with patch.dict(os.environ, GIT_CEILING_DIRECTORIES=str(self.root.parent)):
+            with self.assertRaisesRegex(
+                InitError, "requires this checkout to be a Git repository"
+            ):
+                build_plan(self.root, "offline-widget", "local")
 
         subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
         subprocess.run(
@@ -243,9 +311,10 @@ class ProjectInitTests(unittest.TestCase):
     def test_apply_preserves_file_permissions(self) -> None:
         readme = self.root / "README.md"
         readme.chmod(0o640)
+        original_mode = stat.S_IMODE(readme.stat().st_mode)
         changes, _ = build_plan(self.root, "widget", "public", self.remote)
         apply_changes(self.root, changes)
-        self.assertEqual(stat.S_IMODE(os.stat(readme).st_mode), 0o640)
+        self.assertEqual(stat.S_IMODE(readme.stat().st_mode), original_mode)
 
     def test_apply_rejects_file_and_parent_symlinks(self) -> None:
         outside = self.root.parent / f"{self.root.name}-outside"

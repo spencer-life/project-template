@@ -7,49 +7,32 @@ and applicable references from the actual checkout.
 
 ## Select the applicable set
 
-Use Impeccable for UI/UX direction and review, Modern Web Guidance before applicable
+Start with the [product brief](workflow.md#establish-and-preserve-context).
+Use Modern Web Guidance before applicable
 web-platform implementation, and React Best Practices for React engineering.
-For a compatible new React app without an established component system, use Fluid
-as the required component/interaction foundation. Preserve established systems;
-do not migrate incompatible stacks just to use a bundled skill.
+Follow [the component guidance](resources.md#stack-layers) when a control
+needs more than native behavior. Preserve established systems.
 
-For every motion task, follow [Emil routing](emil-skills.md). The bundled web
-skills cover recurring work; native Expo/Swift and other optional providers are
-[conditional resources](resources.md), not installed merely because referenced.
+For every motion task, follow [Emil routing](emil-skills.md). The bundled
+`animate-expo` and `write-swift` guidance applies to the corresponding native
+projects. Check for the actual runtimes and [optional tools](resources.md)
+separately.
 TypeUI fills concrete principle gaps; it does not replace the existing system.
 Do not run all reviewers or every command on each edit.
 
 ## Configure the application separately
 
-Bundled instructions are not app dependencies. With the approved scaffold and
-existing package owner, follow the full Fluid skill and the short
-[project-specific Fluid rules](fluid.md). Register/install only selected components
-in the real app; do not add a dummy scaffold, registry, Node dependency, or browser
-to this neutral foundation. Preserve the [Inter preference](../design.md) and
+When using Fluid, follow its full skill and [project recipe](fluid.md).
+Install selected components only in the real application, using its package
+manager. Check the [visual decisions](../design.md#visual-decisions) and
 [UI icon policy](resources.md#ui-icons).
 
-Inspect each selected skill's actual runtime requirements. Impeccable's launcher
-may download a versioned engine; Fluid scripts need the runtimes stated in their
-source; Agent Browser needs its CLI/browser. Modern Web Guidance's search tool
+Inspect each selected skill's actual runtime requirements. Fluid scripts need
+their documented runtimes. Agent Browser needs its CLI and browser. Modern Web Guidance's search tool
 needs its documented runtime/network; use generic non-sensitive queries and
 `DISABLE_TELEMETRY=1` for private project queries. Network or install permission
 is separate from skill selection. Use the skill's documented fallback and report
 unavailable execution; never claim a script ran from reading its instructions.
-
-For the bundled Impeccable launcher, choose a writable project-local engine cache
-before the first context launch when the default home cache is unavailable. From
-the project root, the launcher's supported `IMPECCABLE_HOME` override is:
-
-```sh
-IMPECCABLE_HOME="$PWD/.repo-state/impeccable" .agents/skills/impeccable/scripts/impeccable context
-```
-
-Use the same override for later launcher calls in that project. The cache is
-ignored local state, not a change to the bundled skill or global configuration.
-The launcher still needs an available engine or permitted network access for its
-version-pinned, checksum-verified download. If the launch fails, follow the
-selected skill's required failure message and direct-context fallback; report
-what actually ran and any remaining runtime or network limitation.
 
 Start without automatic hooks. Enable only reviewed project-local hooks when
 within scope, with host trust and existing ownership checked through the

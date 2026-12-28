@@ -11,9 +11,13 @@ import re
 import stat
 import subprocess
 import sys
-import tempfile
 from dataclasses import dataclass
 from pathlib import Path
+
+try:
+    from scripts.project_files import stage_bytes
+except ModuleNotFoundError:
+    from project_files import stage_bytes
 
 TEMPLATE_REPOSITORY = "spencer-life/project-template"
 MANAGED_FILES = (
@@ -88,12 +92,12 @@ def _git_root(root: Path) -> Path:
         )
     except (OSError, subprocess.CalledProcessError) as exc:
         raise InitError(
-            "local mode requires this checkout to be a Git repository"
+            "initialization requires this checkout to be a Git repository"
         ) from exc
     git_root = Path(result.stdout.strip()).resolve()
     if git_root != root.resolve():
         raise InitError(
-            "local mode must run at the Git repository root, not a nested directory"
+            "initialization must run at the Git repository root, not a nested directory"
         )
     return git_root
 
@@ -166,6 +170,8 @@ def build_plan(
             )
         project = f"local:{name}"
     else:
+        if remote is None:
+            _git_root(root)
         actual_remote = github_repository(
             remote if remote is not None else _origin(root)
         )
@@ -222,6 +228,27 @@ def build_plan(
     )
     if marker_lines != 1:
         raise InitError("README.md must place the project-name marker on its own line")
+    start = b"<!-- template:source-only -->"
+    end = b"<!-- /template:source-only -->"
+    if start in readme or end in readme:
+        if readme.count(start) != 1 or readme.count(end) != 1:
+            raise InitError("README.md must have one pair of source-only markers")
+        before, _, body = readme.partition(start)
+        _, closing, after = body.partition(end)
+        if not closing:
+            raise InitError("README.md source-only markers are out of order")
+        tracker = (
+            b"[Local work items](docs/work/README.md)"
+            if visibility == "local"
+            else b"[Issue workflow](docs/issues.md)"
+        )
+        readme = (
+            before
+            + b"[Project instructions](AGENTS.md) | "
+            + tracker
+            + b" | [Development setup](docs/environments.md)"
+            + after
+        )
     changes["README.md"] = readme
 
     if visibility == "public":
@@ -277,16 +304,11 @@ def apply_changes(root: Path, changes: list[Change]) -> None:
             if change.content is None:
                 continue
             destination = root / change.path
-            with tempfile.NamedTemporaryFile(
-                dir=destination.parent, prefix=f".{destination.name}.", delete=False
-            ) as stream:
-                stream.write(change.content)
-                stream.flush()
-                os.fsync(stream.fileno())
-                os.fchmod(stream.fileno(), originals[destination][1])
-                temporary = Path(stream.name)
-                staged.append((temporary, destination))
-                staged_by_path[destination] = temporary
+            temporary = stage_bytes(
+                destination, change.content, originals[destination][1]
+            )
+            staged.append((temporary, destination))
+            staged_by_path[destination] = temporary
         try:
             for change in changes:
                 destination = root / change.path
@@ -298,16 +320,7 @@ def apply_changes(root: Path, changes: list[Change]) -> None:
         except OSError as cause:
             for destination in reversed(applied):
                 original, mode = originals[destination]
-                with tempfile.NamedTemporaryFile(
-                    dir=destination.parent,
-                    prefix=f".{destination.name}.rollback.",
-                    delete=False,
-                ) as stream:
-                    stream.write(original)
-                    stream.flush()
-                    os.fsync(stream.fileno())
-                    os.fchmod(stream.fileno(), mode)
-                    rollback = Path(stream.name)
+                rollback = stage_bytes(destination, original, mode)
                 try:
                     os.replace(rollback, destination)
                 finally:
@@ -344,13 +357,27 @@ def main(argv: list[str] | None = None) -> int:
                 f"({metadata['visibility']}); no changes"
             )
             return 0
+        # Preserve staged edits even when a restored working copy matches the
+        # packaged checksum. A fresh local repository can have no HEAD.
+        staged = subprocess.run(
+            ["git", "diff", "--cached", "--quiet", "--", *(c.path for c in changes)],
+            cwd=root,
+        )
+        if staged.returncode == 1:
+            raise InitError("review staged edits to initialization targets first")
+        if staged.returncode:
+            raise InitError("could not verify the Git index for initialization")
         if args.apply:
             apply_changes(root, changes)
             print(f"Initialized {metadata['project']} ({metadata['visibility']})")
         else:
-            print("Initialization plan (dry run):")
+            print(
+                f"Initialization plan (dry run): {metadata['project']} "
+                f"({metadata['visibility']})"
+            )
             for change in changes:
-                print(f"  {change.path}")
+                action = "remove" if change.content is None else "update"
+                print(f"  {action} {change.path}")
             print("Pass --apply to write these local files.")
         return 0
     except InitError as exc:

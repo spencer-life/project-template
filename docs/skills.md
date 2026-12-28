@@ -9,23 +9,24 @@ resources it calls for. References and scripts remain in their upstream layout.
 
 | Codex selector and full skill | Select for |
 | --- | --- |
-| [`$impeccable`](../.agents/skills/impeccable/SKILL.md) | UI direction, critique, audit, and finishing; choose its own matching playbook |
-| [`$fluid-functionalism`](../.agents/skills/fluid-functionalism/SKILL.md) | New compatible React UI or adopted Fluid components and interaction rules |
+| [`$fluid-functionalism`](../.agents/skills/fluid-functionalism/SKILL.md) | Evaluate or use Fluid components and their interaction rules |
 | [`$modern-web-guidance`](../.agents/skills/modern-web-guidance/SKILL.md) | Applicable HTML/CSS/browser feature work; search, then retrieve relevant guidance |
 | [`$vercel-react-best-practices`](../.agents/skills/vercel-react-best-practices/SKILL.md) | React performance; apply Next.js/server rules only to matching architectures |
-| [`$emil-design-eng`](../.agents/skills/emil-design-eng/SKILL.md) | Focused interface craft and polish |
-| [`$animate`](../.agents/skills/animate/SKILL.md) | Web motion planning and implementation |
-| [`$review-animations`](../.agents/skills/review-animations/SKILL.md) | Explicitly selected motion review; preserve upstream review-only boundaries |
-| [`$animation-performance`](../.agents/skills/animation-performance/SKILL.md) | Evidence-based web animation performance diagnosis |
+| [`$emil-design-eng`](../.agents/skills/emil-design-eng/SKILL.md) | Build and polish web interactions, feedback and transitions |
+| [`$choreograph`](../.agents/skills/choreograph/SKILL.md) | Coordinate multi-element motion and staggered sequences |
+| [`$gestures`](../.agents/skills/gestures/SKILL.md) | Drag, swipe, release velocity and interruptible sheets |
+| [`$fix-layout-shift`](../.agents/skills/fix-layout-shift/SKILL.md) | Diagnose and fix unexpected layout movement |
+| [`$ui-research`](../.agents/skills/ui-research/SKILL.md) | Research UI patterns and compare evidence for a specific question |
+| [`$ask-emil`](../.agents/skills/ask-emil/SKILL.md) | Explicit only. Choose a suitable Emil workflow |
+| [`$learn-taste`](../.agents/skills/learn-taste/SKILL.md) | Explicit only. Turn design feedback into scoped project guidance |
 | [`$apple-design`](../.agents/skills/apple-design/SKILL.md) | Apple-inspired interaction principles for the web, not native Swift implementation |
 | [`$mobile-native`](../.agents/skills/mobile-native/SKILL.md) | Web-on-phone interactions, not a substitute for native-platform evidence |
 | [`$prototype`](../.agents/skills/prototype/SKILL.md) | Explicitly requested, isolated UI variants; integration follows the user's choice |
 | [`$break-ui`](../.agents/skills/break-ui/SKILL.md) | Requested adversarial UI fixtures and reports, not unsolicited production fixes |
 | [`$typeui-fundamentals`](../.agents/skills/typeui-fundamentals/SKILL.md) | A concrete hierarchy, control, spacing, typography, feedback, or accessibility gap |
 | [shadcn skill (implicit-only)](../.agents/skills/shadcn/SKILL.md) | shadcn/ui registry components, presets, composition; upstream `user-invocable: false`, so do not advertise `$shadcn` as a universally callable selector |
-| [`$pick-ui-library`](../.agents/skills/pick-ui-library/SKILL.md) | Choose an accessible component when the established system lacks it |
-| [`$improve-animations`](../.agents/skills/improve-animations/SKILL.md) | Explicit broad animation audit/planning, separate from a targeted fix |
-| [`$find-animation-opportunities`](../.agents/skills/find-animation-opportunities/SKILL.md) | Review where motion might clarify a product, only when relevant |
+| [`$pick-ui-library`](../.agents/skills/pick-ui-library/SKILL.md) | Explicit only. Compare libraries for an unresolved need |
+| [`$improve-animations`](../.agents/skills/improve-animations/SKILL.md) | Review, audit, find, remove, interrupt or diagnose performance. See [motion modes](design/emil-skills.md#select-one-job) |
 | [`$animation-vocabulary`](../.agents/skills/animation-vocabulary/SKILL.md) | Precise language for describing and reviewing animation |
 | [`$ask-sonner`](../.agents/skills/ask-sonner/SKILL.md) | Sonner toast interactions and usage |
 | [`$animate-expo`](../.agents/skills/animate-expo/SKILL.md) | React Native / Expo motion, not web-browser animation |
@@ -56,7 +57,7 @@ Codex discovers repository skills from `.agents/skills/`. Use `/skills` or the
 native `$name` selector and a concrete target. Inspect discovery in the actual
 client after installation or updates; a folder check does not prove activation.
 The upstream metadata and explicit-only instructions are preserved, including
-`prototype` and `review-animations`. Do not add local metadata overrides or
+`ask-emil`, `learn-taste`, `pick-ui-library` and `prototype`. Do not add overrides or
 rewrite their descriptions to force automatic selection. Host implementations
 may interpret metadata differently; preserve the skill's contract regardless.
 
