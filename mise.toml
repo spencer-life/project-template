@@ -114,7 +114,7 @@ tools = { "github:jdx/jactionlint" = "2.0.2" }
 run = "python scripts/workflow_pilot.py"
 
 [tasks."project:adapt"]
-description = "Preview navigation pruning after initialization; select whole-project scope"
+description = "Preview navigation and project skills after initialization"
 run = "python scripts/project_adapt.py"
 
 [tasks."deps:bootstrap"]

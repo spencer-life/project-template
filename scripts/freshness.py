@@ -393,9 +393,9 @@ def mise_sidecar_manifests(root: Path, config: dict) -> set[Path]:
 def bundled_runtime_inputs(root: Path) -> dict[Path, dict]:
     """Identify pristine vendored runtime manifests, not installed app dependencies."""
     try:
-        from scripts.skill_packages import MANIFEST, validate
+        from scripts.skill_packages import MANIFEST, package_path, validate
     except ModuleNotFoundError:
-        from skill_packages import MANIFEST, validate
+        from skill_packages import MANIFEST, package_path, validate
 
     path = root / MANIFEST
     if not path.exists() and not path.is_symlink():
@@ -408,7 +408,7 @@ def bundled_runtime_inputs(root: Path) -> dict[Path, dict]:
     names = {"package.json", "mise.toml", ".mise.toml", *UNSUPPORTED_MANIFESTS}
     for name, package in data["packages"].items():
         source = data["sources"][package["source"]]
-        for candidate in (root / ".agents/skills" / name).rglob("*"):
+        for candidate in package_path(root, name).rglob("*"):
             if candidate.is_file() and candidate.name in names:
                 relative = candidate.relative_to(root)
                 inputs[relative] = {
@@ -566,7 +566,11 @@ def bootstrap_review(root: Path, report: dict) -> dict:
                         "active": path.is_relative_to(root / ".github/workflows"),
                     }
                 )
-    skill_paths = sorted((root / ".agents/skills").glob("*/SKILL.md"))
+    skill_paths = sorted(
+        path
+        for base in (".agents/skills", ".agents/skill-catalog")
+        for path in (root / base).glob("*/SKILL.md")
+    )
     for path in skill_paths:
         if not path.resolve().is_relative_to(root.resolve()):
             report["errors"].append("bootstrap skill path escapes the project")

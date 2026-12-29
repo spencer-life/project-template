@@ -1,6 +1,6 @@
 # Fluid Functionalism in an application
 
-Use the complete [Fluid skill](../../.agents/skills/fluid-functionalism/SKILL.md)
+Use the complete [Fluid skill](../skills.md#bundled-selectors-and-entry-points)
 and the references it selects. It owns stack inspection, registry composition,
 custom motion, and measured interaction review. This document adds only project
 choices and boundaries; it does not replace or rewrite that workflow.

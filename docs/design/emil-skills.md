@@ -23,7 +23,7 @@ includes the complete [Emil collection](https://github.com/emilkowalski/skills).
   Use `animate-expo` for React Native / Expo and `write-swift` for Swift.
   Label browser, simulator and device evidence [separately](verification.md#match-the-actual-platform).
 
-Respect explicit selection for `ask-emil`, `learn-taste`, `pick-ui-library` and
+Respect explicit selection in the archived upstream copies of `ask-emil`, `learn-taste`, `pick-ui-library` and
 `prototype`. A request for motion alone does not select them. Use the
 [discovery fallback](../skills.md) when the host cannot invoke an eligible skill.
 Follow the project's installer and tool permissions for optional browser,
@@ -63,7 +63,8 @@ No skill creates deployment, publication, credential, or merge authority.
 
 ## Reusable motion examples
 
-For reusable web motion, follow [Animation Playground](../../.agents/skills/animation-playground/SKILL.md).
+For reusable web motion, prefer the shared provider. If unavailable, follow
+the [Animation Playground fallback](../../.agents/skill-catalog/animation-playground/SKILL.md).
 Search by behavior or use the requested ID. Retrieve the chosen implementation
 through the plugin and verify its checksum before editing. If the tools are
 unavailable, the [JSON catalog](https://animation-playground.ketamized.chatgpt.site/ai/index.json)

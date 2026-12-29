@@ -1,52 +1,67 @@
-# Use the bundled skills
+# Choose one skill for each task
 
-Start with the task, applicable instructions, and this index. The selected upstream
-packages are already committed under `.agents/skills/`; do not reinstall them or
-read the entire catalogue. Load the chosen **full `SKILL.md`**, then only the
-resources it calls for. References and scripts remain in their upstream layout.
+Select guidance automatically from the request and installed stack. No skill
+name from the user is necessary. Respect disabled providers and invocation
+restrictions. Use only the most specific applicable workflow.
+
+1. Check the host's active project and shared providers. Use one eligible
+   provider per name. Shared providers own Agent Browser, Playwright, React
+   best practices, Emil web motion, phone and Apple design, component selection,
+   UI stress tests, Impeccable, Animation Playground, GitHub CLI, mise and skill
+   discovery. Avoid adding local duplicates.
+2. For absent providers, consult an applicable reviewed fallback only when
+   permitted. Read the full `.agents/skills/<name>/SKILL.md` for an active
+   project package or `.agents/skill-catalog/<name>/SKILL.md` for an inactive
+   [catalog source](../.agents/skill-catalog/), then just the required resources.
+   Never use the catalog to work around an explicit-only or disabled provider.
+   Use product documentation or existing project controls when needed.
+3. Preserve the existing design system. A small fix does not warrant a full
+   visual audit, a new palette or a motion quota. For a browser compatibility,
+   accessibility or performance question, retrieve the applicable platform
+   guidance. Avoid routine network searches before ordinary edits.
 
 ## Bundled selectors and entry points
 
-| Codex selector and full skill | Select for |
+| Package name | Select for |
 | --- | --- |
-| [`$fluid-functionalism`](../.agents/skills/fluid-functionalism/SKILL.md) | Evaluate or use Fluid components and their interaction rules |
-| [`$modern-web-guidance`](../.agents/skills/modern-web-guidance/SKILL.md) | Applicable HTML/CSS/browser feature work; search, then retrieve relevant guidance |
-| [`$vercel-react-best-practices`](../.agents/skills/vercel-react-best-practices/SKILL.md) | React performance; apply Next.js/server rules only to matching architectures |
-| [`$emil-design-eng`](../.agents/skills/emil-design-eng/SKILL.md) | Build and polish web interactions, feedback and transitions |
-| [`$animation-playground`](../.agents/skills/animation-playground/SKILL.md) | Search and verify reusable web animation source through the plugin or public JSON |
-| [`$choreograph`](../.agents/skills/choreograph/SKILL.md) | Coordinate multi-element motion and staggered sequences |
-| [`$gestures`](../.agents/skills/gestures/SKILL.md) | Drag, swipe, release velocity and interruptible sheets |
-| [`$fix-layout-shift`](../.agents/skills/fix-layout-shift/SKILL.md) | Diagnose and fix unexpected layout movement |
-| [`$ui-research`](../.agents/skills/ui-research/SKILL.md) | Research UI patterns and compare evidence for a specific question |
-| [`$ask-emil`](../.agents/skills/ask-emil/SKILL.md) | Explicit only. Choose a suitable Emil workflow |
-| [`$learn-taste`](../.agents/skills/learn-taste/SKILL.md) | Explicit only. Turn design feedback into scoped project guidance |
-| [`$apple-design`](../.agents/skills/apple-design/SKILL.md) | Apple-inspired interaction principles for the web, not native Swift implementation |
-| [`$mobile-native`](../.agents/skills/mobile-native/SKILL.md) | Web-on-phone interactions, not a substitute for native-platform evidence |
-| [`$prototype`](../.agents/skills/prototype/SKILL.md) | Explicitly requested, isolated UI variants; integration follows the user's choice |
-| [`$break-ui`](../.agents/skills/break-ui/SKILL.md) | Requested adversarial UI fixtures and reports, not unsolicited production fixes |
-| [`$typeui-fundamentals`](../.agents/skills/typeui-fundamentals/SKILL.md) | A concrete hierarchy, control, spacing, typography, feedback, or accessibility gap |
-| [shadcn skill (implicit-only)](../.agents/skills/shadcn/SKILL.md) | shadcn/ui registry components, presets, composition; upstream `user-invocable: false`, so do not advertise `$shadcn` as a universally callable selector |
-| [`$pick-ui-library`](../.agents/skills/pick-ui-library/SKILL.md) | Explicit only. Compare libraries for an unresolved need |
-| [`$improve-animations`](../.agents/skills/improve-animations/SKILL.md) | Review, audit, find, remove, interrupt or diagnose performance. See [motion modes](design/emil-skills.md#select-one-job) |
-| [`$animation-vocabulary`](../.agents/skills/animation-vocabulary/SKILL.md) | Precise language for describing and reviewing animation |
-| [`$ask-sonner`](../.agents/skills/ask-sonner/SKILL.md) | Sonner toast interactions and usage |
-| [`$animate-expo`](../.agents/skills/animate-expo/SKILL.md) | React Native / Expo motion, not web-browser animation |
-| [`$write-swift`](../.agents/skills/write-swift/SKILL.md) | Native Swift work when the actual project uses Swift |
-| [`$gsap-core`](../.agents/skills/gsap-core/SKILL.md) | GSAP-specific core guidance when the project uses GSAP; preserve existing motion ownership |
-| [`$gsap-frameworks`](../.agents/skills/gsap-frameworks/SKILL.md) | GSAP-specific frameworks guidance when the project uses GSAP; preserve existing motion ownership |
-| [`$gsap-performance`](../.agents/skills/gsap-performance/SKILL.md) | GSAP-specific performance guidance when the project uses GSAP; preserve existing motion ownership |
-| [`$gsap-plugins`](../.agents/skills/gsap-plugins/SKILL.md) | GSAP-specific plugins guidance when the project uses GSAP; preserve existing motion ownership |
-| [`$gsap-react`](../.agents/skills/gsap-react/SKILL.md) | GSAP-specific react guidance when the project uses GSAP; preserve existing motion ownership |
-| [`$gsap-scrolltrigger`](../.agents/skills/gsap-scrolltrigger/SKILL.md) | GSAP-specific scrolltrigger guidance when the project uses GSAP; preserve existing motion ownership |
-| [`$gsap-timeline`](../.agents/skills/gsap-timeline/SKILL.md) | GSAP-specific timeline guidance when the project uses GSAP; preserve existing motion ownership |
-| [`$gsap-utils`](../.agents/skills/gsap-utils/SKILL.md) | GSAP-specific utils guidance when the project uses GSAP; preserve existing motion ownership |
-| [`$vercel-composition-patterns`](../.agents/skills/vercel-composition-patterns/SKILL.md) | React composition APIs and reusable compound components when relevant |
-| [`$tinte`](../.agents/skills/tinte/SKILL.md) | Design-system theme/preset reference when applicable |
-| [`$building-components`](../.agents/skills/building-components/SKILL.md) | Accessible reusable component APIs and library architecture |
-| [`$anti-ui-slop`](../.agents/skills/anti-ui-slop/SKILL.md) | Evidence-based product-specific interface critique when relevant |
-| [`$agent-browser`](../.agents/skills/agent-browser/SKILL.md) | Website inspection, screenshots, interaction, and verification with available runtime |
+| `fluid-functionalism` | Evaluate or use Fluid components and their interaction rules |
+| `modern-web-guidance` | Specific browser behavior, compatibility or performance questions only |
+| `vercel-react-best-practices` | React performance; apply Next.js/server rules only to matching architectures |
+| `emil-design-eng` | Build and polish web interactions, feedback and transitions |
+| `animation-playground` | Search and verify reusable web animation source through the plugin or public JSON |
+| `choreograph` | Coordinate multi-element motion and staggered sequences |
+| `gestures` | Drag, swipe, release velocity and interruptible sheets |
+| `fix-layout-shift` | Diagnose and fix unexpected layout movement |
+| `ui-research` | Research UI patterns and compare evidence for a specific question |
+| `ask-emil` | Explicit only. Choose a suitable Emil workflow |
+| `learn-taste` | Explicit only. Turn design feedback into scoped project guidance |
+| `apple-design` | Apple-inspired interaction principles for the web, not native Swift implementation |
+| `mobile-native` | Web-on-phone interactions, not a substitute for native-platform evidence |
+| `prototype` | Explicitly requested, isolated UI variants; integration follows the user's choice |
+| `break-ui` | Requested adversarial UI fixtures and reports, not unsolicited production fixes |
+| `typeui-fundamentals` | A concrete hierarchy, control, spacing, typography, feedback, or accessibility gap |
+| `shadcn` | shadcn/ui registry components, presets, composition; upstream `user-invocable: false`, so do not advertise `$shadcn` as a universally callable selector |
+| `pick-ui-library` | Use the eligible shared provider for unresolved needs. The archived upstream variant is explicit-only |
+| `improve-animations` | Review, audit, find, remove, interrupt or diagnose performance. See [motion modes](design/emil-skills.md#select-one-job) |
+| `animation-vocabulary` | Precise language for describing and reviewing animation |
+| `ask-sonner` | Sonner toast interactions and usage |
+| `animate-expo` | React Native / Expo motion, not web-browser animation |
+| `write-swift` | Native Swift work when the actual project uses Swift |
+| `gsap-core` | GSAP-specific core guidance when the project uses GSAP; preserve existing motion ownership |
+| `gsap-frameworks` | GSAP-specific frameworks guidance when the project uses GSAP; preserve existing motion ownership |
+| `gsap-performance` | GSAP-specific performance guidance when the project uses GSAP; preserve existing motion ownership |
+| `gsap-plugins` | GSAP-specific plugins guidance when the project uses GSAP; preserve existing motion ownership |
+| `gsap-react` | GSAP-specific react guidance when the project uses GSAP; preserve existing motion ownership |
+| `gsap-scrolltrigger` | GSAP-specific scrolltrigger guidance when the project uses GSAP; preserve existing motion ownership |
+| `gsap-timeline` | GSAP-specific timeline guidance when the project uses GSAP; preserve existing motion ownership |
+| `gsap-utils` | GSAP-specific utils guidance when the project uses GSAP; preserve existing motion ownership |
+| `vercel-composition-patterns` | React composition APIs and reusable compound components when relevant |
+| `tinte` | Design-system theme/preset reference when applicable |
+| `building-components` | Accessible reusable component APIs and library architecture |
+| `anti-ui-slop` | Evidence-based product-specific interface critique when relevant |
+| `agent-browser` | Website inspection, screenshots, interaction, and verification with available runtime |
 
-These are agent selectors, not shell commands. Project responsibilities and
+Names identify packages, not commands or proof of activation. Project responsibilities and
 conflict resolution remain in the task's canonical guides. Installed does not
 mean applicable, executed, or authorized to deploy, publish, install hooks, or
 change access. Reuse one provider per skill; inspect duplicate/global/plugin
@@ -54,17 +69,30 @@ providers rather than changing the user's configuration.
 
 ## Invocation and portability
 
-Codex discovers repository skills from `.agents/skills/`. Use `/skills` or the
-native `$name` selector and a concrete target. Inspect discovery in the actual
-client after installation or updates; a folder check does not prove activation.
-The upstream metadata and explicit-only instructions are preserved, including
-`ask-emil`, `learn-taste`, `pick-ui-library` and `prototype`. Do not add overrides or
-rewrite their descriptions to force automatic selection. Host implementations
-may interpret metadata differently; preserve the skill's contract regardless.
+During [project adaptation](project-adaptation.md), the agent previews
+`mise run project:adapt -- --scope ui` once dependencies are declared and
+reruns it with `--apply` within the authorized setup. Recheck after stack
+changes. Commit the resulting moves with the project. Codex can discover
+packages under `.agents/skills/` without installing a new copy or asking
+the user for names. Keep the catalog outside discovery and validate actual
+selection in a fresh session.
+
+The reviewed specialist set uses root package dependencies for GSAP (including
+framework variants), React composition, Expo/React Native, Sonner and shadcn.
+A shadcn config also activates shadcn, and an adopted `@fluid` registry adds
+Fluid. A root Swift package or Xcode project selects Swift for UI work. Review
+nested workspaces and other platform layouts separately. Keep host-specific
+configuration out of the committed selection. Check global and plugin overlaps
+on each host before applying changes. No script reads or writes user settings.
+
+Archived `ask-emil`, `learn-taste`, `pick-ui-library` and `prototype` retain
+their upstream explicit-only contract. They are excluded from automatic
+project activation. Ordinary tasks use eligible providers or direct project
+guidance. Never add overrides to the upstream packages.
 
 For ChatGPT without native repository-skill activation, follow the index with
 available GitHub/file tools: read the entire selected `SKILL.md` and needed
-references at the same revision. This is manual application, not an installed
+references at the same revision. This applies the source without installing a
 ChatGPT plugin. Preserve explicit-selection restrictions and report missing
 runtime/tool access separately. A global installation does not travel to Cloud;
 these committed packages do, but binaries, credentials, browsers, and caches do

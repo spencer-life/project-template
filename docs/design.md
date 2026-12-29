@@ -33,11 +33,11 @@ findings; a request to implement improvements continues through scoped fixes and
 confirmation without a new routine approval round.
 
 Use the product brief and rendered UI to judge the design. Apply Fluid guidance
-for adopted Fluid controls, Modern Web Guidance for browser implementation and
+for adopted Fluid controls, Modern Web Guidance for unresolved browser questions and
 React Best Practices for relevant performance decisions. Load only what fits.
 For a concrete gap in UI hierarchy, spacing, typography, control affordances,
 feedback, or accessibility, optionally consult the project-local
-[TypeUI Fundamentals skill](../.agents/skills/typeui-fundamentals/SKILL.md).
+[TypeUI Fundamentals skill](../.agents/skill-catalog/typeui-fundamentals/SKILL.md).
 Load the existing design system first, then only the relevant TypeUI reference;
 it does not choose project tokens, replace primitives, or perform an additional
 whole-app audit. See [resource routing](design/resources.md).

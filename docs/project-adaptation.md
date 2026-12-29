@@ -74,7 +74,7 @@ requested bare foundation can be complete with the stack and deployment
 undecided. Report missing required project facts or unavailable required checks
 instead of claiming completion.
 
-Prune the [machine-readable map](agent-map.md) with `project:adapt` after
+Adapt the [machine-readable map](agent-map.md) and [stack specialists](skills.md#invocation-and-portability) with `project:adapt` after
 initialization, using the established whole-project scope. Preserve its link from
 root AGENTS.md. That mechanical step does not personalize the stack or guidance.
 The inherited numbered work records are marked template history; do not treat
@@ -87,6 +87,7 @@ established whole-project scope. Use the canonical preview/apply recipe in
 [map adaptation](agent-map.md), then inspect the changes:
 
 ```sh
+git status --short -- .agents/
 git diff -- AGENTS.md docs/agent-map.json docs/skills.md docs/stacks.md
 mise run lint
 # Read-only hook ownership inspection; run at the generated repository root.

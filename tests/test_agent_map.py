@@ -178,7 +178,7 @@ class AgentMapTests(unittest.TestCase):
                     has_design,
                 )
                 self.assertEqual(
-                    ".agents/skills/animation-playground/SKILL.md"
+                    ".agents/skill-catalog/animation-playground/SKILL.md"
                     in changes["AGENTS.md"],
                     has_design,
                 )

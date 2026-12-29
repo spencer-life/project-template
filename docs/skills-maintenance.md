@@ -12,7 +12,7 @@ tasks use the [selector index](skills.md), not installation instructions.
 2. Resolve the upstream revision and review the **complete selected directory**,
    its required resources, license/notices, runtime needs, and proposed commands.
    Pin a full commit SHA. Keep upstream source checkouts outside skill discovery.
-3. Copy that directory intact to `.agents/skills/<upstream-name>`. Preserve every
+3. Copy that directory intact to `.agents/skill-catalog/<upstream-name>`. Preserve every
    file byte, relative path, executable mode, metadata field, and explicit-only
    rule. Never rewrite a skill, omit its resources, add invocation overrides, or
    follow a project symlink into a global installation. Do not run an installer
@@ -46,8 +46,11 @@ use supported external cache locations, not source-directory edits.
 Keep the applicable set for the whole project. Backend work in a UI application
 does not make its UI skills obsolete. For an established non-UI project, remove
 unused **whole packages**, their manifest entries, unused source notices, and
-catalogue links together after reviewing callers. Navigation-only `project:adapt`
-does not silently delete skills. Preserve a package unchanged while its need is
+catalogue links together after reviewing callers. The adaptation task moves matching whole packages between the
+catalog and native discovery. It leaves unrecognized and project-owned
+directories in place. Each classified directory must exist in exactly one
+location. Keep the same per-package byte preservation and lint settings in
+both locations. Verify the active and dormant trees together. Preserve a package unchanged while its need is
 undecided; do not trim individual references to reduce discovery context.
 
 Project-owned skills may coexist in other directories under `.agents/skills/`.
