@@ -22,6 +22,8 @@ read files or perform supported GitHub operations.
   project-local [Agent Browser skill](.agents/skills/agent-browser/SKILL.md).
   For WebMCP, load `agent-browser skills get webmcp-gen` and follow
   [website verification](docs/design/verification.md).
+  For reusable web motion, use [Animation Playground](.agents/skills/animation-playground/SKILL.md)
+  to search the plugin and retrieve source. Use its JSON fallback if needed.
 - For new projects, follow [New project recipe](docs/new-project.md) or
   [Local setup](docs/local-projects.md), then [Project adaptation](docs/project-adaptation.md).
   Tailor UI guidance or remove it for established non-UI projects. Update affected

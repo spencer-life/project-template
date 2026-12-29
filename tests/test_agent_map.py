@@ -177,6 +177,11 @@ class AgentMapTests(unittest.TestCase):
                     "Agent Browser" in changes["AGENTS.md"],
                     has_design,
                 )
+                self.assertEqual(
+                    ".agents/skills/animation-playground/SKILL.md"
+                    in changes["AGENTS.md"],
+                    has_design,
+                )
                 if scope == "established-non-ui":
                     self.assertNotIn(
                         "docs/design/verification.md", changes["AGENTS.md"]

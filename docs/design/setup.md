@@ -34,6 +34,13 @@ needs its documented runtime/network; use generic non-sensitive queries and
 is separate from skill selection. Use the skill's documented fallback and report
 unavailable execution; never claim a script ran from reading its instructions.
 
+Check the Animation Playground plugin in a new chat when using it for motion.
+If its direct JSON fallback is needed in a restricted Codex Cloud environment,
+the host to allow under **Network access → Additional allowed domains** is
+`animation-playground.ketamized.chatgpt.site`. Test access to the
+[public index](https://animation-playground.ketamized.chatgpt.site/ai/index.json)
+separately from plugin access.
+
 Start without automatic hooks. Enable only reviewed project-local hooks when
 within scope, with host trust and existing ownership checked through the
 [hook workflow](workflow.md#enable-applicable-automatic-checks). No template hook

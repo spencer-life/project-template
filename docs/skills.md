@@ -13,6 +13,7 @@ resources it calls for. References and scripts remain in their upstream layout.
 | [`$modern-web-guidance`](../.agents/skills/modern-web-guidance/SKILL.md) | Applicable HTML/CSS/browser feature work; search, then retrieve relevant guidance |
 | [`$vercel-react-best-practices`](../.agents/skills/vercel-react-best-practices/SKILL.md) | React performance; apply Next.js/server rules only to matching architectures |
 | [`$emil-design-eng`](../.agents/skills/emil-design-eng/SKILL.md) | Build and polish web interactions, feedback and transitions |
+| [`$animation-playground`](../.agents/skills/animation-playground/SKILL.md) | Search and verify reusable web animation source through the plugin or public JSON |
 | [`$choreograph`](../.agents/skills/choreograph/SKILL.md) | Coordinate multi-element motion and staggered sequences |
 | [`$gestures`](../.agents/skills/gestures/SKILL.md) | Drag, swipe, release velocity and interruptible sheets |
 | [`$fix-layout-shift`](../.agents/skills/fix-layout-shift/SKILL.md) | Diagnose and fix unexpected layout movement |
