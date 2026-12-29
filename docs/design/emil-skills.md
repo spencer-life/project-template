@@ -63,11 +63,13 @@ No skill creates deployment, publication, credential, or merge authority.
 
 ## Reusable motion examples
 
-Use the [Animation Playground](https://animation-playground.ketamized.chatgpt.site/)
-when a reusable interaction would help. Search its catalog for a stable recipe
-ID and read the use cases, limitations, reduced-motion behavior, dependencies
-and sources. Preserve licensing, keyboard and touch behavior, and the project's
-design system. Record the selected recipe and verify the integrated behavior.
+For reusable web motion, follow [Animation Playground](../../.agents/skills/animation-playground/SKILL.md).
+Search by behavior or use the requested ID. Retrieve the chosen implementation
+through the plugin and verify its checksum before editing. If the tools are
+unavailable, the [JSON catalog](https://animation-playground.ketamized.chatgpt.site/ai/index.json)
+links to each brief and complete source. No rendered gallery is required.
+Preserve licensing, keyboard and touch behavior, reduced motion and the
+project's design system. Record the recipe ID and verify the integration.
 
 ## Review and install in the project
 

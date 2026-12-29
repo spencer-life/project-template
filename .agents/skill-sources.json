@@ -109,7 +109,9 @@
       }
     }
   },
-  "project_owned": [],
+  "project_owned": [
+    "animation-playground"
+  ],
   "packages": {
     "agent-browser": {
       "source": "vercel-labs--agent-browser",
