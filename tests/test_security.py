@@ -100,7 +100,7 @@ class SecurityRunnerTests(unittest.TestCase):
     def test_only_exact_upstream_algorithm_and_path_are_allowlisted(self) -> None:
         source = Path(__file__).resolve().parents[1]
         relative = (
-            ".agents/skills/modern-web-guidance/guides/security/"
+            ".agents/skill-catalog/modern-web-guidance/guides/security/"
             "client-side-encryption.md"
         )
         config = tomllib.loads((source / ".gitleaks.toml").read_text())
@@ -116,7 +116,8 @@ class SecurityRunnerTests(unittest.TestCase):
                 "condition": "AND",
                 "regexTarget": "secret",
                 "paths": [
-                    r"^\.agents/skills/modern-web-guidance/guides/security/"
+                    r"^\.agents/(skills|skill-catalog)/modern-web-guidance/"
+                    r"guides/security/"
                     r"client-side-encryption\.md$"
                 ],
                 "regexes": ["^MLKEM768-X25519$"],

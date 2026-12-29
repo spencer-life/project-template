@@ -23,7 +23,11 @@ Use `ui` for UI applications, including backend work within those applications;
 use `established-non-ui` only when the whole project has that established scope.
 Add `--apply` to prune template routes, prune design routes for established non-UI
 projects, and remove creation links from root instructions. Preserve the map link
-when rewriting AGENTS.md for the actual stack. This task adapts navigation only;
+when rewriting AGENTS.md for the actual stack. For UI scope the same task
+moves [stack-matched specialists](skills.md#invocation-and-portability) into
+project discovery. Established non-UI scope returns managed UI specialists
+to the inactive catalog. Undecided scope leaves package placement alone.
+Review both old and new paths and commit the moves with the project. Then
 follow [project adaptation](project-adaptation.md) to personalize guidance and
 review callers before deleting unused documentation. Repeated runs are safe.
 Treat inherited [work records](work/README.md) marked as template history as

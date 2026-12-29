@@ -10,7 +10,7 @@ from pathlib import Path
 
 from tests.project_fixture import INITIALIZED, SOURCE
 
-SCRIPT = SOURCE / ".agents/skills/animation-playground/scripts/source.py"
+SCRIPT = SOURCE / ".agents/skill-catalog/animation-playground/scripts/source.py"
 
 
 @unittest.skipIf(INITIALIZED and not SCRIPT.exists(), "Optional skill removed")

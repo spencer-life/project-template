@@ -12,7 +12,10 @@ import unittest
 from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parents[1]
-GUIDE = ".agents/skills/modern-web-guidance/guides/security/client-side-encryption.md"
+GUIDE = (
+    ".agents/skill-catalog/modern-web-guidance/guides/security/"
+    "client-side-encryption.md"
+)
 
 
 class GitleaksExceptionTests(unittest.TestCase):
@@ -105,6 +108,12 @@ class GitleaksExceptionTests(unittest.TestCase):
     def test_fresh_squashed_upstream_passes_only_with_exact_exception(self) -> None:
         self.commit(self.content)
         self.assert_algorithm_findings(self.scan(defaults=True))
+        self.assertEqual(self.scan(), [])
+
+    def test_original_guide_still_scans_in_git_history(self) -> None:
+        path = GUIDE.replace("skill-catalog", "skills", 1)
+        self.commit(self.content, path)
+        self.assert_algorithm_findings(self.scan(defaults=True), path)
         self.assertEqual(self.scan(), [])
 
     def test_different_key_at_same_path_and_lines_is_still_detected(self) -> None:

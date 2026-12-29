@@ -75,14 +75,24 @@ def directory_id(directory: Path) -> tuple[str, int]:
     )
 
 
+ROOTS = (".agents/skills", ".agents/skill-catalog")
+
+
+def package_path(root: Path, name: str) -> Path:
+    """Resolve a whole package by name and refuse duplicate providers."""
+    active, catalog = [local_path(root, f"{base}/{name}") for base in ROOTS]
+    if active.exists() and catalog.exists():
+        raise ValueError(f"duplicate project skill: {name}")
+    return catalog if catalog.exists() else active
+
+
 def validate(root: Path) -> list[str]:
     """Classify every installed skill and verify all pinned upstream packages."""
     errors: list[str] = []
     try:
         manifest = local_path(root, MANIFEST)
         if not manifest.exists():
-            skills = local_path(root, ".agents/skills")
-            if skills.exists():
+            if any(local_path(root, base).exists() for base in ROOTS):
                 return ["skill packages: missing source manifest"]
             return []  # A minimal fixture/project may have no bundled skills.
         data = json.loads(manifest.read_text(encoding="utf-8"))
@@ -110,9 +120,11 @@ def validate(root: Path) -> list[str]:
             or set(project_owned) & data["packages"].keys()
         ):
             raise ValueError("invalid or overlapping project-owned skill list")
-        skills = local_path(root, ".agents/skills")
         classified = set(data["packages"]) | set(project_owned)
-        if skills.exists():
+        for base in ROOTS:
+            skills = local_path(root, base)
+            if not skills.exists():
+                continue
             for directory in sorted(skills.iterdir()):
                 if directory.is_symlink() or not directory.is_dir():
                     errors.append(
@@ -124,7 +136,7 @@ def validate(root: Path) -> list[str]:
                         f"{directory.name}"
                     )
         for name in project_owned:
-            directory = local_path(root, f".agents/skills/{name}")
+            directory = package_path(root, name)
             if not directory.is_dir():
                 errors.append(
                     f"skill packages: missing project-owned skill directory: {name}"
@@ -178,7 +190,7 @@ def validate(root: Path) -> list[str]:
                 or package["files"] < 1
             ):
                 raise ValueError(f"invalid package record: {name}")
-            directory = local_path(root, f".agents/skills/{name}")
+            directory = package_path(root, name)
             digest, count = directory_id(directory)
             if digest != package["tree"] or count != package["files"]:
                 errors.append(f"skill packages: upstream tree differs for {name}")

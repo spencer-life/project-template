@@ -14,15 +14,18 @@ Use direct tools when sufficient. Do not start another execution task solely to
 read files or perform supported GitHub operations.
 
 - Keep secrets and real secret references out of commits, logs, and chat.
-- Load applicable skills and only their needed references when they materially
-  improve the task. Preserve explicit-selection rules. During setup or for a
+- Select applicable skills automatically from the task and project stack.
+  Use one provider per name. Prefer the active provider, then consult the
+  [reviewed catalog](docs/skills.md) for gaps. Never prompt for skill names.
+  Preserve disablement and explicit-selection rules. During setup or for a
   concrete capability gap, follow [Skill discovery](docs/skills.md) and record
   durable routes; do not load skills just to satisfy a process step.
-- For local website inspection, screenshots, and visual iteration, prefer the
-  project-local [Agent Browser skill](.agents/skills/agent-browser/SKILL.md).
+- For local website inspection, screenshots, and visual iteration, prefer
+  Agent Browser, with the [reviewed source](.agents/skill-catalog/agent-browser/SKILL.md) as fallback.
   For WebMCP, load `agent-browser skills get webmcp-gen` and follow
   [website verification](docs/design/verification.md).
-  For reusable web motion, use [Animation Playground](.agents/skills/animation-playground/SKILL.md)
+  For reusable web motion, prefer the available Animation Playground skill.
+  See its [fallback guide](.agents/skill-catalog/animation-playground/SKILL.md)
   to search the plugin and retrieve source. Use its JSON fallback if needed.
 - For new projects, follow [New project recipe](docs/new-project.md) or
   [Local setup](docs/local-projects.md), then [Project adaptation](docs/project-adaptation.md).

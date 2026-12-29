@@ -212,8 +212,8 @@ implementation, and review guidance for the actual task. Preserve the adopted
 interaction tokens and resolve conflicts explicitly; do not silently skip the
 required guidance or run unrelated skill workflows.
 
-Before applicable web-feature implementation, use Modern Web Guidance to search
-and retrieve the relevant platform pattern, checking browser targets/fallbacks.
+Use Modern Web Guidance when browser compatibility, accessibility or performance
+needs investigation. Check browser targets and fallbacks for that question.
 For an adopted Fluid interface, use its [stack and component recipe](fluid.md),
 read the matching craft section, and compose only the pieces that screen needs.
 Use React Best Practices for fitting rendering and data-flow concerns, not to
@@ -246,7 +246,7 @@ compare the same state again.
    including any states you could not inspect.
 
 If the result still feels generic, use the bundled
-[interface critique](../../.agents/skills/anti-ui-slop/SKILL.md) for a focused
+[interface critique](../../.agents/skill-catalog/anti-ui-slop/SKILL.md) for a focused
 second opinion. Follow its invocation rules and keep private material local.
 An existing Impeccable installation is optional. No engine download or hook
 setup is required for this review.

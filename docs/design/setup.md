@@ -1,15 +1,15 @@
 # Set up design guidance for a project
 
 The [selected full skill packages](../skills.md#bundled-selectors-and-entry-points)
-are already in `.agents/skills/`, including their resources. Do not reinstall them
+ship in the reviewed catalog with their resources. Do not reinstall them
 or copy instruction summaries into project docs. Read the selected `SKILL.md`
 and applicable references from the actual checkout.
 
 ## Select the applicable set
 
 Start with the [product brief](workflow.md#establish-and-preserve-context).
-Use Modern Web Guidance before applicable
-web-platform implementation, and React Best Practices for React engineering.
+Use Modern Web Guidance for unresolved browser questions and React Best
+Practices for applicable React work.
 Follow [the component guidance](resources.md#stack-layers) when a control
 needs more than native behavior. Preserve established systems.
 

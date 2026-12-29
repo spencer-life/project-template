@@ -13,7 +13,13 @@ from unittest.mock import patch
 
 from scripts import project_adapt
 from scripts.agent_map import validate as validate_map
-from scripts.skill_packages import MANIFEST, directory_id, object_id, validate
+from scripts.skill_packages import (
+    MANIFEST,
+    directory_id,
+    object_id,
+    package_path,
+    validate,
+)
 from tests.project_fixture import (
     INITIALIZED,
     SOURCE,
@@ -268,7 +274,7 @@ class SkillPackageTests(unittest.TestCase):
 class RepositorySkillIntegrationTests(unittest.TestCase):
     def copy_skills(self, root):
         """Leave local agent state and unrelated application files behind."""
-        for folder in ("skills", "skill-notices"):
+        for folder in ("skills", "skill-catalog", "skill-notices"):
             source = SOURCE / ".agents" / folder
             if source.exists():
                 shutil.copytree(source, root / ".agents" / folder, symlinks=True)
@@ -281,7 +287,7 @@ class RepositorySkillIntegrationTests(unittest.TestCase):
             self.copy_skills(root)
             manifest = root / MANIFEST
             data = json.loads(manifest.read_text())
-            browser = root / ".agents/skills/agent-browser"
+            browser = package_path(root, "agent-browser")
             if INITIALIZED and "agent-browser" not in data["packages"]:
                 self.assertFalse(browser.exists())
                 browser.mkdir(parents=True)
@@ -303,9 +309,11 @@ class RepositorySkillIntegrationTests(unittest.TestCase):
         config = tomllib.loads((SOURCE / ".rumdl.toml").read_text())
         for name in data["packages"]:
             with self.subTest(skill=name):
-                self.assertIn(f"../.agents/skills/{name}/SKILL.md", index)
-                self.assertIn(f"/.agents/skills/{name}/** -text", attrs)
-                self.assertIn(f".agents/skills/{name}/**", config["global"]["exclude"])
+                self.assertIn(f"`{name}`", index)
+                self.assertTrue((package_path(SOURCE, name) / "SKILL.md").is_file())
+                for root in (".agents/skills", ".agents/skill-catalog"):
+                    self.assertIn(f"/{root}/{name}/** -text", attrs)
+                    self.assertIn(f"{root}/{name}/**", config["global"]["exclude"])
         self.assertFalse((SOURCE / ".agents/skills/manifest.json").exists())
         self.assertFalse(
             (
@@ -317,7 +325,7 @@ class RepositorySkillIntegrationTests(unittest.TestCase):
         packages = json.loads((SOURCE / MANIFEST).read_text())["packages"]
         for name in ("ask-emil", "learn-taste", "pick-ui-library", "prototype"):
             with self.subTest(skill=name):
-                path = SOURCE / ".agents/skills" / name
+                path = package_path(SOURCE, name)
                 if INITIALIZED and name not in packages:
                     self.assertFalse(path.exists())
                     continue

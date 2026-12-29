@@ -27,11 +27,19 @@ class GuidanceRecipeTests(unittest.TestCase):
             return
         self.assertTrue(overview.is_file())
         for guide in [overview, *directory.glob("*.md"), SOURCE / "docs/skills.md"]:
-            links = re.findall(r"\]\(([^)#]*\.agents/skills/[^)#]+)", guide.read_text())
+            links = re.findall(
+                r"\]\(([^)#]*\.agents/(?:skills|skill-catalog)/[^)#]+)",
+                guide.read_text(),
+            )
             for link in links:
                 with self.subTest(guide=guide.name, link=link):
                     target = (guide.parent / link).resolve()
-                    self.assertTrue(target.is_relative_to(SOURCE / ".agents/skills"))
+                    self.assertTrue(
+                        any(
+                            target.is_relative_to(SOURCE / ".agents" / folder)
+                            for folder in ("skills", "skill-catalog")
+                        )
+                    )
                     self.assertTrue(target.is_file())
 
     def test_skill_path_recipe_refuses_missing_or_escaping_bodies(self):

@@ -11,6 +11,6 @@ targetRules = ["generic-api-key"]
 condition = "AND"
 regexTarget = "secret"
 paths = [
-  '''^\.agents/skills/modern-web-guidance/guides/security/client-side-encryption\.md$''',
+  '''^\.agents/(skills|skill-catalog)/modern-web-guidance/guides/security/client-side-encryption\.md$''',
 ]
 regexes = ['''^MLKEM768-X25519$''']

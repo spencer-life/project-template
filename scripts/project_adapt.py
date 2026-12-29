@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prune generated-project navigation, leaving personalization for human review."""
+"""Adapt generated-project navigation and select matching stack specialists."""
 
 from __future__ import annotations
 
@@ -13,9 +13,11 @@ from pathlib import Path
 try:
     from scripts.agent_map import adapt, validate
     from scripts.project_files import stage_bytes
+    from scripts.project_skills import placements
 except ModuleNotFoundError:
     from agent_map import adapt, validate
     from project_files import stage_bytes
+    from project_skills import placements
 
 BROWSER_GUIDANCE_PATTERN = (
     r"(?m)^- For local website inspection,[^\n]*(?:\n  [^\n]*)*\n"
@@ -112,6 +114,27 @@ def apply_changes(root: Path, changes: dict[str, str]) -> None:
             temporary.unlink(missing_ok=True)
 
 
+def apply_adaptation(
+    root: Path,
+    changes: dict[str, str],
+    moves: list[tuple[Path, Path]],
+) -> None:
+    """Revert our moves if any placement or navigation write fails."""
+    moved = []
+    try:
+        for source, destination in moves:
+            if destination.exists() or destination.is_symlink():
+                raise ValueError(f"skill destination occupied: {destination}")
+            destination.parent.mkdir(exist_ok=True)
+            source.rename(destination)
+            moved.append((source, destination))
+        apply_changes(root, changes)
+    except BaseException:
+        for source, destination in reversed(moved):
+            destination.rename(source)
+        raise
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -130,14 +153,17 @@ def main() -> None:
         for name, text in changes.items()
         if (root / name).read_text(encoding="utf-8") != text
     }
-    if not changes:
-        print("Navigation already adapted; no changes.")
+    moves = placements(root, args.scope)
+    if not changes and not moves:
+        print("Navigation and skills already adapted. No changes.")
         return
     for relative in changes:
         print(relative)
+    for source, destination in moves:
+        print(f"{source.relative_to(root)} -> {destination.relative_to(root)}")
     if args.apply:
-        apply_changes(root, changes)
-    print("Navigation only; review and personalize guidance before setup is complete.")
+        apply_adaptation(root, changes, moves)
+    print("Review navigation and skill selection before setup is complete.")
 
 
 if __name__ == "__main__":
