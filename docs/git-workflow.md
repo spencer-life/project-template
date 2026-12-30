@@ -33,6 +33,49 @@ and delivery points to avoid unnecessary CI. Publish issue/PR status and enough
 branch, commit, validation, and next-step context for another environment to
 resume. Ignored local state is not a remote handoff.
 
+## Verified recovery checkpoints
+
+For substantive long-running or cloud tasks, identify an authorized private
+recovery destination before editing. A worker filesystem, local commit,
+conversation attachment link, or claimed upload alone is not a verified backup.
+
+- At each coherent milestone, before long runs or handoffs, and before stopping,
+  commit reviewed task-owned changes to the existing task branch. For extended
+  work, aim to checkpoint meaningful progress at least hourly; do not create
+  empty commits or push every trivial edit. Check destination privacy, branch
+  rules and CI/deployment triggers. Push to the authorized private task branch
+  (never directly to protected main); use an approved private file store if the
+  repo is public, local-only, or remote publication is outside scope.
+  Keep the existing one-writer rule and never force-push to make a checkpoint.
+- Record repository, base and head SHA, remote branch or private artifact
+  reference, status/diff identity, checks and next step. Review staged changes
+  and scan for secrets before transfer. Include essential task-owned untracked
+  files, design assets, generated deliverables and unpublished work not captured
+  by the commit in a separate authorized private archive when needed. Exclude
+  credentials, tokens, environment files, private user data, databases, caches
+  and rebuildable dependencies unless expressly authorized. Do not assume
+  ignored files are disposable or bundle an entire home or repository history.
+- Verify independently: query the remote branch and confirm the exact commit
+  is readable from outside the worker. For archives, record byte size, SHA-256
+  and expected file inventory; download/read from an independent accessible
+  environment through the authorized destination, compare the digest, and
+  inspect the contents. A sandbox path or upload receipt is not sufficient.
+  If independent readback is unavailable, label the checkpoint unverified;
+  preserve local state and report the missing action.
+- On resume, compare the recovered revision, manifest and hashes before
+  continuing. A fresh task does not inherit another task's uncommitted work.
+  If a worker disconnects, preserve its original state and attempt
+  non-destructive recovery. Do not reset, recreate or delete the original
+  workspace, or substitute reconstruction for recovered files without approval.
+- Keep recovery records and archives private and retain them until verified
+  delivery and safe cleanup; never remove the only verified copy of undelivered
+  work. A checkpoint is not a merge, deployment, review or validation pass.
+  Existing approval and security boundaries remain.
+
+For a short task, one verified delivery checkpoint is enough. If no authorized
+independent destination exists, report that limitation before a long run and
+continue only within the user's risk tolerance and instructions.
+
 ## Branches and stacked PRs
 
 Before editing, identify the owning issue or PR, repository and checkout.
