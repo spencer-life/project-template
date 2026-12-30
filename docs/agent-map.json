@@ -64,7 +64,42 @@
       "scope": "project",
       "reads": [
         {
-          "doc": "docs/environments.md"
+          "doc": "docs/environments.md#start-here-in-every-environment"
+        },
+        {
+          "doc": "docs/environments.md#choose-tools-by-capability"
+        },
+        {
+          "doc": "docs/environments.md#portable-skill-guidance",
+          "when": "Setting up portable skills"
+        },
+        {
+          "doc": "docs/environments.md#local-codex",
+          "when": "Preparing a local checkout"
+        },
+        {
+          "doc": "docs/environments.md#codex-cloud",
+          "when": "Using Codex Cloud"
+        },
+        {
+          "doc": "docs/environments.md#executor-owned-validation",
+          "when": "Running or assessing checks"
+        },
+        {
+          "doc": "docs/environments.md#publish-verified-local-checks",
+          "when": "Publishing local check results to GitHub"
+        },
+        {
+          "doc": "docs/environments.md#recommended-muse-fallback-handoff",
+          "when": "Handing off missing execution or coverage to Muse"
+        },
+        {
+          "doc": "docs/environments.md#locked-repository-tools",
+          "when": "Setting up or maintaining locked toolchains"
+        },
+        {
+          "doc": "docs/environments.md#execute-and-interpret-the-repository-checks",
+          "when": "Preparing a clean executor or troubleshooting repository checks"
         },
         {
           "doc": "docs/secrets.md",
@@ -79,11 +114,27 @@
       "scope": "project",
       "reads": [
         {
-          "doc": "docs/issues.md"
+          "doc": "docs/issues.md#choose-a-tracker"
+        },
+        {
+          "doc": "docs/issues.md#hosted-projects",
+          "when": "Tracking a hosted change with an issue"
+        },
+        {
+          "doc": "docs/issues.md#optional-issue-mirror",
+          "when": "Using gh-issue-sync"
+        },
+        {
+          "doc": "docs/issues.md#local-only-projects-and-unavailable-github-access",
+          "when": "GitHub is unavailable or project is local-only"
         },
         {
           "doc": "docs/work/README.md",
           "when": "GitHub is unavailable or project is local-only"
+        },
+        {
+          "doc": "docs/issues.md#direct-cli-operations",
+          "when": "Managing issues through gh"
         }
       ],
       "tasks": [
@@ -224,15 +275,39 @@
       "scope": "project",
       "reads": [
         {
-          "doc": "docs/git-workflow.md"
+          "doc": "docs/git-workflow.md#standing-delivery-policy"
+        },
+        {
+          "doc": "docs/git-workflow.md#branches-and-stacked-prs",
+          "when": "Choosing or resuming a branch or worktree, committing or coordinating writers"
+        },
+        {
+          "doc": "docs/git-workflow.md#verified-recovery-checkpoints",
+          "when": "Saving or recovering work, pushing commits, or starting cloud or extended work"
+        },
+        {
+          "doc": "docs/git-workflow.md#native-stacks",
+          "when": "Using a native stack"
         },
         {
           "doc": "CONTRIBUTING.md",
           "when": "Preparing a PR"
         },
         {
+          "doc": "docs/git-workflow.md#ordinary-pr-commands-and-current-head-evidence",
+          "when": "Preparing or verifying an ordinary PR"
+        },
+        {
+          "doc": "docs/git-workflow.md#risk-based-merge-policy",
+          "when": "Assessing risk, reviewing or merging a PR"
+        },
+        {
           "doc": "docs/pr-disposition.md",
           "when": "Reviewing a PR next action"
+        },
+        {
+          "doc": "docs/git-workflow.md#delivery-and-cleanup",
+          "when": "Delivering work or cleaning up"
         }
       ],
       "tasks": []

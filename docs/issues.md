@@ -1,19 +1,25 @@
 # Issues as shared project state
 
-Use or reuse an issue for repository work, including setup and maintenance.
-Search existing issues first; keep small related corrections on the current
-issue rather than creating duplicates. Record the problem, acceptance criteria,
-status, validation, and delivery link. Personal skills are optional: these
-instructions apply with GitHub CLI, an API/connector, or plain Markdown.
+## Choose a tracker
+
+Reuse the owning issue when one exists. A trivial, self-contained hosted change
+with no existing issue, follow-up or coordination needs can use its PR alone.
+Record the problem, acceptance criteria and validation in the PR description.
+For other hosted work, including project setup and maintenance, search existing
+issues first and create one if needed. Use a [tracked work item](#local-only-projects-and-unavailable-github-access)
+offline or in a local-only project. Keep secrets and sensitive data out of all trackers.
 
 ## Hosted projects
 
-GitHub Issues are the shared source of status. Use available GitHub tools to
-search, create, and update them within authorization. Link the issue in each PR.
+Use the available GitHub CLI or connector to keep the issue current within
+authorization. Record acceptance criteria, status, validation and delivery link.
+Link the owning issue in each related PR.
 For a stack, use `Refs #42` on intermediate layers and `Closes #42` only on the
 final delivery PR. Keep the issue open while required layers remain undelivered.
 Confirm the merged result and acceptance criteria before marking work complete;
 a local commit or open PR is not delivery.
+
+## Optional issue mirror
 
 When terminal tools are available, optional `gh-issue-sync` provides an ignored
 Markdown mirror. Verify the new repository's origin and authenticate `gh` through
