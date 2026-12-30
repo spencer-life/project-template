@@ -4,12 +4,12 @@ min_version = "2026.9.17"
 locked = true
 
 [tools]
-python = "3.12.15"
-uv = "0.12.23"
-"pipx:pyflakes" = "4.0.3"
-"aqua:astral-sh/ruff" = "0.16.10"
+python = "3.15.3"
+uv = "0.14.0"
+"pipx:pyflakes" = "4.1.0"
+"aqua:astral-sh/ruff" = "0.17.8"
 "aqua:tamasfe/taplo" = "0.10.0"
-"aqua:rvben/rumdl" = "0.2.78"
+"aqua:rvben/rumdl" = "0.4.5"
 
 [tasks.setup]
 description = "Install repository tools and validate task configuration"
@@ -53,12 +53,12 @@ depends = ["format:check", "lint", "test"]
 
 [tasks.security]
 description = "Audit workflow definitions and scan Git history for secrets"
-tools = { "aqua:rhysd/actionlint" = "1.7.12", "aqua:zizmorcore/zizmor" = "1.30.1", "aqua:gitleaks/gitleaks" = "8.30.1" }
+tools = { "aqua:rhysd/actionlint" = "1.7.12", "aqua:zizmorcore/zizmor" = "1.34.0", "aqua:gitleaks/gitleaks" = "8.30.1" }
 run = "python scripts/security.py"
 
 [tasks."security:workflows"]
 description = "Audit workflow definitions; CI core already scans committed secrets"
-tools = { "aqua:rhysd/actionlint" = "1.7.12", "aqua:zizmorcore/zizmor" = "1.30.1" }
+tools = { "aqua:rhysd/actionlint" = "1.7.12", "aqua:zizmorcore/zizmor" = "1.34.0" }
 run = "python scripts/security.py --workflows-only"
 
 [tasks."security:secrets"]
@@ -105,12 +105,12 @@ run = "python scripts/freshness.py"
 
 [tasks."pilot:check"]
 description = "Optional check-only hk pilot; never installs Git hooks"
-tools = { hk = "2.5.0", "github:jdx/jactionlint" = "2.0.2" }
+tools = { hk = "2.19.0", "github:jdx/jactionlint" = "v2.7.2" }
 run = "hk check --all --check --no-stage --stash none --safe"
 
 [tasks."pilot:workflows"]
 description = "Optional offline jactionlint correctness pilot, only with active workflows"
-tools = { "github:jdx/jactionlint" = "2.0.2" }
+tools = { "github:jdx/jactionlint" = "v2.7.2" }
 run = "python scripts/workflow_pilot.py"
 
 [tasks."project:adapt"]
