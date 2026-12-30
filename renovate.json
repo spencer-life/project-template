@@ -2,6 +2,8 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>spencer-life/github-workflows"],
   "dependencyDashboard": true,
+  "prConcurrentLimit": 2,
+  "updateNotScheduled": false,
   "automerge": false,
   "platformAutomerge": false,
   "packageRules": [
