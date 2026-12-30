@@ -31,14 +31,16 @@ read files or perform supported GitHub operations.
   [Local setup](docs/local-projects.md), then [Project adaptation](docs/project-adaptation.md).
   Tailor UI guidance or remove it for established non-UI projects. Update affected
   guidance and checks when the stack, architecture, or workflow changes.
-- Use or reuse an issue for repository work; use tracked Markdown when GitHub is
-  unavailable. Read [the issue workflow](docs/issues.md) before starting or updating work.
-- Hosted work uses PRs; stack layers target their parent, other PRs target `main`.
-  Commit coherent work frequently and push useful checkpoints within scope.
-  For cloud or long-running work, protect milestones off-worker and verify
-  recovery using [the checkpoint policy](docs/git-workflow.md#verified-recovery-checkpoints).
-  Follow [the Git workflow](docs/git-workflow.md) for authority and exceptions;
-  scoped repository rules and user directions apply.
+- Use or reuse an issue unless a trivial, self-contained PR can track the work.
+  Use tracked Markdown offline. See [issue tracking](docs/issues.md#choose-a-tracker).
+- Keep one writer per branch. Commit reviewed changes frequently. Push the first
+  useful change early to an authorized private task branch, then useful increments
+  and before long operations or handoffs. Verify [recovery](docs/git-workflow.md#verified-recovery-checkpoints).
+  For cloud or extended work aim for at most 15–30 minutes of unpushed progress.
+  Unfinished checkpoints are OK. Save before full CI.
+- Open one focused PR when ready. Use a draft for early collaboration or checks.
+  Stack layers target their parent, other PRs target `main`. Follow the
+  [delivery policy](docs/git-workflow.md#standing-delivery-policy).
 - Run affected checks. Use `mise run ci` for setup, task, or validation changes;
   use `mise run security` for workflow or security changes.
 

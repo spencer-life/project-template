@@ -6,15 +6,15 @@ pinned tools or dependency setup, or when required tools are unavailable. Follow
 delivery, and cleanup. Local projects deliver to local `main`; hosted projects
 deliver through PRs within authority.
 
-Use or reuse a GitHub issue or tracked work item. Describe the problem and
-acceptance criteria; small related corrections can use the current issue.
-See [the issue workflow](docs/issues.md).
+Use the [appropriate tracker](docs/issues.md#choose-a-tracker). Describe the
+problem and acceptance criteria there. A trivial, self-contained PR can track
+its own work.
 
 Run affected checks before submission. Use `mise run ci` for changes to setup,
 tasks, or validation scripts, and `mise run security` for workflow/security changes.
 For documentation-only edits, lint the changed Markdown files with
 `mise exec -- rumdl check <files>`. Report blocked checks explicitly. Include the
-issue or work-item reference, resulting behavior, and validation in the PR description.
+resulting behavior, validation and any related issue or work item in the PR description.
 
 The ignored `.issues/` directory is a local mirror of GitHub issues; do not commit
 it. Tracked work items under `docs/work/` may be committed. Do not commit secrets,

@@ -1,8 +1,8 @@
 # Git workflow and ongoing maintenance
 
-Use this flow for each task: issue or tracked work item, focused branch or stack,
-coherent commits, relevant checks, confirmed delivery, then cleanup and tracker
-completion. Carry unfinished work and blocked validation in the handoff.
+Choose a [tracker](issues.md#choose-a-tracker) and a focused branch or stack.
+Save coherent progress, validate, confirm delivery and clean up.
+Carry unfinished work and blocked validation in the handoff.
 Repository instructions apply even when personal skills are absent.
 Choose the [available CLI, API, or MCP route](environments.md#choose-tools-by-capability)
 for the current environment. Shell examples below describe operations, not a
@@ -12,8 +12,10 @@ concurrent edits. Remote file edits still need the same validation and review.
 
 ## Standing delivery policy
 
-For requested repository work, automatically track issues, commit coherent
-validated progress, push useful checkpoints, and create/update PRs within scope.
+For requested repository work, automatically track progress, commit and push
+reviewed changes within scope. Reuse the owning PR. Open one focused PR when
+ready for review. Open a draft early when collaboration, preview builds or
+PR-only checks will help. Drafts can still trigger CI on every update.
 Eligible low- and moderate-risk PRs should merge automatically after applicable
 checks, reviews, and protections pass; no blanket KETA or per-PR approval gate.
 High-risk PRs need independent review and specific user approval. After confirmed
@@ -28,10 +30,9 @@ access or safeguards. Known authorized routine deployment effects need no
 repeat approval. Credentials do not establish authority. Never bypass required
 checks, reviews, protection, tool approvals, or credential boundaries.
 
-Commit at coherent recovery points; batch pushes at meaningful progress, handoff,
-and delivery points to avoid unnecessary CI. Publish issue/PR status and enough
-branch, commit, validation, and next-step context for another environment to
-resume. Ignored local state is not a remote handoff.
+At handoff, publish enough branch, commit, validation and next-step context in
+the owning tracker for another environment to resume. Keep unpublished state
+safe under the [checkpoint policy](#verified-recovery-checkpoints).
 
 ## Verified recovery checkpoints
 
@@ -39,27 +40,37 @@ For substantive long-running or cloud tasks, identify an authorized private
 recovery destination before editing. A worker filesystem, local commit,
 conversation attachment link, or claimed upload alone is not a verified backup.
 
-- At each coherent milestone, before long runs or handoffs, and before stopping,
-  commit reviewed task-owned changes to the existing task branch. For extended
-  work, aim to checkpoint meaningful progress at least hourly; do not create
-  empty commits or push every trivial edit. Check destination privacy, branch
-  rules and CI/deployment triggers. Push to the authorized private task branch
-  (never directly to protected main); use an approved private file store if the
-  repo is public, local-only, or remote publication is outside scope.
-  Keep the existing one-writer rule and never force-push to make a checkpoint.
+- Check destination privacy, branch rules and CI/deployment triggers. Push the
+  first useful commit early to the authorized private task branch. Save further
+  meaningful increments and save before long operations, handoffs or stopping.
+  For cloud or extended work, aim to save valuable outstanding work every
+  15–30 minutes. Treat this as a fallback when progress accumulates. Skip empty saves.
+  A reviewed, clearly marked WIP commit may precede passing tests or full CI.
+  Record outstanding checks. Keep one writer per branch. Never force-push or
+  push to protected main for recovery. For public or local-only projects, or
+  when a branch push is outside scope, use an approved private file store.
 - Record repository, base and head SHA, remote branch or private artifact
   reference, status/diff identity, checks and next step. Review staged changes
-  and scan for secrets before transfer. Include essential task-owned untracked
-  files, design assets, generated deliverables and unpublished work not captured
-  by the commit in a separate authorized private archive when needed. Exclude
+  and scan all outgoing commits and other files for secrets before transfer.
+  Use a separate authorized private archive for essential task-owned untracked
+  files, design assets, generated deliverables and other unpublished work
+  outside the commit when needed. Exclude
   credentials, tokens, environment files, private user data, databases, caches
   and rebuildable dependencies unless expressly authorized. Do not assume
   ignored files are disposable or bundle an entire home or repository history.
-- Verify independently: query the remote branch and confirm the exact commit
-  is readable from outside the worker. For archives, record byte size, SHA-256
-  and expected file inventory; download/read from an independent accessible
-  environment through the authorized destination, compare the digest, and
-  inspect the contents. A sandbox path or upload receipt is not sufficient.
+- For authorized private GitHub pushes, commit the intended changes before
+  using `mise run checkpoint`. It needs a task branch such as `fix/login`,
+  full history, canonical private GitHub `origin` matching template metadata,
+  authenticated `gh` and Gitleaks. Fetch current base and task refs first.
+  It scans outgoing commits, pushes
+  to the same branch and checks the published SHA. Inspect remaining local
+  changes separately. On failure, check actual remote state before retrying.
+- Verify independently. Query the remote branch and confirm the exact commit
+  is readable from outside the worker, for example through a GitHub connector.
+  A worker's successful push or local helper output alone is insufficient.
+  For archives, record byte size, SHA-256 and expected file inventory. Read
+  back through the authorized destination from an independent environment,
+  compare the digest and inspect the contents. A sandbox path or upload receipt is not sufficient.
   If independent readback is unavailable, label the checkpoint unverified;
   preserve local state and report the missing action.
 - On resume, compare the recovered revision, manifest and hashes before
@@ -78,7 +89,7 @@ continue only within the user's risk tolerance and instructions.
 
 ## Branches and stacked PRs
 
-Before editing, identify the owning issue or PR, repository and checkout.
+Before editing, identify the repository, checkout and any owning issue or PR.
 Use `git status --branch --untracked-files=all` and `git worktree list --porcelain`
 to locate staged, unstaged and untracked work and see which branches are in use.
 Leave unrelated changes and in-progress Git operations intact.
@@ -98,11 +109,15 @@ Leave unrelated changes and in-progress Git operations intact.
 
 Stage only the intended paths or hunks. Inspect the full `git diff --cached`
 and run `git diff --cached --check` before committing. Preserve unrelated staged
-work in its original checkout.
+work in its original checkout. Give parallel writers separate worktrees and
+disjoint scopes. Integrate their commits through one owner, preserve unrelated
+changes and validate the combined result.
 
 One focused change normally needs one branch and PR. Use a linear stack when
 separately reviewable changes depend on each other; use separate branches/stacks
 for independent work. Plan layers before implementation, foundation first.
+
+## Native stacks
 
 Native stacks use the optional `github/gh-stack` GitHub CLI extension, tested with
 `v0.1.1`. It is separate from a personal skill and from the base mise setup.
@@ -158,8 +173,8 @@ Do not substitute an ordinary `gh pr merge` for a registered native stack.
 After confirmed delivery:
 
 1. Confirm the actual merged PRs or delivered local commits and acceptance
-   criteria. Record validation and delivery in the issue/work item; close it only
-   when the whole task is delivered.
+   criteria. Record validation and delivery in the tracker. Close any owning
+   issue only when the whole task is delivered.
 2. Fetch and prune obsolete remote-tracking refs when online. Fast-forward
    local `main` only in a clean, available checkout. Do not reset a dirty
    checkout or overwrite divergent work.
@@ -280,7 +295,7 @@ authorize unrelated work.
 ## Ordinary PR commands and current-head evidence
 
 For an ordinary PR, confirm `PROJECT_REPO`, `origin`, the owning `BRANCH`,
-issue, push and draft authority, and the tested commit. Use Git and gh to
+tracker, push and PR authority, and the tested commit. Use Git and gh to
 refresh the verified target and inspect the committed changes.
 
 ```sh
@@ -296,12 +311,14 @@ gh pr list --repo "$PROJECT_REPO" --head "$BRANCH" --json number,url,headRefOid
 
 Check that every command succeeded, the current branch matches `BRANCH` and
 HEAD matches the tested SHA. Reconcile unexpected changes before pushing.
-Reuse an existing PR. Run the second command only after a successful lookup
-found no matching PR and the draft body is ready.
+Publish any remaining commits per the [checkpoint policy](#verified-recovery-checkpoints)
+and confirm the remote head. For authorized public delivery, review the exact
+outgoing history and exposure separately. Reuse an existing PR. Only create
+one after a successful lookup found no match and the body is ready. Add
+`--draft` for early collaboration or PR-only checks.
 
 ```sh
-git push -u origin "$BRANCH"
-gh pr create --repo "$PROJECT_REPO" --base main --head "$BRANCH" --draft --title "$TITLE" --body-file "$BODY_FILE"
+gh pr create --repo "$PROJECT_REPO" --base main --head "$BRANCH" --title "$TITLE" --body-file "$BODY_FILE"
 ```
 
 Inspect a partial push/create failure instead of repeating it blindly; update the
@@ -313,11 +330,14 @@ gh pr view "$PR" --repo "$PROJECT_REPO" --json headRefOid,baseRefName,isDraft,st
 gh pr checks "$PR" --repo "$PROJECT_REPO" --watch
 ```
 
-Match `headRefOid` to the tested SHA and `baseRefName` to `main`.
-`checks` exits `0` only for passing selected checks; nonzero/pending/failed results
-must be inspected, not bypassed. Review all required checks, unresolved conversations,
-app sources and effective rules on the exact head. A successful check alone does not grant
-merge authority. Apply the [risk-based merge policy](#risk-based-merge-policy):
+Match `headRefOid` to the tested SHA and `baseRefName` to `main`. Recheck the
+current base SHA and integration result before merging. Revalidate affected
+evidence after a head or base change. Use [`gh pr checks`](https://cli.github.com/manual/gh_pr_checks)
+to monitor progress. A zero exit can include skipped or canceled checks.
+Verify each required name, expected app and actual result for the current
+revision. Missing, pending, failed or canceled coverage blocks merging.
+Skipped or neutral results require documented inapplicability. Check unresolved
+conversations and effective rules. Apply the [risk-based merge policy](#risk-based-merge-policy):
 verified routine PRs may auto-merge; high-risk PRs still require independent
 review and specific user approval for the current head.
 For connector-only operation, inspect its exposed PR/check schemas or use GitHub's
