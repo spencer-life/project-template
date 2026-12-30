@@ -89,6 +89,13 @@ repository refresh preserves caches without rerunning installation or startup.
 When the reusable setup changes, edit the environment, test it, and republish.
 Start a new task to use the update; existing tasks retain their own state.
 
+Before substantive cloud work, follow
+[verified recovery checkpoints](git-workflow.md#verified-recovery-checkpoints).
+A published environment is reusable setup, not an external backup of its task
+worktrees. OpenAI describes a limited saved-VM recovery window; see
+[Using Codex Cloud](https://help.openai.com/en/articles/20001545-using-codex-cloud).
+Do not rely on this window instead of a verified off-worker checkpoint.
+
 Keep credentials in environment settings, never files. Do not assume setup secrets
 or shell exports survive into tasks. Verify network access and GitHub capability
 separately. Repository setup must not push Git changes, release, deploy, modify

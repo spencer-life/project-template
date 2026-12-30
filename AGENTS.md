@@ -35,6 +35,8 @@ read files or perform supported GitHub operations.
   unavailable. Read [the issue workflow](docs/issues.md) before starting or updating work.
 - Hosted work uses PRs; stack layers target their parent, other PRs target `main`.
   Commit coherent work frequently and push useful checkpoints within scope.
+  For cloud or long-running work, protect milestones off-worker and verify
+  recovery using [the checkpoint policy](docs/git-workflow.md#verified-recovery-checkpoints).
   Follow [the Git workflow](docs/git-workflow.md) for authority and exceptions;
   scoped repository rules and user directions apply.
 - Run affected checks. Use `mise run ci` for setup, task, or validation changes;
