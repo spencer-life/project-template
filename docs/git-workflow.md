@@ -59,8 +59,10 @@ conversation attachment link, or claimed upload alone is not a verified backup.
   and rebuildable dependencies unless expressly authorized. Do not assume
   ignored files are disposable or bundle an entire home or repository history.
 - For authorized private GitHub pushes, commit the intended changes before
-  using `mise run checkpoint`. It needs a named task branch, full history, private GitHub
-  `origin`, authenticated `gh` and Gitleaks. It scans outgoing commits, pushes
+  using `mise run checkpoint`. It needs a task branch such as `fix/login`,
+  full history, canonical private GitHub `origin` matching template metadata,
+  authenticated `gh` and Gitleaks. Fetch current base and task refs first.
+  It scans outgoing commits, pushes
   to the same branch and checks the published SHA. Inspect remaining local
   changes separately. On failure, check actual remote state before retrying.
 - Verify independently. Query the remote branch and confirm the exact commit

@@ -310,7 +310,9 @@
           "when": "Delivering work or cleaning up"
         }
       ],
-      "tasks": []
+      "tasks": [
+        "checkpoint"
+      ]
     },
     {
       "id": "skills",

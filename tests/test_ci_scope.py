@@ -87,6 +87,8 @@ class CiScopeTests(unittest.TestCase):
 
     def test_workflow_tool_configuration_names_enable_audits(self) -> None:
         for name in (
+            "scripts/checkpoint.py",
+            "tests/test_checkpoint.py",
             "scripts/secret_scope.py",
             "tests/secret_scope_regression.py",
             ".github/actionlint.yaml",
