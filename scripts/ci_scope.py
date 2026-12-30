@@ -16,6 +16,8 @@ WORKFLOW_AUDIT_FILES = {
     ".template/ci.public.yml",
     "scripts/security.py",
     "tests/test_security.py",
+    "scripts/checkpoint.py",
+    "tests/test_checkpoint.py",
     "scripts/secret_scope.py",
     "tests/secret_scope_regression.py",
     "scripts/ci_scope.py",

@@ -2,7 +2,7 @@
 
 ## Change
 
-Describe the problem and resulting behavior. Link the issue or local work item.
+Describe the problem and resulting behavior. Link any related issue or local work item.
 For a stack, identify this layer and its base; close the issue only in the final
 delivery PR.
 

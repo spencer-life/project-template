@@ -22,9 +22,9 @@ the choice in the project docs. Never change catalog visibility as a workaround.
 
 Both CI variants originate from reviewed catalog commit
 `d57e457e327c7bae7d36adda3ecaa27fe9e6cab2`, with change routing owned by this
-template. Their mise-action pin is reviewed `v5.2.1`, commit
-`fc42bcc7ddbf51124c30f95a877a0c5168a3bfde` (Node 24 action runtime), and both
-use mise `2026.10.15`. The repository compatibility minimum remains `2026.9.17`.
+template. See the [active workflow](../.github/workflows/ci.yml) and
+[portable workflow](../.template/ci.public.yml) for current action and mise pins.
+The repository compatibility minimum remains `2026.9.17`.
 The repository integrity check keeps both workflow bodies identical before
 initialization, allowing the portable workflow's catalog provenance comment.
 Initialized projects may customize their workflows independently.
