@@ -12,6 +12,9 @@ Inspect actual tools and permissions in ChatGPT, local Codex, or Codex Cloud;
 follow [Environment routes](docs/environments.md#choose-tools-by-capability).
 Use direct tools when sufficient. Do not start another execution task solely to
 read files or perform supported GitHub operations.
+For repository search, select compatible tools using
+[search guidance](docs/environments.md#repository-search); optional accelerators
+are never required.
 
 - Keep secrets and real secret references out of commits, logs, and chat.
 - Select applicable skills automatically from the task and project stack.

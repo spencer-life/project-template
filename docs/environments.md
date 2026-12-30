@@ -45,6 +45,21 @@ step. Missing tools do not authorize installs, new credentials, permission chang
 or extra tasks outside the user's scope. Existing trusted evidence can be reused
 under [executor-owned validation](#executor-owned-validation).
 
+## Repository search
+
+Use `bgrep` for repository text/code search and `bfd` for file discovery when
+available, verified compatible with the requested operation, and beneficial.
+Use `rg` (ripgrep) or `fd` for unsupported options, uncertain completeness,
+repository requirements, or when Blood is unavailable. Preserve existing scripts,
+flags, output semantics, and exit codes. Verify coverage and freshness before
+concluding that no matches or files exist.
+
+Blood is an optional environment capability, not a repository dependency or
+setup requirement. Persistent search caching is opt-in only for explicitly
+trusted development roots after freshness, ignore handling, and privacy have
+been verified for the installed version. Do not cache credentials or personal
+directories. Do not change cache defaults or silently substitute tools in scripts.
+
 ## Portable skill guidance
 
 Keep the generated project's `AGENTS.md` routes short and explicit. Commit
