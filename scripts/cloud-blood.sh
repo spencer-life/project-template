@@ -25,9 +25,37 @@ for dir in "$parent" "$root"; do
         }
     fi
 done
+# Match upstream PATH lookup: skip official shims, then check the first actual
+# fallback, rather than accepting any successful --version from a lookalike.
+original() (
+    tool=$1
+    old_ifs=$IFS
+    IFS=:
+    set -f
+    for dir in $PATH; do
+        IFS=$old_ifs
+        candidate=${dir:-.}/$tool
+        [ -f "$candidate" ] && [ -x "$candidate" ] || { IFS=:; continue; }
+        # Read at most two text lines; grep's binary handling avoids unbounded reads.
+        if head -c 1024 "$candidate" | sed -n '2p' | grep -q '^# blood-tools-shim'; then
+            IFS=:
+            continue
+        fi
+        resolved=$(readlink -f -- "$candidate")
+        case "$resolved" in
+            "$root"/*|*/bgrep|*/bfd) exit 1 ;;
+        esac
+        version=$(BLOOD_SHIM_OFF=1 "$candidate" --version) || exit 1
+        case "$tool:$version" in
+            rg:ripgrep\ [0-9]*|fd:fd\ [0-9]*) exit 0 ;;
+            *) exit 1 ;;
+        esac
+    done
+    exit 1
+)
 for tool in rg fd; do
-    BLOOD_SHIM_OFF=1 "$tool" --version >/dev/null || {
-        echo "Original $tool unavailable; preserve a working fallback first." >&2; exit 1;
+    original "$tool" || {
+        echo "Original $tool unavailable or incompatible; preserve a working fallback first." >&2; exit 1;
     }
 done
 if [ ! -d "$root" ]; then
@@ -73,11 +101,39 @@ if [ ! -d "$root" ]; then
     [ ! -d "$stage" ] || { echo 'Install raced another writer; retry after inspection.' >&2; exit 1; }
     trap - 0 HUP INT TERM
 fi
-# Repeated provisioning verifies the binaries before reuse. Generate shims at the
-# final path: upstream embeds that directory in each wrapper.
-(cd "$root" && sha256sum --check --status SHA256SUMS)
+# Reuse only the known installation layout. The local manifest detects drift;
+# it is not a substitute for upstream archive verification on first install.
+private_dir() {
+    [ -d "$1" ] && [ ! -L "$1" ] && [ "$(stat -c '%u:%a' "$1")" = "$(id -u):700" ]
+}
+owner_file() {
+    [ -f "$1" ] && [ ! -L "$1" ] && [ "$(stat -c '%u' "$1")" = "$(id -u)" ] &&
+        [ -z "$(find "$1" -maxdepth 0 -perm /022 -print)" ]
+}
+private_dir "$root/bin" && private_dir "$root/log" || {
+    echo 'Refusing non-private install directories.' >&2; exit 1;
+}
+for file in SHA256SUMS bin/blood-tools bin/bgrep bin/bfd; do
+    owner_file "$root/$file" || { echo "Invalid install file: $file" >&2; exit 1; }
+done
+# Reject arbitrary, duplicate, absolute, escaped, or missing filename entries
+# before sha256sum reads any path from this manifest.
+LC_ALL=C awk '
+    BEGIN { names[1]="bin/blood-tools"; names[2]="bin/bgrep"; names[3]="bin/bfd" }
+    { if (NR > 3 || length($1) != 64 || $1 ~ /[^0-9a-f]/ ||
+        $0 != $1 "  " names[NR]) exit 1 }
+    END { if (NR != 3) exit 1 }
+' "$root/SHA256SUMS" || { echo 'Invalid installation manifest.' >&2; exit 1; }
+(cd "$root" && sha256sum --check --strict --status SHA256SUMS)
 mkdir -p "$root/shims"
-[ ! -L "$root/shims" ] && [ "$(stat -c '%u:%a' "$root/shims")" = "$(id -u):700" ]
+private_dir "$root/shims" || { echo 'Refusing non-private shim directory.' >&2; exit 1; }
+# Never write through a preexisting fallback-log symlink or nonregular file.
+log="$root/log/fallback.log"
+if [ -e "$log" ] || [ -L "$log" ]; then
+    owner_file "$log" || { echo 'Invalid fallback log.' >&2; exit 1; }
+else
+    (set -C; : > "$log")
+fi
 "$root/bin/blood-tools" shim rg fd --dir "$root/shims"
 "$root/bin/blood-tools" --version
 "$root/bin/bgrep" --version
