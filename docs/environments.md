@@ -49,7 +49,8 @@ under [executor-owned validation](#executor-owned-validation).
 
 Use `bgrep` for repository text/code search and `bfd` for file discovery when
 available, verified compatible with the requested operation, and beneficial.
-Use `rg` (ripgrep) or `fd` for unsupported options, uncertain completeness,
+Use `BLOOD_SHIM_OFF=1 rg` or `BLOOD_SHIM_OFF=1 fd` for unsupported flags,
+uncertain completeness,
 repository requirements, or when Blood is unavailable. Preserve existing scripts,
 flags, output semantics, and exit codes. Verify coverage and freshness before
 concluding that no matches or files exist.
@@ -104,6 +105,46 @@ and unsupported-option fallback on a disposable fixture in a fresh agent
 session; check actual executable paths with `command -v`. Only then publish
 the changed environment. A prepared Codex Cloud image and the managed Dot
 computer are separate environments, and no setup here changes existing tasks.
+
+## Blood agent suite
+
+For a prepared Linux x86-64 agent, use the
+[pinned installer](https://github.com/spencer-life/setup-blood/tree/e34a445ceabb35f0df45582f80fb0e989eb2adcf#prepare-a-linux-environment)
+after the existing setup. Install the documented build and renderer
+prerequisites first. The normal project setup and CI remain independent.
+
+```sh
+bash scripts/prepare-blood.sh
+. "$HOME/.local/share/setup-blood/activate.sh"
+mise run blood:doctor
+mise run blood:verify
+```
+
+Use `mise run blood:setup` to install without writing an activation file.
+The `agent` profile includes the compiler, 24 apps and up to 15 routes. A
+shim is only created when its original exists during installation. `rg` and
+`fd` are ready. `du`, `jq` and `awk` are previews. The other ten wrappers have
+restricted argument handling. `BLOOD_SHIM_OFF=1` selects original commands.
+Keep original tools for security checks and existing automation. The optional
+search-only recipe above is a separate profile. Use one profile at a time.
+
+### Cloud activation and updates
+
+Run the preparation command at the end of the trusted install script. Source
+the activation file in the environment inherited by noninteractive commands.
+Verify in a fresh agent process, then republish for new tasks. Remove the
+activation line to roll back. An exported PATH in a completed setup process
+alone does not persist. Leave network restrictions in place. For offline
+installation set `SETUP_BLOOD_ARCHIVE` to the pinned setup archive and pass
+`--archives DIRECTORY` with the three locked inputs to the preparation script.
+
+The optional Blood Codespaces configuration installs dependencies in its
+container and exposes the selected profile through `remoteEnv`. The
+Blood workflow tests a separate job on demand or on same-repository public
+PRs that change this integration. Its token is read-only.
+When updating pins, change the launcher revision and archive checksum, the
+workflow action SHA and the Codespaces prefix together. Test a fresh home
+before adopting a new revision.
 
 ## Portable skill guidance
 

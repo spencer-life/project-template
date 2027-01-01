@@ -16,6 +16,12 @@ For repository search, select compatible tools using
 [search guidance](docs/environments.md#repository-search); optional accelerators
 are never required.
 
+When this environment has the [Blood suite](docs/environments.md#blood-agent-suite),
+use its PATH shims for compatible commands. Prefer `bcsv`, `btoml`, `bmd`,
+`bpm --json --once` and `bbench` for matching tasks. Use
+`BLOOD_SHIM_OFF=1` for exact output, completeness, scripts, security checks
+and benchmark baselines. Keep required project tools and checks intact.
+
 - Keep secrets and real secret references out of commits, logs, and chat.
 - Select applicable skills automatically from the task and project stack.
   Use one provider per name. Prefer the active provider, then consult the

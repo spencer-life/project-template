@@ -1,0 +1,15 @@
+{
+  "name": "Blood CLI on Ubuntu",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "vscode",
+  "postCreateCommand": "bash scripts/prepare-blood.sh",
+  "remoteEnv": {
+    "PATH": "/home/vscode/.local/share/setup-blood/33aa7eb319fa7746-agent/shims:/home/vscode/.local/share/setup-blood/33aa7eb319fa7746-agent/bin:/home/vscode/.local/share/setup-blood-originals:${containerEnv:PATH}",
+    "BLOOD_SHIM_DIR": "/home/vscode/.local/share/setup-blood/33aa7eb319fa7746-agent/shims",
+    "BLOOD_SHIM_LOG": "/home/vscode/.local/share/setup-blood/33aa7eb319fa7746-agent.log",
+    "BGREP_NO_CACHE": "1",
+    "BLOOD_CALLS": "off"
+  }
+}
