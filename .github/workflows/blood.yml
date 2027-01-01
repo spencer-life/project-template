@@ -1,0 +1,40 @@
+name: Verify Blood agent tools
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/blood.yml'
+      - 'scripts/blood-suite.sh'
+      - 'scripts/prepare-blood.sh'
+      - '.devcontainer/blood/**'
+permissions:
+  contents: read
+jobs:
+  blood:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (!github.event.repository.private && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Prepare the Linux runner
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-19 lld-19 build-essential python3 curl unzip \
+            libwayland-dev libxcb1-dev libxcb-randr0-dev libxkbcommon-dev libfreetype-dev \
+            libharfbuzz-dev libfontconfig-dev mesa-vulkan-drivers fonts-dejavu-core \
+            ripgrep fd-find jq gawk bat fzf hyperfine sd
+          mkdir -p "$RUNNER_TEMP/originals"
+          ln -s "$(command -v fdfind)" "$RUNNER_TEMP/originals/fd"
+          ln -s "$(command -v batcat)" "$RUNNER_TEMP/originals/bat"
+          echo /usr/lib/llvm-19/bin >> "$GITHUB_PATH"
+          echo "$RUNNER_TEMP/originals" >> "$GITHUB_PATH"
+      - uses: spencer-life/setup-blood@e34a445ceabb35f0df45582f80fb0e989eb2adcf
+        with:
+          profile: agent
+      - name: Check agent and original tools
+        run: |
+          blood-tools status
+          test "$(command -v rg)" = "$BLOOD_SHIM_DIR/rg"
+          BLOOD_SHIM_OFF=1 rg --version | grep -q '^ripgrep'
+          printf '%s\n' '{"ready":true}' | jq -e .ready
