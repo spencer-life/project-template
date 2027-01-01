@@ -143,12 +143,18 @@ stack command in an agent session. With multiple remotes, select the intended
 remote explicitly; commands without a remote flag need repository-local
 `remote.pushDefault` configured deliberately.
 
-Edit the branch owning a concern, commit there, then rebase dependent layers with
+Edit the branch owning a concern and commit there. Rebase only unpublished
+layers by default; published layers may need a history rewrite, which requires
+separate authorization and must be permitted by repository rules. Where rewriting
+is blocked, use ordinary forward commits or a new branch/PR for the dependent
+change, preserving the previous branch and validating the new integration.
+For a permitted rebase of dependent layers, use
 `gh stack rebase --upstack --remote origin`. For offline/local-only stacks use
 `gh stack rebase --upstack --no-trunk`, which does not refresh remote trunk.
 `submit`, `push`, and `sync` write remote state; `sync` also rebases and pushes.
-Inspect its resulting state: a message such as `Sync aborted` can accompany a
-successful exit code. Local-only projects can use branch creation and local
+Do not run it on published layers when it would require an unauthorized
+non-fast-forward push. Inspect the resulting state: a message such as
+`Sync aborted` can accompany a successful exit code. Local-only projects can use branch creation and local
 rebase without publishing; see [local setup](local-projects.md).
 
 If an environment has only a GitHub connector, track issues and PRs through it.
@@ -333,7 +339,10 @@ gh pr checks "$PR" --repo "$PROJECT_REPO" --watch
 Match `headRefOid` to the tested SHA and `baseRefName` to `main`. Recheck the
 current base SHA and integration result before merging. Revalidate affected
 evidence after a head or base change. Use [`gh pr checks`](https://cli.github.com/manual/gh_pr_checks)
-to monitor progress. A zero exit can include skipped or canceled checks.
+to monitor progress when a result is expected promptly. Otherwise hand off the
+exact head and outstanding checks to the existing PR watcher and continue
+independent work; avoid duplicate CI or repeated polling. A zero exit can include
+skipped or canceled checks.
 Verify each required name, expected app and actual result for the current
 revision. Missing, pending, failed or canceled coverage blocks merging.
 Skipped or neutral results require documented inapplicability. Check unresolved
