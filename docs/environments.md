@@ -120,6 +120,11 @@ mise run blood:doctor
 mise run blood:verify
 ```
 
+Preparation defaults to `agent`. Pass `--profile ready` for just the two
+ready shims or `--profile tools` for direct binaries without shims.
+Use the same profile for later checks, for example
+`mise run blood:verify -- --profile ready`.
+
 Use `mise run blood:setup` to install without writing an activation file.
 The `agent` profile includes the compiler, 24 apps and up to 15 routes. A
 shim is only created when its original exists during installation. `rg` and
