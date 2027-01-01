@@ -98,7 +98,8 @@ git rev-parse --git-path hooks
 `lint` must exit `0`, including offline map/integrity and task validation. Nonzero
 requires fixing the reported paths/anchors/tasks or project checks; do not delete
 validation to silence it. The diff must retain environment/skill/delivery routes,
-risk-based routine auto-merge and specific high-risk current-head approval,
+risk-based routine auto-merge (including the bounded workflow-guidance exception)
+and specific high-risk current-head approval,
 remove template routes, and retain UI/motion for backend work within a UI app. After permitted design-doc removal,
 rerun lint. Commands cannot prove the rewritten guidance fits the real product;
 inspect its stack, boundaries, source facts and remaining callers manually.

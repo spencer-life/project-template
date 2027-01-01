@@ -67,4 +67,5 @@ The executor classifies PR risk and verifies current-head checks, reviews and
 protection under the [risk-based merge policy](docs/git-workflow.md#risk-based-merge-policy).
 Eligible routine PRs should auto-merge after their gates pass, without a fresh
 approval request. High-risk changes still need independent review and specific
-user approval. KETA is an optional reviewer, not a mandatory merge gate.
+user approval; bounded owner-authorized workflow guidance can qualify for
+moderate risk under that policy. KETA is an optional reviewer, not a mandatory merge gate.

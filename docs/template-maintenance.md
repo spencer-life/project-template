@@ -84,5 +84,7 @@ Repeat initialization/adaptation checks in an isolated generated fixture as the
 the [ordinary PR commands](git-workflow.md#ordinary-pr-commands-and-current-head-evidence),
 with exact-head verification and the
 [risk-based merge policy](git-workflow.md#risk-based-merge-policy).
-Governance, protection and policy changes require independent review and
-specific user approval.
+Material changes to governance, protections or safeguards require independent
+review and specific user approval. Bounded owner-authorized workflow guidance
+improvements may merge under the moderate-risk exception in the linked policy
+after independent review and applicable checks.

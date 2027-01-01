@@ -22,6 +22,11 @@ class MergePolicyTests(unittest.TestCase):
             workflow,
         )
         self.assertIn("KETA is **optional**", workflow)
+        self.assertIn("explicitly owner-authorized, bounded improvement", workflow)
+        self.assertIn("independent review confirms", workflow)
+        self.assertIn("mandatory checks, review requirements, issuer trust", workflow)
+        self.assertIn("specific approval for genuinely high-risk actions", workflow)
+        self.assertIn("Where repository-specific rules are stricter", workflow)
         self.assertIn("source of\nrequired checks", workflow)
         self.assertIn("per-PR auto-merge", workflow)
         self.assertIn("enforceable gate ensures", workflow)
