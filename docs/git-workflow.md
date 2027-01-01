@@ -18,8 +18,10 @@ ready for review. Open a draft early when collaboration, preview builds or
 PR-only checks will help. Drafts can still trigger CI on every update.
 Eligible low- and moderate-risk PRs should merge automatically after applicable
 checks, reviews, and protections pass; no blanket KETA or per-PR approval gate.
-High-risk PRs need independent review and specific user approval. After confirmed
-delivery, clean up completed task branches.
+High-risk PRs need independent review and specific user approval. Bounded
+owner-authorized workflow guidance improvements may use the moderate-risk route
+defined below; no repeat approval merely because the subject is Git or CI.
+After confirmed delivery, clean up completed task branches.
 For local-only projects, deliver to local `main` without adding a remote.
 Scoped repository rules and explicit user directions take precedence.
 
@@ -252,12 +254,25 @@ automatic proof of safety, authorization or merge eligibility.
   already authorized scope are not a new approval requirement.
 - **High risk (hold for independent review and specific user approval):**
   authentication, secrets, privileges, security controls, CI/branch protection
-  or merge governance, infrastructure or production configuration, payments,
+  or material merge-governance changes (including changes to safeguards),
+  infrastructure or production configuration, payments,
   substantial public API changes, destructive/data/schema migrations,
   irreversible changes, significant live-service exposure, or untrusted code.
   Unknown impact, unresolved critical findings, or unavailable required
   coverage blocks automatic merging until resolved or explicitly assessed.
   Do not classify by filename or labels alone.
+
+An explicitly owner-authorized, bounded improvement to agent workflow or
+delivery guidance may be moderate risk even when it touches governance
+documentation, provided independent review confirms that it preserves
+mandatory checks, review requirements, issuer trust, protections, access,
+deployment boundaries, and specific approval for genuinely high-risk actions.
+Examples include clearer recovery instructions, eliminating duplicated
+approval requests within standing authority, and non-blocking CI monitoring.
+Do not use this exception to self-authorize changes, relax actual protections,
+reclassify consequential changes, or apply it to an unrelated blocked PR.
+Record the exact reviewed head and verification; merge once the ordinary
+gates pass. Where repository-specific rules are stricter, follow them.
 
 KETA is **optional**, not a standing reviewer or approval intermediary.
 Choose an independent reviewer based on the actual risk (such as a
