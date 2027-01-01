@@ -36,9 +36,11 @@ are never required.
   guidance and checks when the stack, architecture, or workflow changes.
 - Use or reuse an issue unless a trivial, self-contained PR can track the work.
   Use tracked Markdown offline. See [issue tracking](docs/issues.md#choose-a-tracker).
-- Keep one writer per branch. Commit reviewed changes frequently. Push the first
-  useful change early to an authorized private task branch, then useful increments
-  and before long operations or handoffs. Verify [recovery](docs/git-workflow.md#verified-recovery-checkpoints).
+- Keep one writer per branch. Commit reviewed changes frequently. Save the first
+  useful change early to an authorized recovery destination, then useful increments
+  and before long operations or handoffs. Use a private task branch or private
+  artifact store for unpublished work; push reviewed public work only within scope.
+  Verify [recovery](docs/git-workflow.md#verified-recovery-checkpoints).
   For cloud or extended work aim for at most 15–30 minutes of unpushed progress.
   Unfinished checkpoints are OK. Save before full CI.
 - Open one focused PR when ready. Use a draft for early collaboration or checks.
