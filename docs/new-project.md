@@ -89,9 +89,9 @@ cd "$PROJECT_DIR"
 For a public target, use `--public` and later `--visibility public` in both
 initializer commands. Do not add `--source`, a README, a license, or
 `--include-all-branches`; avoid ambiguous clone paths. Inspect partial creation
-instead of retrying blindly. Private repos outside `spencer-life` may need the
-public Renovate preset; see [repository setup](repository-setup.md) without
-changing visibility to get catalog access.
+instead of retrying blindly. Both hosted Renovate defaults use the public
+built-in preset; use the actual target visibility for initialization regardless
+of owner. See [repository setup](repository-setup.md).
 
 Use the fresh clone as the target checkout; do not retarget or remove any
 platform-provided origin or internal remotes.

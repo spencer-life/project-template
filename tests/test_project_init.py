@@ -53,6 +53,24 @@ def make_template(root: Path) -> None:
     )
 
 
+class PackagedRenovateTests(unittest.TestCase):
+    def test_hosted_defaults_use_only_built_in_presets_and_disable_automerge(self):
+        root = Path(__file__).resolve().parents[1]
+        metadata = json.loads((root / ".template/metadata.json").read_text())
+        if metadata.get("initialized") is not False:
+            self.skipTest("initialized projects may adapt their own Renovate config")
+        for path in ("renovate.json", ".template/renovate.public.json"):
+            with self.subTest(path=path):
+                config = json.loads((root / path).read_text())
+                self.assertEqual(config["extends"], ["config:best-practices"])
+                self.assertIs(config["automerge"], False)
+                self.assertIs(config["platformAutomerge"], False)
+                final_rule = config["packageRules"][-1]
+                self.assertEqual(final_rule["matchPackageNames"], ["*"])
+                self.assertIs(final_rule["automerge"], False)
+                self.assertIs(final_rule["platformAutomerge"], False)
+
+
 class GithubRemoteTests(unittest.TestCase):
     def test_parses_supported_https_and_ssh_forms(self) -> None:
         for remote in (
