@@ -1,17 +1,215 @@
 {
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>spencer-life/github-workflows"],
-  "dependencyDashboard": true,
-  "prConcurrentLimit": 2,
-  "updateNotScheduled": false,
-  "automerge": false,
-  "platformAutomerge": false,
+  "extends": [
+    "config:best-practices"
+  ],
+  "labels": [
+    "dependencies"
+  ],
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "packageRules": [
     {
+      "description": "Group routine non-major updates for review",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest",
+        "pin",
+        "pinDigest"
+      ],
+      "matchPackageNames": [
+        "!react",
+        "!react-dom",
+        "!react-test-renderer",
+        "!@types/react",
+        "!@types/react-test-renderer",
+        "!babel-preset-expo",
+        "!eslint-config-expo",
+        "!lottie-react-native",
+        "!expo",
+        "!expo-*",
+        "!@expo/**",
+        "!react-native",
+        "!react-native-*",
+        "!@react-native/**",
+        "!@react-navigation/**",
+        "!@types/react-dom",
+        "!wrangler",
+        "!miniflare",
+        "!@cloudflare/vite-plugin",
+        "!@cloudflare/workers-types",
+        "!vite-plus",
+        "!@voidzero-dev/vite-plus-core"
+      ],
+      "groupName": "routine dependencies",
+      "schedule": [
+        "before 6am on monday"
+      ],
+      "automerge": false,
+      "platformAutomerge": false
+    },
+    {
+      "description": "Age npm releases using registry publication timestamps",
+      "matchDatasources": [
+        "npm"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest",
+        "pin",
+        "pinDigest"
+      ],
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "description": "Group GitHub Actions updates",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "groupName": "github actions"
+    },
+    {
+      "description": "Group mise-managed tool updates",
+      "matchManagers": [
+        "mise"
+      ],
+      "groupName": "mise tools"
+    },
+    {
+      "description": "Review compatible Expo/native updates after a 14-day soak; React needs project-scoped SDK alignment",
+      "matchPackageNames": [
+        "babel-preset-expo",
+        "eslint-config-expo",
+        "lottie-react-native",
+        "/^expo($|-)/",
+        "/^@expo\\//",
+        "/^react-native($|-)/",
+        "/^@react-native\\//",
+        "/^@react-navigation\\//"
+      ],
+      "groupName": "expo react-native ecosystem",
+      "automerge": false,
+      "platformAutomerge": false,
+      "minimumReleaseAge": "14 days",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ]
+    },
+    {
+      "description": "Review generic React separately from Expo/native packages",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchPackageNames": [
+        "react",
+        "react-dom",
+        "react-test-renderer",
+        "@types/react",
+        "@types/react-dom",
+        "@types/react-test-renderer"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "groupName": "react ecosystem",
+      "minimumReleaseAge": "7 days",
+      "automerge": false
+    },
+    {
+      "description": "Review coupled Cloudflare local runtime, build plugin, and Worker types together",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchPackageNames": [
+        "wrangler",
+        "miniflare",
+        "@cloudflare/vite-plugin",
+        "@cloudflare/workers-types"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "groupName": "cloudflare toolchain",
+      "minimumReleaseAge": "3 days",
+      "automerge": false
+    },
+    {
+      "description": "Keep major upgrades isolated and manual",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "groupName": null,
+      "automerge": false
+    },
+    {
+      "description": "Review Vite+ releases separately and coordinate the bundled toolchain",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchPackageNames": [
+        "vite-plus"
+      ],
+      "groupName": null,
+      "dependencyDashboardApproval": true,
+      "automerge": false,
+      "platformAutomerge": false
+    },
+    {
+      "description": "Suppress independent non-security Vite+ core alias updates; retain vulnerability lookup",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchPackageNames": [
+        "@voidzero-dev/vite-plus-core"
+      ],
+      "matchUpdateTypes": [
+        "major",
+        "minor",
+        "patch",
+        "pin",
+        "digest",
+        "pinDigest",
+        "lockFileMaintenance",
+        "rollback",
+        "replacement"
+      ],
+      "enabled": false,
+      "automerge": false,
+      "platformAutomerge": false
+    },
+    {
       "description": "Keep all inherited updates reviewable until this project explicitly opts in",
-      "matchPackageNames": ["*"],
+      "matchPackageNames": [
+        "*"
+      ],
       "automerge": false,
       "platformAutomerge": false
     }
-  ]
+  ],
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "automerge": false,
+    "minimumReleaseAge": "0 days",
+    "groupName": null
+  },
+  "separateMajorMinor": true,
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "prConcurrentLimit": 2,
+  "updateNotScheduled": false,
+  "automerge": false,
+  "platformAutomerge": false
 }
