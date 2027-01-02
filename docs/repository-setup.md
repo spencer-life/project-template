@@ -12,13 +12,11 @@ to tailor generated-project guidance and affected checks before setup is complet
 ## Visibility and CI
 
 The template uses a local, change-aware CI workflow for all repository owners and
-visibilities. Private repositories under `spencer-life` can use the Renovate
-preset from `spencer-life/github-workflows` when catalog access permits it.
-Public repositories cannot access that private catalog. Initialize them with
-`--visibility public` to install the portable local CI and public Renovate config.
-Private repositories belonging to another owner should use the public Renovate
-variant if catalog access is unavailable; copy it intentionally and record
-the choice in the project docs. Never change catalog visibility as a workaround.
+visibilities. Initialize with the actual visibility: private retains
+`renovate.json`, public uses the packaged public variant, and local removes
+active CI and Renovate. Both hosted Renovate defaults extend the public built-in
+`config:best-practices` preset, independent of owner or private catalog access.
+Do not change repository or catalog visibility to resolve bot configuration.
 
 Both CI variants originate from reviewed catalog commit
 `d57e457e327c7bae7d36adda3ecaa27fe9e6cab2`, with change routing owned by this
@@ -127,12 +125,15 @@ stacked PRs, verify both a bottom and an upper layer; see [the Git workflow](git
 ## Dependencies and security
 
 Verify that the Renovate app is installed and can access this specific repository.
-The private config inherits the workflow catalog preset; its final package rule
-disables all inherited automerge choices. The public config uses public presets
-and never references the private catalog. Review bot PRs until project safeguards
-and deliberate automerge authority are established. A config file alone does not
-prove the bot can run. Do not also enable Dependabot version-update PRs for the
-same dependencies.
+Both hosted configs keep Renovate automerge and platform automerge off, including
+their final catch-all package rule. The private initializer preserves the full
+root policy (including grouping, npm release-age rules, isolated major and Vite+
+review, and a two-PR concurrency limit); the public variant has a smaller local
+policy for grouped Actions and mise updates atop the same built-in preset.
+Review the effective configuration and adapt intentionally for the product;
+review bot PRs until project safeguards and deliberate automerge authority are
+established. A config file alone does not prove the bot can run. Do not also
+enable Dependabot version-update PRs for the same dependencies.
 
 Enable available dependency vulnerability alerts. Add CodeQL or dependency review
 when supported by the stack and plan. Choose a license per project. Replace
@@ -165,10 +166,10 @@ status-publishing bridge or reduced hosted execution is a separate phase requiri
 review of exact-SHA attestation, trust boundaries and failure behavior.
 Do not disable required workflows based on local PASS or an arbitrary PR comment.
 
-Inspect the effective Renovate configuration as well as app access: the shared
-catalog preset enables some dependency-bot automerge rules, while the template
-overrides them off. Native per-PR auto-merge of an individually inspected,
-eligible routine PR is separate from blanket Renovate package-rule automerge.
+Inspect the effective Renovate configuration as well as app access. Both shipped
+hosted configs explicitly disable dependency-bot automerge. Native per-PR
+auto-merge of an individually inspected, eligible routine PR is separate from
+blanket Renovate package-rule automerge.
 Flag inherited/effective discrepancies for review; do not silently change bot
 configuration or repository settings as part of a documentation refresh.
 Apply the [risk-based merge policy](git-workflow.md#risk-based-merge-policy)
