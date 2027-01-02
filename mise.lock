@@ -169,32 +169,32 @@ url_api = "https://api.github.com/repos/zizmorcore/zizmor/releases/assets/552067
 provenance = "github-attestations"
 
 [[tools."github:jdx/jactionlint"]]
-version = "2.0.2"
+version = "3.3.0"
 backend = "github:jdx/jactionlint"
-specifiers = ["2.0.2"]
+specifiers = ["v3.3.0"]
 
 [tools."github:jdx/jactionlint"."platforms.linux-arm64"]
-checksum = "sha256:978a9f32cc4ed1d81b94563fc49643b8b3a48dcba4d1ea089d9ba05f7e17e7a7"
-url = "https://github.com/jdx/jactionlint/releases/download/v2.0.2/jactionlint_2.0.2_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/jdx/jactionlint/releases/assets/626020784"
+checksum = "sha256:dde2ec0c77df98965b725c4d2a244210db5bbfb3035395019affb64f917344c4"
+url = "https://github.com/jdx/jactionlint/releases/download/v3.3.0/arbitre_3.3.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/jdx/jactionlint/releases/assets/978712324"
 provenance = "github-attestations"
 
 [tools."github:jdx/jactionlint"."platforms.linux-x64"]
-checksum = "sha256:026bce6d0ef196f5b22bf43acb1348d47c5d0a5ae61d6ec3bdba1229a823161b"
-url = "https://github.com/jdx/jactionlint/releases/download/v2.0.2/jactionlint_2.0.2_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/jdx/jactionlint/releases/assets/626020780"
+checksum = "sha256:56bae65c472f5ab3ce72501dbd3d8fa335a78d7f2148f01c1de57de71f437c76"
+url = "https://github.com/jdx/jactionlint/releases/download/v3.3.0/arbitre_3.3.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/jdx/jactionlint/releases/assets/978712305"
 provenance = "github-attestations"
 
 [tools."github:jdx/jactionlint"."platforms.macos-arm64"]
-checksum = "sha256:1ad210bd21f4c70a81e0bffecc6d223daca8dd13e57fa6899787064f8b724c7c"
-url = "https://github.com/jdx/jactionlint/releases/download/v2.0.2/jactionlint_2.0.2_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/jdx/jactionlint/releases/assets/626020734"
+checksum = "sha256:1b3df942e12039887fdfc53af27da50b88769629afad7bb32287e235a58133f5"
+url = "https://github.com/jdx/jactionlint/releases/download/v3.3.0/arbitre_3.3.0_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/jdx/jactionlint/releases/assets/978712206"
 provenance = "github-attestations"
 
 [tools."github:jdx/jactionlint"."platforms.macos-x64"]
-checksum = "sha256:03ccb52f3bf3c6b1b6358689a4d31e5f05d558b32c0b8edaeac7c452abe7fff4"
-url = "https://github.com/jdx/jactionlint/releases/download/v2.0.2/jactionlint_2.0.2_darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/jdx/jactionlint/releases/assets/626020732"
+checksum = "sha256:d9b4bc014b491b5c7a355b38d3f4c0376f0ea4543e8b4a77f350b13c2145a380"
+url = "https://github.com/jdx/jactionlint/releases/download/v3.3.0/arbitre_3.3.0_darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/jdx/jactionlint/releases/assets/978712204"
 provenance = "github-attestations"
 
 [[tools."github:mitsuhiko/gh-issue-sync"]]
